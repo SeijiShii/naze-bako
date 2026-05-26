@@ -1,7 +1,7 @@
 # プロダクトドキュメントマップ (naze-bako / なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**最新コマンド**: /flow:concept (D20260527_001_concept_initial)
+**最新コマンド**: /flow:estimate (D20260527_002_estimate_whole)
 **統計**: 機能フォルダ 5 / 横断フォルダ 7 / 改修件数 0 / バグ修正件数 0 / クレーム判定件数 0 / Open 論点 5 件
 
 > **このファイルは AI 用エントリポイント**。
@@ -32,7 +32,7 @@
   - 現フェーズ: 企画 (concept 初版、MVP 設計前)
   - 最終更新: 2026-05-27
 - **プロジェクト INDEX (フラット一覧)**: [./INDEX.md](./INDEX.md)
-- **見積もり**: [./estimates/](./estimates/)
+- **見積もり**: [./estimates/](./estimates/) — 初回 rough: [initial_20260527_naze-bako.md](./estimates/initial_20260527_naze-bako.md) (Std ~118 files / ~5,000 lines / ~18h / ~1.3M tokens)
 
 ## 2. 機能フォルダ（業務ドメイン）
 
@@ -59,7 +59,7 @@
 ## 4. 設計判断の経緯
 
 - **AI_LOG インデックス**: [./AI_LOG/INDEX.md](./AI_LOG/INDEX.md)
-- **最新セッション**: D20260527_001_concept_initial (完了、D20260527-001〜018)
+- **最新セッション**: D20260527_002_estimate_whole (完了、D20260527-022〜023) / D20260527_001_concept_initial (完了、001〜021)
 - **Open 論点**: 5 件 (concept §8 と同期、論点-001〜005)
 - **Superseded chain**: 0 件
 

@@ -34,7 +34,7 @@
 ## 見積もり
 | ファイル | 種別 | 最終更新 |
 |---|---|---|
-| (estimates/ 配下にまだなし。`/flow:estimate` で生成) | | |
+| [initial_20260527_naze-bako.md](./estimates/initial_20260527_naze-bako.md) | 全体・初回 rough (Std ~118 files / ~5,000 lines / ~18h / ~1.3M tokens) | 2026-05-27 |
 
 ## AI アクセスガイド
 - プロジェクト全体を理解したい → `concept.md`

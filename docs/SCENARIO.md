@@ -71,11 +71,12 @@
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
 - 現在フェーズ: Phase 1 (概念設計)
-- 進行中ターゲット: concept (初回生成 完了)
-- 最終更新セッション: D20260527_001_concept_initial
+- 進行中ターゲット: concept 完了 + 初回見積(rough) 完了
+- 最終更新セッション: D20260527_002_estimate_whole
 - 最終更新時刻: 2026-05-27
-- 完了フェーズ: []
-- 次の推奨コマンド: /flow:secure --phase=design --scope=concept (Phase 1 完了ゲート)、または /flow:estimate (初回見積)
+- 完了フェーズ: []（Phase 1 はあと secure --phase=design でゲート充足）
+- 次の推奨コマンド: /flow:secure --phase=design --scope=concept (Phase 1 完了ゲート) → その後 /flow:design (Phase 1.5)
+- 見積: initial(rough) 済 → Phase 2 最初の 1 feature 完了後に refined へ再校正(SCENARIO §3)
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴

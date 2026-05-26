@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 1
-**総 decision 数**: 21
+**総セッション数**: 2
+**総 decision 数**: 23
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,12 +14,15 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_002_estimate_whole.md](./D20260527_002_estimate_whole.md) | 2026-05-27 | /flow:estimate | whole (rough) | D20260527-022〜023 | 完了 |
 | [D20260527_001_concept_initial.md](./D20260527_001_concept_initial.md) | 2026-05-27 | /flow:concept | initial | D20260527-001〜021 | 完了 |
 
 ## decision_id 索引（grep 用、新しい順）
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-023 | /flow:estimate | Step 5/8/9 | NFR 0.5x / Std ~118f ~5K行 ~18h ~1.3M tok | auto-recommended | D20260527_002_estimate_whole.md |
+| D20260527-022 | /flow:estimate | Step 10.5 | キャリブレ デフォルト(実績なし) | auto-recommended | D20260527_002_estimate_whole.md |
 | D20260527-021 | /flow:concept | Step 7.7 / Git | git init + 初期コミット(main) | auto-recommended | D20260527_001_concept_initial.md |
 | D20260527-020 | /flow:concept | Step 7.5 / preferences | すべて更新(Neon 採用+1 等) | auto-recommended | D20260527_001_concept_initial.md |
 | D20260527-019 | /flow:concept | Step 5.5 / wants | クリア(履歴コメント残す) | auto-recommended | D20260527_001_concept_initial.md |
