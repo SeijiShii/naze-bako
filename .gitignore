@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# env / secrets (AI / Stripe / Clerk キーは絶対にコミットしない)
+.env
+.env.*
+!.env.example
+.env.local
+.env.*.local
+
+# build / output
+dist/
+build/
+.vercel/
+.next/
+out/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# test / coverage
+coverage/
+.nyc_output/
+
+# 収益エクスポート(§4.6.4、版管理しない。列定義/テンプレは別途)
+exports/
+
+# drizzle
+drizzle/.cache/

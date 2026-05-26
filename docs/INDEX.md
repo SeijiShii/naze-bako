@@ -1,0 +1,50 @@
+# プロジェクトドキュメントインデックス
+
+**最終更新**: 2026-05-27
+**生成元**: /flow:concept、/flow:feature 等が自動更新
+
+<!-- auto-generated-start -->
+
+## 中央書類
+- [`./concept.md`](./concept.md) — 全体概念設計（最新更新: 2026-05-27）
+- [`./SCENARIO.md`](./SCENARIO.md) — 開発シナリオ（next-step 判断用、`/flow:auto` / 各コマンドが参照）
+- [`./DOC_MAP.md`](./DOC_MAP.md) — AI 用エントリポイント（目的別アクセスガイド）
+- [`./PREREQUISITES.md`](./PREREQUISITES.md) — 実装前準備チェックリスト
+
+## 機能フォルダ
+| 優先度 | 基盤 | フォルダ | 状態 | 設計完了 | 改修件数 | バグ修正件数 | クレーム件数 | INDEX |
+|---|---|---|---|---|---|---|---|---|
+| 3 | ✅ | [questions](./questions/) | 設計前 | ❌ | 0 | 0 | 0 | [INDEX](./questions/INDEX.md) |
+| 3 | ❌ | [feedback](./feedback/) | 設計前 | ❌ | 0 | 0 | 0 | [INDEX](./feedback/INDEX.md) |
+| 4 | ❌ | [investigate](./investigate/) | 設計前 | ❌ | 0 | 0 | 0 | [INDEX](./investigate/INDEX.md) |
+| 4 | ❌ | [reflection](./reflection/) | 設計前 | ❌ | 0 | 0 | 0 | [INDEX](./reflection/INDEX.md) |
+| 4 | ❌ | [export](./export/) | 設計前 | ❌ | 0 | 0 | 0 | [INDEX](./export/INDEX.md) |
+
+## 横断フォルダ
+| 優先度 | フォルダ | 状態 | 設計完了 | INDEX |
+|---|---|---|---|---|
+| 1 | [_shared/db](./_shared/db/) | 設計前 | ❌ | [INDEX](./_shared/db/INDEX.md) |
+| 1 | [_shared/ui](./_shared/ui/) | 設計前 | ❌ | [INDEX](./_shared/ui/INDEX.md) |
+| 2 | [_shared/auth](./_shared/auth/) | 設計前 | ❌ | [INDEX](./_shared/auth/INDEX.md) |
+| 2 | [_shared/ai](./_shared/ai/) | 設計前 | ❌ | [INDEX](./_shared/ai/INDEX.md) |
+| 2 | [_shared/billing](./_shared/billing/) | 設計前 | ❌ | [INDEX](./_shared/billing/INDEX.md) |
+| 2 | [_shared/legal](./_shared/legal/) | 設計前 | ❌ | [INDEX](./_shared/legal/INDEX.md) |
+| 2 | [_shared/service-info](./_shared/service-info/) | 設計前 | ❌ | [INDEX](./_shared/service-info/INDEX.md) |
+
+## 見積もり
+| ファイル | 種別 | 最終更新 |
+|---|---|---|
+| (estimates/ 配下にまだなし。`/flow:estimate` で生成) | | |
+
+## AI アクセスガイド
+- プロジェクト全体を理解したい → `concept.md`
+- 特定機能を理解したい → `<feature>/INDEX.md`
+- 工数感を知りたい → `estimates/`
+- 改修・バグ修正・クレーム判定履歴 → `<feature>/INDEX.md` のサブフォルダ欄
+- クレームから着手したい → `/flow:claim` 実行（判定後 `/flow:fix` / `/flow:revise` / `/flow:feature` に分岐）
+- 設計判断の経緯 → `AI_LOG/INDEX.md`（全 decision の集約、depends_on でトレース可能）
+
+<!-- auto-generated-end -->
+
+<!-- user-edit-start -->
+<!-- user-edit-end -->

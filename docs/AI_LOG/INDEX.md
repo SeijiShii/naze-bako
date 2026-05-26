@@ -1,0 +1,65 @@
+# AI_LOG インデックス — naze-bako (なんで?の貯金箱)
+
+**最終更新**: 2026-05-27
+**総セッション数**: 1
+**総 decision 数**: 21
+
+> このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
+> セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
+> 人間向けサマリは `../concept.md` §7 決定事項ログ を参照。
+
+<!-- auto-generated-start -->
+
+## セッション一覧（新しい順）
+
+| ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
+|---|---|---|---|---|---|
+| [D20260527_001_concept_initial.md](./D20260527_001_concept_initial.md) | 2026-05-27 | /flow:concept | initial | D20260527-001〜021 | 完了 |
+
+## decision_id 索引（grep 用、新しい順）
+
+| ID | command | phase | chosen (短縮) | type | ファイル |
+|---|---|---|---|---|---|
+| D20260527-021 | /flow:concept | Step 7.7 / Git | git init + 初期コミット(main) | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-020 | /flow:concept | Step 7.5 / preferences | すべて更新(Neon 採用+1 等) | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-019 | /flow:concept | Step 5.5 / wants | クリア(履歴コメント残す) | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-018 | /flow:concept | Step 3 / 論点 | (open) service-info スキーマ | open | D20260527_001_concept_initial.md |
+| D20260527-017 | /flow:concept | Step 3 / 論点 | (open) feedback-hub 未構築 | open | D20260527_001_concept_initial.md |
+| D20260527-016 | /flow:concept | Step 3 / 論点 | (open) 特商法該当範囲 | open | D20260527_001_concept_initial.md |
+| D20260527-015 | /flow:concept | Step 3 / 論点 | (open) 匿名生涯枠の具体値 | open | D20260527_001_concept_initial.md |
+| D20260527-014 | /flow:concept | Step 3 / 論点 | (open) AI 出典付与方針 | open | D20260527_001_concept_initial.md |
+| D20260527-013 | /flow:concept | Step 2 / 公開 | サブドメ + Vercel 完結 | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-012 | /flow:concept | Step 2 / Git | GitHub private / trunk-based | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-011 | /flow:concept | Step 2 / Q12.6 | Sentry + 自前コストログのみ | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-010 | /flow:concept | Step 2 / 無料枠 | 検証済月20/匿名生涯、買い切りゲスト可 | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-009 | /flow:concept | Step 2 / 課金仕様 | 買い切り無期限 | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-008 | /flow:concept | Step 2 / 収益 | 一律 ¥100 の 3 ストリーム | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-007 | /flow:concept | Step 2 / 優先度 | topological sort 結果 | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-006 | /flow:concept | Step 2 / 横断 | _shared 7 フォルダ(ai 追加) | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-005 | /flow:concept | Step 2 / 機能 | questions/investigate/reflection/export/feedback | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-004 | /flow:concept | Step 2 / Q12.5 | 外部 AI を使う | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-003 | /flow:concept | Step 2 / スコープ | 単一ユーザー | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-002 | /flow:concept | Step 2 / Q1-Q10 | wants 確認採用(Neon) | auto-recommended | D20260527_001_concept_initial.md |
+| D20260527-001 | /flow:concept | Step 1.7 | preferences 読込(Neon 選好) | auto-recommended | D20260527_001_concept_initial.md |
+
+## Open 論点（chosen_type=open、全期間横断）
+
+| ID | 論点タイトル | 採番セッション | 関連 decision |
+|---|---|---|---|
+| D20260527-014 | [論点-001] AI 回答の出典・根拠付与の実装方針 | D20260527_001 | depends_on D20260527-004 |
+| D20260527-015 | [論点-002] 匿名ゲストの生涯有限枠の具体値 | D20260527_001 | depends_on D20260527-010 |
+| D20260527-016 | [論点-003] 特商法表記の該当範囲 | D20260527_001 | depends_on D20260527-008 |
+| D20260527-017 | [論点-004] feedback-hub が未構築 | D20260527_001 | — |
+| D20260527-018 | [論点-005] service-info スキーマ | D20260527_001 | — |
+
+## Superseded chain（旧 Open → 新解決）
+
+| 旧 ID | 新 ID | 解決日 | 解決セッション |
+|---|---|---|---|
+| (まだなし) | | | |
+
+<!-- auto-generated-end -->
+
+<!-- user-edit-start -->
+(ユーザーが手動で追記したい注記。自動更新で保護される)
+<!-- user-edit-end -->
