@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 4
-**総 decision 数**: 34
+**総セッション数**: 5
+**総 decision 数**: 40
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_006_feature__shared_db.md](./D20260527_006_feature__shared_db.md) | 2026-05-27 | /flow:feature | _shared/db | D20260527-035〜040 | 完了 |
 | [D20260527_005_design_system.md](./D20260527_005_design_system.md) | 2026-05-27 | /flow:design | design-system (NEW) | D20260527-032〜034 | 完了 |
 | [D20260527_004_secure_concept.md](./D20260527_004_secure_concept.md) | 2026-05-27 | /flow:secure | concept (design L1) | D20260527-025〜031 | 完了 |
 | [D20260527_002_estimate_whole.md](./D20260527_002_estimate_whole.md) | 2026-05-27 | /flow:estimate | whole (rough) | D20260527-022〜023 | 完了 |
@@ -25,6 +26,12 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-040 | /flow:feature | Step 6 | _shared/db E2E スキップ(cross-cutting) | auto-recommended | D20260527_006_feature__shared_db.md |
+| D20260527-039 | /flow:feature | Step 5 | db UNIT_TEST 実 Postgres 基本/所有者強制100% | auto-recommended | D20260527_006_feature__shared_db.md |
+| D20260527-038 | /flow:feature | Step 4 | db PLAN schema/owned-repo/4 Phase+lint ガード | auto-recommended | D20260527_006_feature__shared_db.md |
+| D20260527-037 | /flow:feature | Step 3 | db SPEC 8 テーブル + ownedRepo(SEC-001) | auto-recommended | D20260527_006_feature__shared_db.md |
+| D20260527-036 | /flow:feature | Step 2 | db タグ=cross-cutting/auth-required/stateful | auto-recommended | D20260527_006_feature__shared_db.md |
+| D20260527-035 | /flow:feature | Step 0 | 連続設計 対象1=_shared/db(P1 基盤) | auto-recommended | D20260527_006_feature__shared_db.md |
 | D20260527-034 | /flow:design | Step 5 | 適用/視覚レビューを実装後へ + SCENARIO Phase2 前進 | auto-recommended | D20260527_005_design_system.md |
 | D20260527-033 | /flow:design | Step 2 | design-system.md SoT 生成(トークン/ボイス/レビュー基準) | auto-recommended | D20260527_005_design_system.md |
 | D20260527-032 | /flow:design | Step 1 | デザイン方向=A 藍×蜂蜜×生成り(seiji 承認) | explicit-choice | D20260527_005_design_system.md |

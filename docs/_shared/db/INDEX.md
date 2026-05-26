@@ -11,7 +11,10 @@ Neon + Drizzle スキーマ。P1・基盤。
 ## ファイル一覧（番号順）
 | 番号 | ファイル | 種別 | 状態 | 最終更新 | 短い説明 |
 |---|---|---|---|---|---|
-| (まだ設計文書なし。`/flow:feature _shared/db` で生成) |
+| 001 | [001_db_SPEC.md](./001_db_SPEC.md) | 仕様書 | 設計済 | 2026-05-27 | 8 テーブル確定スキーマ + ownedRepo(SEC-001 所有者強制) |
+| 002 | [002_db_PLAN.md](./002_db_PLAN.md) | 実装計画 | 設計済 | 2026-05-27 | schema/client/owned-repo/repositories + eslint ガード、4 Phase |
+| 003 | [003_db_UNIT_TEST.md](./003_db_UNIT_TEST.md) | 単体テスト計画 | 設計済 | 2026-05-27 | 実 Postgres 基本、所有者強制 100%・並行/冪等検証 |
+| (004 E2E) | — | — | スキップ | — | cross-cutting のため統合は feature 側 E2E |
 
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
@@ -23,7 +26,7 @@ Neon + Drizzle スキーマ。P1・基盤。
 - 実装コード: §1.4 参照
 
 ## 機能性質タグ
-- (まだ未確定。`/flow:feature` 実行時に決定)
+- cross-cutting / auth-required(SEC-001 所有者強制) / stateful(question.status)
 
 <!-- auto-generated-end -->
 
