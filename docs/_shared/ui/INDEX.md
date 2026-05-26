@@ -11,7 +11,10 @@ shadcn/ui + Tailwind + デザイントークン。P1・基盤。
 ## ファイル一覧（番号順）
 | 番号 | ファイル | 種別 | 状態 | 最終更新 | 短い説明 |
 |---|---|---|---|---|---|
-| (まだ設計文書なし。`/flow:feature _shared/ui` で生成) |
+| 001 | [001_ui_SPEC.md](./001_ui_SPEC.md) | 仕様書 | 設計済 | 2026-05-27 | design-system SoT → トークン/コンポーネント/SVG/シェル |
+| 002 | [002_ui_PLAN.md](./002_ui_PLAN.md) | 実装計画 | 設計済 | 2026-05-27 | tokens→primitives→composites の 3 Phase |
+| 003 | [003_ui_UNIT_TEST.md](./003_ui_UNIT_TEST.md) | 単体テスト計画 | 設計済 | 2026-05-27 | role/aria/トークン/文言。視覚は /flow:design |
+| (004 E2E) | — | — | スキップ | — | cross-cutting。視覚は /flow:design --review-only |
 
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
@@ -23,7 +26,7 @@ shadcn/ui + Tailwind + デザイントークン。P1・基盤。
 - 実装コード: §1.4 参照
 
 ## 機能性質タグ
-- (まだ未確定。`/flow:feature` 実行時に決定)
+- cross-cutting（UI 基盤。i18n は MVP 単言語 JA、文言は catalog 化）
 
 <!-- auto-generated-end -->
 
