@@ -10,6 +10,8 @@
 - [`./SCENARIO.md`](./SCENARIO.md) — 開発シナリオ（next-step 判断用、`/flow:auto` / 各コマンドが参照）
 - [`./DOC_MAP.md`](./DOC_MAP.md) — AI 用エントリポイント（目的別アクセスガイド）
 - [`./PREREQUISITES.md`](./PREREQUISITES.md) — 実装前準備チェックリスト
+- [`./SECURITY_REVIEW_20260527.md`](./SECURITY_REVIEW_20260527.md) — 設計レベル脆弱性レビュー（L1、`/flow:secure`）
+- [`./design/design-system.md`](./design/design-system.md) — デザインシステム SoT（藍×蜂蜜×生成り、`/flow:design`）
 
 ## 機能フォルダ
 | 優先度 | 基盤 | フォルダ | 状態 | 設計完了 | 改修件数 | バグ修正件数 | クレーム件数 | INDEX |

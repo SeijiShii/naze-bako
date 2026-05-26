@@ -70,15 +70,20 @@
 ## 5. 現在地カーソル
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
-- 現在フェーズ: Phase 1 (概念設計)
-- 進行中ターゲット: concept 完了 + 初回見積(rough) 完了
-- 最終更新セッション: D20260527_002_estimate_whole
+- 現在フェーズ: Phase 2 (機能設計) 着手前
+- 進行中ターゲット: なし（Phase 1 + Phase 1.5 完了。次は優先度 1 の横断基盤設計）
+- 最終更新セッション: D20260527_005_design_system
 - 最終更新時刻: 2026-05-27
-- 完了フェーズ: []（Phase 1 はあと secure --phase=design でゲート充足）
-- 次の推奨コマンド: /flow:secure --phase=design --scope=concept (Phase 1 完了ゲート) → その後 /flow:design (Phase 1.5)
+- 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインシステム]
+  - Phase 1 ゲート: concept 全節 ✅ / secure design L1(High×4 を §3.1 NFR 要件化)✅ / 初回見積 ✅
+  - Phase 1.5 ゲート: design-system.md 生成 ✅ / トークン反映は実装後(scaffold 後に /flow:design 適用)
+- 次の推奨コマンド: /flow:feature（優先度順: _shared/db → _shared/ui → auth/ai/billing/legal/service-info → questions/feedback → investigate/reflection/export）
 - 見積: initial(rough) 済 → Phase 2 最初の 1 feature 完了後に refined へ再校正(SCENARIO §3)
+- セキュリティ要件(各 feature 設計で展開): SEC-001 認可マトリクス / SEC-002 Zod+sanitize / SEC-003 Sentry beforeSend / SEC-004 レート制限（concept §3.1, §8 論点-006〜009）
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴
 
 - 2026-05-27: /flow:concept で初回生成(新規 MVP 立ち上げシナリオ、auto-pick)
+- 2026-05-27: /flow:secure design L1 完了(High×4 を §3.1 NFR 要件化)→ Phase 1 ゲート充足
+- 2026-05-27: /flow:design で design-system.md 生成(方向A 藍×蜂蜜)→ Phase 1.5 完了、カーソルを Phase 2 へ前進
