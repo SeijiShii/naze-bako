@@ -131,7 +131,17 @@ api/                   # Vercel Functions（CRUD / AI 調査 / PDF 生成 / webh
 | 運用・監視 | Sentry(エラー)+ 自前コストログ。**AI API コストを請求積算(§4.6.2)**。無料枠超過アラート | 外部 AI コストの可視化が継続判断の鍵。Cookie バナー回避のため GA4 は入れない |
 | スケール上限 | 無料枠内(Neon 0.5GB/DB, Vercel Hobby)。超過時は §4.3 代替へ切替判断 | 商用化想定なし、無料枠厳守 |
 
-> §3.1 セキュリティ要件は `/flow:secure --phase=design` (Phase 1 完了ゲート) が L1 レビュー後に追記する。特に **(a) 認可漏れ・所有者分離(Neon RLS 非対応)**、**(b) AI 送信前 PII scrub**、**(c) PII ログ漏洩(Sentry beforeSend)**、**(d) 公開/AI 調査エンドポイントのレート制限・濫用対策** が要点。
+### 3.1 セキュリティ要件
+
+<!-- auto-generated-start:sec-nfr -->
+> L1 設計レビュー(`/flow:secure --phase=design` 2026-05-27、観点 O23-O27)で検出した Critical/High を **要件**として確定。PJ 性質=複数ユーザー(各自 own data の公開サービス)/公開/有償/個人情報あり/AI あり/国内。詳細レポート `docs/SECURITY_REVIEW_20260527.md`、追跡は §8 [論点-006〜009]。
+
+- **[SEC-001 / O23] 所有者分離・認可(High)**: Neon は RLS 非対応のため、**全 DB クエリで `user_id = <認証ユーザー>` を強制する単一の集約レイヤ**(Drizzle のリポジトリ/クエリヘルパ)を設け、各 API が生クエリで所有者条件を書き忘れる経路を作らない。問い・調査記録・課金記録など全 user スコープのテーブルが対象。**認可マトリクス**(エンドポイント × リソース × 許可操作)を questions/investigate/export feature 設計時に明文化。
+- **[SEC-002 / O24] 入力検証・出力サニタイズ(High)**: 全 API 入力を **Zod スキーマで一元検証**(title/body/tags/resolution_note/user_summary/AI prompt/feedback payload)。AI 回答・user_summary を Markdown/HTML 表示する場合は **rehype-sanitize 等で必ずサニタイズ**(`dangerouslySetInnerHTML` 禁止)。PDF/CSV エクスポートは **CSV インジェクション対策**(`= + - @` 始まりのセル値をエスケープ)。SQLi は Drizzle のパラメタライズで担保(文字列結合禁止)。MVP は外部 URL fetch なし=SSRF 対象外(v2 検索連携時に再評価)。
+- **[SEC-003 / O26] PII ログ漏洩(High・法令必須)**: 個人情報保護法対応。**Sentry `beforeSend` で PII(メール/問い本文/AI prompt・応答)をマスク**し外部監視へ送らない。エラーメッセージに DB 内容を含めない。自前コストログ(§4.6.2)は **トークン数・コストのみ**記録し prompt 本文を残さない。AI 送信前 PII scrub(§3 既定)と二段で担保。
+- **[SEC-004 / O27] レート制限・濫用対策(High)**: 公開/認証エンドポイント、特に **AI 調査 API(有料 AI を叩く=コスト爆発の温床)にレート制限**(IP+ユーザー単位、例 Upstash Ratelimit / Vercel Edge)。ログイン不要の投げ銭・フィードバック・service-info にも IP レート制限。匿名の生涯有限枠(論点-002, O47)+ 買い切り決済を濫用の自然な障壁とし、必要に応じ Turnstile 等 bot 対策を追加。コスト超過アラート(§4.6.2)と二重防御。
+- **[O25] 秘密情報管理(対応済み・要件として明文化)**: §4.5.3 / §10.7 で `.env*.local` の `.gitignore`・server side のみで AI/Stripe SECRET キー使用・gitleaks 方針を確定済み。**追加要件**: Vite の `VITE_` プレフィックス変数はクライアントバンドルに同梱されるため、SECRET 系を絶対に `VITE_` で公開しない(ビルド成果物 grep で検証)。コード scaffold 時に `.env.example`(ダミー値)を作成。
+<!-- auto-generated-end:sec-nfr -->
 
 ## 4. 全体アーキテクチャ
 
@@ -448,6 +458,62 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **推奨**: service-hub の concept/SPEC を参照して契約確定後に実装(契約 SoT=service-hub)。MVP では最小(uptime/エラー数/ユーザー数程度)で先行可
 - **判断期限**: _shared/service-info 設計時
 - **担当**: seiji
+
+### [論点-006] [SEC-001] 所有者分離・認可(Neon RLS 非対応): High
+
+- **status**: `accepted-as-requirement`
+- **status 履歴**: 2026-05-27 08:37 open → 2026-05-27 08:37 accepted-as-requirement(/flow:secure design L1、§3.1 NFR に要件化)
+- **影響範囲**: §3.1, §5, _shared/db, _shared/auth, questions, investigate, export
+- **観点 ID**: O23_authorization_check
+- **severity**: High
+- **検出根拠**: 複数ユーザーが各自 own data を持つ公開サービスだが、Neon は RLS 非対応。§3 NFR で「アプリ層で全クエリ所有者強制」と方針は明示されるも、生クエリで所有者条件を書き忘れると他人の問い(私的内容)が露出する高リスク
+- **dispatch 先**: §3.1 NFR(accepted-as-requirement)。具体の認可マトリクスは feature 設計時(/flow:feature questions/investigate/export)
+- **詰めるべき問い**: 全クエリ所有者強制を「リポジトリ層の集約」で担保するか / feature ごとの認可マトリクス粒度
+- **推奨**: 案 A 採用(集約レイヤで `user_id` 強制 + feature 設計で認可マトリクス明文化)。Critical/High のため自動採用
+- **判断期限**: questions feature 設計着手前
+- **L1 レポート**: `./SECURITY_REVIEW_20260527.md#sec-001`
+
+### [論点-007] [SEC-002] 入力検証・出力サニタイズ(XSS/CSV インジェクション): High
+
+- **status**: `accepted-as-requirement`
+- **status 履歴**: 2026-05-27 08:37 open → 2026-05-27 08:37 accepted-as-requirement(/flow:secure design L1、§3.1 NFR に要件化)
+- **影響範囲**: §3.1, §5, §6, questions, investigate, export, feedback
+- **観点 ID**: O24_input_validation
+- **severity**: High
+- **検出根拠**: 公開 PJ だが concept に入力検証スキーマ・AI 出力サニタイズの明示なし。AI 回答/ユーザー要約を Markdown 表示する際の XSS、PDF/CSV 書き出し時の CSV インジェクションが主リスク。SQLi は Drizzle で緩和、MVP は外部 fetch なしで SSRF 対象外
+- **dispatch 先**: §3.1 NFR(accepted-as-requirement)。Zod スキーマ + rehype-sanitize + CSV エスケープを feature 実装時に適用
+- **詰めるべき問い**: 入力検証を Zod 一元化するか / Markdown レンダラの sanitize 構成
+- **推奨**: 案 A 採用(Zod 一元検証 + rehype-sanitize + CSV エスケープ)。Critical/High のため自動採用
+- **判断期限**: questions/investigate feature 設計着手前
+- **L1 レポート**: `./SECURITY_REVIEW_20260527.md#sec-002`
+
+### [論点-008] [SEC-003] PII ログ漏洩(Sentry beforeSend): High(法令必須)
+
+- **status**: `accepted-as-requirement`
+- **status 履歴**: 2026-05-27 08:37 open → 2026-05-27 08:37 accepted-as-requirement(/flow:secure design L1、§3.1 NFR に要件化)
+- **影響範囲**: §3.1, §4.6.2, §9.1, §9.2, _shared/ai, feedback
+- **観点 ID**: O26_pii_logging(legal_required=true)
+- **severity**: High(個人情報保護法・除外不可)
+- **検出根拠**: 個人情報扱いの公開 PJ。AI 送信前 PII scrub は §3/§6 で明示されるが、**Sentry 等エラー監視への PII 送信マスク(beforeSend)**と自前コストログの prompt 本文非保持が未確定。委託先(Sentry/AI プロバイダ)への PII 流出は漏洩扱いになり得る
+- **dispatch 先**: §3.1 NFR(accepted-as-requirement)。Sentry beforeSend マスク + コストログはトークン/コストのみ記録を _shared/ai 実装時に適用
+- **詰めるべき問い**: マスク対象フィールドの定義 / コストログに残す最小情報
+- **推奨**: 案 A 採用(beforeSend マスク + ログは非 PII のみ)。法令必須のため自動採用
+- **判断期限**: _shared/ai feature 設計着手前
+- **L1 レポート**: `./SECURITY_REVIEW_20260527.md#sec-003`
+
+### [論点-009] [SEC-004] レート制限・濫用対策(AI 調査コスト爆発防止): High
+
+- **status**: `accepted-as-requirement`
+- **status 履歴**: 2026-05-27 08:37 open → 2026-05-27 08:37 accepted-as-requirement(/flow:secure design L1、§3.1 NFR に要件化)
+- **影響範囲**: §3.1, §4.3, §4.6.2, _shared/ai, _shared/billing, investigate, feedback, _shared/service-info
+- **観点 ID**: O27_rate_limit_scope
+- **severity**: High
+- **検出根拠**: 公開 PJ で具体的なレート制限設計が未確定。特に **有料 AI を叩く調査 API はコスト爆発の温床**。ログイン不要の投げ銭/フィードバック/service-info も乱用面。無料枠(論点-002)はコスト面の障壁だが req レベルのレート制限とは別
+- **dispatch 先**: §3.1 NFR(accepted-as-requirement)。IP+ユーザー単位レート制限(例 Upstash/Vercel Edge)+ 必要に応じ Turnstile を _shared/ai/investigate 実装時に適用
+- **詰めるべき問い**: レート制限の具体閾値 / bot 対策(Turnstile)を MVP に入れるか
+- **推奨**: 案 A 採用(AI/公開エンドポイントにレート制限 + コスト超過アラートと二重防御)。Critical/High のため自動採用
+- **判断期限**: _shared/ai / investigate feature 設計着手前
+- **L1 レポート**: `./SECURITY_REVIEW_20260527.md#sec-004`
 
 ## 9. 法務・コンプライアンス書類
 

@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 2
-**総 decision 数**: 23
+**総セッション数**: 3
+**総 decision 数**: 31
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,13 +14,24 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_004_secure_concept.md](./D20260527_004_secure_concept.md) | 2026-05-27 | /flow:secure | concept (design L1) | D20260527-025〜031 | 完了 |
 | [D20260527_002_estimate_whole.md](./D20260527_002_estimate_whole.md) | 2026-05-27 | /flow:estimate | whole (rough) | D20260527-022〜023 | 完了 |
 | [D20260527_001_concept_initial.md](./D20260527_001_concept_initial.md) | 2026-05-27 | /flow:concept | initial | D20260527-001〜021 | 完了 |
+
+> 注: D20260527_003_resume_continuous.md は /flow:auto(continuous loop)のルーターセッション(D20260527-024)。append-only で進行中、loop 完了時に確定。
 
 ## decision_id 索引（grep 用、新しい順）
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-031 | /flow:secure | Step 4 | §3.1 NFR 要件化 + 論点-006〜009 + L1 レポート | auto-recommended | D20260527_004_secure_concept.md |
+| D20260527-030 | /flow:secure | Step 2.2 | O25 秘密情報=対応済み(注記のみ)+VITE_ 注意 | auto-recommended | D20260527_004_secure_concept.md |
+| D20260527-029 | /flow:secure | Step 2.2 | SEC-004 O27 レート制限 High→accepted-as-req | auto-recommended | D20260527_004_secure_concept.md |
+| D20260527-028 | /flow:secure | Step 2.2 | SEC-003 O26 PII ログ High(法令)→accepted-as-req | auto-recommended | D20260527_004_secure_concept.md |
+| D20260527-027 | /flow:secure | Step 2.2 | SEC-002 O24 入力検証 High→accepted-as-req | auto-recommended | D20260527_004_secure_concept.md |
+| D20260527-026 | /flow:secure | Step 2.2 | SEC-001 O23 認可 High→accepted-as-req | auto-recommended | D20260527_004_secure_concept.md |
+| D20260527-025 | /flow:secure | Step 0-1 | 入力収集 + PJ 性質=複数/公開/有償/PII/AI/国内 | auto-recommended | D20260527_004_secure_concept.md |
+| D20260527-024 | /flow:auto | Step 3 | 反復1 auto-pick=P3 /flow:secure design | auto-recommended | D20260527_003_resume_continuous.md |
 | D20260527-023 | /flow:estimate | Step 5/8/9 | NFR 0.5x / Std ~118f ~5K行 ~18h ~1.3M tok | auto-recommended | D20260527_002_estimate_whole.md |
 | D20260527-022 | /flow:estimate | Step 10.5 | キャリブレ デフォルト(実績なし) | auto-recommended | D20260527_002_estimate_whole.md |
 | D20260527-021 | /flow:concept | Step 7.7 / Git | git init + 初期コミット(main) | auto-recommended | D20260527_001_concept_initial.md |
