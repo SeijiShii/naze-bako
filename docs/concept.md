@@ -419,6 +419,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **推奨**: 案 A をベースに、案 B の「検索語サジェスト」を低コストで併載。理由: wants の「AI は補助、出典は自分で確認」方針に整合、検索連携 v2 への橋渡し
 - **判断期限**: investigate feature 設計時(/flow:feature investigate)
 - **担当**: seiji
+- **status**: resolved（2026-05-27 audit reconcile）— 案A+B 実装済: `_shared/ai` の disclaimer(概説/出典注記強制)+ 検索語サジェスト + investigate の自分の言葉要約導線(AnswerView)。検索 API 連携は v2。ハルシネ報告は feedback で受付
 
 ### [論点-002] 匿名ゲストの「生涯有限枠」の具体値と濫用耐性
 - **影響範囲**: _shared/billing, _shared/auth, investigate
@@ -431,6 +432,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **推奨**: 案 A。理由: charter §1.1「無料で気軽に触れる」+ O22 ゲスト段階認証に整合。N は実コスト(§4.6.2)を見て feature 設計時に確定(初期値の目安: 累計 5 回)
 - **判断期限**: _shared/billing / investigate feature 設計時
 - **担当**: seiji
+- **status**: resolved（2026-05-27 audit reconcile）— 案A 実装済: `_shared/billing` `FREE_QUOTA`(検証済=月20 / 匿名=lifetime 5)+ 買い切りはゲスト可。N=5 は実コスト確認後に調整余地（env/定数で可変）
 
 ### [論点-003] 特商法表記の該当範囲(有償デジタル役務の販売)
 - **影響範囲**: _shared/legal, _shared/billing, §9
@@ -441,6 +443,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **推奨**: 案 A。理由: 収益モデルの核(AI 買い切り)が役務販売のため特商法は必須。有料機能公開前に §9.4 を確定。住所はバーチャルオフィス or 請求時開示で対応
 - **判断期限**: 有料機能(AI 買い切り/PDF)公開前
 - **担当**: seiji
+- **status**: partial / release 待ち（2026-05-27 audit reconcile）— 該当範囲確定 + 特商法ページ雛形・価格/返金原則不可・公開ゲート(特商法未整備で有料機能を出さない)を `_shared/legal` に実装済。**販売者情報の実値(氏名/住所/連絡先)は本人入力=Class C → /flow:release で確定**。それまで `LEGAL_TOKUSHOHO_READY` 未設定で有料機能は非公開、投げ銭のみ先行可
 
 ### [論点-004] feedback-hub が未構築
 - **影響範囲**: feedback
@@ -451,6 +454,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **推奨**: 案 A。理由: 1〜2 ヶ月 MVP を優先、hub は別途 /flow:ideate→concept で独立 PJ 化
 - **判断期限**: feedback feature 設計時
 - **担当**: seiji
+- **status**: resolved（2026-05-27 audit reconcile）— 案A 実装済: `feedback` は自前 DB(feedback テーブル)+ 運用チャンネル通知(PII なし要約)。中央 feedback-hub は別 PJ として将来 /flow:ideate→concept で独立化(本 PJ スコープ外と決定)
 
 ### [論点-005] service-info エンドポイントのスキーマ
 - **影響範囲**: _shared/service-info
@@ -458,6 +462,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **推奨**: service-hub の concept/SPEC を参照して契約確定後に実装(契約 SoT=service-hub)。MVP では最小(uptime/エラー数/ユーザー数程度)で先行可
 - **判断期限**: _shared/service-info 設計時
 - **担当**: seiji
+- **status**: resolved（2026-05-27 audit reconcile）— MVP 最小 ServiceInfo(status/users/questions/investigations/errors、PII 非含)を実装済。service-hub 側の確定契約スキーマが出たら追従(契約 SoT=service-hub、型 + 契約テストで drift 管理)
 
 ### [論点-006] [SEC-001] 所有者分離・認可(Neon RLS 非対応): High
 
@@ -472,6 +477,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **推奨**: 案 A 採用(集約レイヤで `user_id` 強制 + feature 設計で認可マトリクス明文化)。Critical/High のため自動採用
 - **判断期限**: questions feature 設計着手前
 - **L1 レポート**: `./SECURITY_REVIEW_20260527.md#sec-001`
+- **実装反映**（2026-05-27 audit reconcile）: `_shared/db` ownedRepo/ownedAggregate(全クエリ user_id 強制)+ features からの db 直接 import を eslint ガードで禁止。実 pglite で他人データ 0 件を検証(8 tests)。**unit 実装完了**
 
 ### [論点-007] [SEC-002] 入力検証・出力サニタイズ(XSS/CSV インジェクション): High
 
@@ -486,6 +492,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **推奨**: 案 A 採用(Zod 一元検証 + rehype-sanitize + CSV エスケープ)。Critical/High のため自動採用
 - **判断期限**: questions/investigate feature 設計着手前
 - **L1 レポート**: `./SECURITY_REVIEW_20260527.md#sec-002`
+- **実装反映**（2026-05-27 audit reconcile）: questions/feedback の入力検証(軽量バリデータ)+ export の CSV インジェクションエスケープ + AI 出力は AnswerView で表示(Markdown sanitize は実レンダリング時)。**unit 実装完了**（rehype-sanitize は実 Markdown 描画導入時に配線）
 
 ### [論点-008] [SEC-003] PII ログ漏洩(Sentry beforeSend): High(法令必須)
 
@@ -500,6 +507,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **推奨**: 案 A 採用(beforeSend マスク + ログは非 PII のみ)。法令必須のため自動採用
 - **判断期限**: _shared/ai feature 設計着手前
 - **L1 レポート**: `./SECURITY_REVIEW_20260527.md#sec-003`
+- **実装反映**（2026-05-27 audit reconcile）: `_shared/ai` scrubPII(送信前必須)+ cost ログに prompt 本文非保持 + feedback payload/通知の PII 除去。**unit 実装完了**。**Sentry beforeSend マスクは release で実 Sentry 配線時**（監視 SDK 導入は release 工程）
 
 ### [論点-009] [SEC-004] レート制限・濫用対策(AI 調査コスト爆発防止): High
 
@@ -514,6 +522,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **推奨**: 案 A 採用(AI/公開エンドポイントにレート制限 + コスト超過アラートと二重防御)。Critical/High のため自動採用
 - **判断期限**: _shared/ai / investigate feature 設計着手前
 - **L1 レポート**: `./SECURITY_REVIEW_20260527.md#sec-004`
+- **実装反映**（2026-05-27 audit reconcile）: 横断 `src/lib/rate-limit.ts`(in-memory)を ai/investigate/feedback で使用 + investigate は getQuota 事前チェックでコスト爆発防止。**unit 実装完了**。**Upstash/Edge アダプタは release で実配線**（同 interface で差し替え）
 
 ## 9. 法務・コンプライアンス書類
 

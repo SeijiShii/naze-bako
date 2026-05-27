@@ -70,18 +70,23 @@
 ## 5. 現在地カーソル
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
-- 現在フェーズ: Phase 2 (機能設計) 完了 → Phase 3 (実装) 着手前
-- 進行中ターゲット: なし（全 12 対象 001〜004 設計済。横断7 + 機能5）
-- 最終更新セッション: D20260527_017_feature_export
+- 現在フェーズ: Phase 3 (実装) — **全 12 対象 unit TDD 完了**。次は視覚 full レビュー / E2E / リリース工程
+- 進行中ターゲット: なし（全 12 対象 101/102 生成、unit 実装完了）
+- 最終更新セッション: D20260527_034_audit_light（AUDIT_20260527_1312 で cursor reconcile）
 - 最終更新時刻: 2026-05-27
-- 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインシステム, Phase 2 機能設計]
-  - Phase 1 ゲート: concept 全節 ✅ / secure design L1(High×4 §3.1 NFR)✅ / 初回見積 ✅
-  - Phase 1.5 ゲート: design-system.md 生成 ✅ / トークン反映は実装後
-  - Phase 2 ゲート: 全 12 対象 設計 4 文書生成 ✅(cross-cutting は E2E スキップ)
-- 次の推奨コマンド: /flow:estimate(refined 再校正) → /flow:spec-review(各 feature 設計レビュー、P3.7) → /flow:tdd(Phase 3 連続実装)
-- 見積: initial(rough) 済 → 全設計完了につき refined へ再校正(SCENARIO §3、estimate 2 回目)
-- セキュリティ要件展開済: SEC-001 ownedRepo 所有者強制 / SEC-002 Zod+sanitize+CSV エスケープ / SEC-003 PII scrub+ログ非保持 / SEC-004 レート制限（各 SPEC に反映）
-- 各 feature の未決論点: 各 SPEC §8 に登録(Q/INV/EXP/REF/AUTH/BILL/AI/LEGAL/SVC/DB/UI-系)。実装着手時に確定
+- 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインシステム, Phase 2 機能設計, **Phase 3 実装(unit)**]
+  - Phase 3 ゲート: 全 12 対象 101/102 ✅ / **122 unit tests GREEN** / typecheck ✅ / lint(SEC-001 eslint ガード稼働)✅ / vite build ✅
+  - 実装メトリクス: 46+ commits、~6,000 行(src) + テスト。pglite で no-key 検証
+  - deps: drizzle-orm High SQL インジェクション CVE 修正済(0.45.2、SECURITY_DEPS_20260527)
+  - 視覚レビュー: コードレベル適合 + 絵文字逸脱(V1)修正済。**headless スクショ full レビューは playwright 導入 + app routing 統合が前提(未)**
+- 次の推奨コマンド（残ゲート、すべて no-key Class-A、最後に Class C/B）:
+  1. **app 統合**: routing で全画面到達 + Vercel Functions HTTP API + frontend データ結線（現状 App は home のみ mount、各 feature の HTTP 配線未）
+  2. **P4.4 視覚 full**: playwright/chromium 導入 → headless スクショ → マルチモーダル批評
+  3. **P4.45 wording**: UI 文言の対話校正（human=Class C、提示）
+  4. **P4.5 E2E**: `/flow:e2e` で 004 実行 → 103 green
+  5. **P4.7 release**: 実キー FILL(Class C)→ スマホ実機 → デプロイ(Class B)
+- セキュリティ: SEC-001〜004 実装完了(unit)。SEC-003 Sentry beforeSend / SEC-004 Upstash アダプタは release 配線
+- 各 feature の未決論点: SPEC §8 に登録。実装で大半解決(concept §8 reconcile 済)、release 待ち=特商法販売者情報(論点-003)
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴
@@ -90,3 +95,4 @@
 - 2026-05-27: /flow:secure design L1 完了(High×4 を §3.1 NFR 要件化)→ Phase 1 ゲート充足
 - 2026-05-27: /flow:design で design-system.md 生成(方向A 藍×蜂蜜)→ Phase 1.5 完了、カーソルを Phase 2 へ前進
 - 2026-05-27: /flow:feature 連続設計モードで全 12 対象(横断7+機能5)の設計 4 文書を生成 → Phase 2 完了、カーソルを Phase 3 へ前進
+- 2026-05-27: /flow:tdd 連続実装で全 12 対象 unit 完了(122 tests)+ secure deps(drizzle High 修正)+ audit light(drift reconcile)→ §5 を Phase 3 unit 完了へ更新
