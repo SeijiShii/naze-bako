@@ -70,21 +70,21 @@
 ## 5. 現在地カーソル
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
-- 現在フェーズ: Phase 3 (実装) — **全 12 対象 unit TDD 完了**。次は視覚 full レビュー / E2E / リリース工程
-- 進行中ターゲット: なし（全 12 対象 101/102 生成、unit 実装完了）
-- 最終更新セッション: D20260527_034_audit_light（AUDIT_20260527_1312 で cursor reconcile）
+- 現在フェーズ: Phase 3 (実装) — **unit + app統合 + E2E gate(P4.5) 完了**。次は **P4.45 Wording(Class C 提示)** → P4.7 リリース工程
+- 進行中ターゲット: なし（全 12 対象 unit 完了、app HTTP 統合 + E2E green）
+- 最終更新セッション: D20260527_039_legal_paywall_e2e（no-key 棚卸しで legal/paywall 回収 + cursor reconcile）
 - 最終更新時刻: 2026-05-27
-- 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインシステム, Phase 2 機能設計, **Phase 3 実装(unit)**]
+- 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインシステム, Phase 2 機能設計, **Phase 3 実装(unit)**, **app 統合 + E2E gate(P4.5)**]
   - Phase 3 ゲート: 全 12 対象 101/102 ✅ / **122 unit tests GREEN** / typecheck ✅ / lint(SEC-001 eslint ガード稼働)✅ / vite build ✅
-  - 実装メトリクス: 46+ commits、~6,000 行(src) + テスト。pglite で no-key 検証
-  - deps: drizzle-orm High SQL インジェクション CVE 修正済(0.45.2、SECURITY_DEPS_20260527)
-  - 視覚レビュー: **P4.4b green**(playwright headless スクショ 5 画面、design-system 適合・O41/O43/O45・煽らない・絵文字なし確認、新規逸脱なし)
-- 次の推奨コマンド（残ゲート、すべて no-key Class-A、最後に Class C/B）:
-  1. **app 統合**: routing で全画面到達 + Vercel Functions HTTP API + frontend データ結線（現状 App は home のみ mount、各 feature の HTTP 配線未）
-  2. ~~P4.4 視覚 full~~ ✅ green(headless スクショ確認済)
-  3. **P4.45 wording**: UI 文言の対話校正（human=Class C、提示）
-  4. **P4.5 E2E**: `/flow:e2e` で 004 実行 → 103 green（app の HTTP API 結線が前提）
-  5. **P4.7 release**: 実キー FILL(Class C)→ スマホ実機 → デプロイ(Class B)
+  - **app 統合**: vite dev-api(pglite + stub auth + stub AI、O35)で no-key full-stack。frontend を全 feature の /api へ結線。`/legal/*` は main.tsx 軽量ルーティング + LegalPage
+  - **E2E gate(P4.5) green**: questions 4/4 / investigate 4/4 / reflection 3/3 / feedback 4/4 / export 4/4 / **UC3 状態遷移 3/3** / **legal 7/7** / **paywall 4/4** = 8 本 33 チェック。dev 専用 /api/__reset で run 間分離・2 巡冪等
+  - 視覚レビュー: **P4.4b green**(playwright headless スクショ 5 画面、design-system 適合・O41/O43/O45・煽らない・絵文字なし)
+  - 実装メトリクス: 55+ commits。pglite で no-key 検証。deps High CVE 修正済(drizzle-orm 0.45.2)
+- 次の推奨コマンド:
+  1. ~~app 統合 / P4.4 視覚 / P4.5 E2E~~ ✅ green(no-key 完了)
+  2. **P4.45 Wording**: `/flow:wording` で UI 全文言を対話校正（**human=Class C**、auto-execute せず提示 + 1-decision pause）。release 前必須
+  3. **P4.7 release**: 実キー FILL(Class C)→ スマホ実機(課金系含む)→ デプロイ(Class B)。Release gate 直前に full audit
+- 残 no-key 未結線: ConsentGate(実購入=Stripe と対で release)/ capture-fab(CaptureSheet で代替済の design 案) — いずれも単独 no-key progress を生まない
 - セキュリティ: SEC-001〜004 実装完了(unit)。SEC-003 Sentry beforeSend / SEC-004 Upstash アダプタは release 配線
 - 各 feature の未決論点: SPEC §8 に登録。実装で大半解決(concept §8 reconcile 済)、release 待ち=特商法販売者情報(論点-003)
 <!-- AUTO-GENERATED:END scenario-cursor -->
