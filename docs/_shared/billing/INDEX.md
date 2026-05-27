@@ -15,6 +15,8 @@ Stripe 単発(AI買い切り/PDF/投げ銭)・クレジット残管理。P2・�
 | 002 | [002_billing_PLAN.md](./002_billing_PLAN.md) | 実装計画 | 設計済 | 2026-05-27 | quota→checkout→webhook→実 Stripe inject の 4 Phase |
 | 003 | [003_billing_UNIT_TEST.md](./003_billing_UNIT_TEST.md) | 単体テスト計画 | 設計済 | 2026-05-27 | 実 DB で冪等+超過売りなし 100%、Stripe mock |
 | (004 E2E) | — | — | スキップ | — | investigate/export 004 で Stripe スタブ、実課金は /flow:release B-4 |
+| 101 | [101_billing_IMPL_REPORT.md](./101_billing_IMPL_REPORT.md) | 実装レポート | 実装完了 | 2026-05-27 | prices/quota/webhook/checkout(実 Stripe は release) |
+| 102 | [102_billing_UNIT_TEST_REPORT.md](./102_billing_UNIT_TEST_REPORT.md) | 単体テストレポート | 実装完了 | 2026-05-27 | 8 tests GREEN(mock+pglite)、冪等/超過売りなし |
 
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
