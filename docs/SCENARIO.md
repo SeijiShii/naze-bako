@@ -70,9 +70,9 @@
 ## 5. 現在地カーソル
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
-- 現在フェーズ: Phase 3 (実装) — **unit + app統合 + E2E gate(P4.5) 完了**。次は **P4.45 Wording(Class C 提示)** → P4.7 リリース工程
-- 進行中ターゲット: なし（全 12 対象 unit 完了、app HTTP 統合 + E2E green）
-- 最終更新セッション: D20260527_039_legal_paywall_e2e（no-key 棚卸しで legal/paywall 回収 + cursor reconcile）
+- 現在フェーズ: Phase 3 (実装) — **unit + app統合 + E2E(P4.5) + Wording(P4.45) 完了**。次は **P4.7 リリース工程**（実キー FILL=Class C / 実機 / デプロイ=Class B）
+- 進行中ターゲット: なし（全 12 対象 unit 完了、app HTTP 統合 + E2E green + UI 文言校正済）
+- 最終更新セッション: D20260527_040_wording_all（P4.45 Wording gate 通過 + cursor reconcile）
 - 最終更新時刻: 2026-05-27
 - 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインシステム, Phase 2 機能設計, **Phase 3 実装(unit)**, **app 統合 + E2E gate(P4.5)**]
   - Phase 3 ゲート: 全 12 対象 101/102 ✅ / **122 unit tests GREEN** / typecheck ✅ / lint(SEC-001 eslint ガード稼働)✅ / vite build ✅
@@ -81,9 +81,9 @@
   - 視覚レビュー: **P4.4b green**(playwright headless スクショ 5 画面、design-system 適合・O41/O43/O45・煽らない・絵文字なし)
   - 実装メトリクス: 55+ commits。pglite で no-key 検証。deps High CVE 修正済(drizzle-orm 0.45.2)
 - 次の推奨コマンド:
-  1. ~~app 統合 / P4.4 視覚 / P4.5 E2E~~ ✅ green(no-key 完了)
-  2. **P4.45 Wording**: `/flow:wording` で UI 全文言を対話校正（**human=Class C**、auto-execute せず提示 + 1-decision pause）。release 前必須
-  3. **P4.7 release**: 実キー FILL(Class C)→ スマホ実機(課金系含む)→ デプロイ(Class B)。Release gate 直前に full audit
+  1. ~~app 統合 / P4.4 視覚 / P4.5 E2E / P4.45 Wording~~ ✅ green（no-key Class-A 完了 + 文言校正済）
+  2. **P4.7 release**（次の一手）: `/flow:release` → ① `.env.example` vs `.env.local` 差分の実キー FILL（Class C・provider 別取得ガイド：Clerk/Neon/OpenAI or Claude/Stripe/Sentry/Upstash）② ローカルスマホ実機確認（課金系含む・実課金は B-4 まとめ確認）③ デプロイ（Class B 明示確認、preview 先行）。**Release gate 直前に full audit**
+  3. release 配線で残る実装: SEC-003 Sentry beforeSend / SEC-004 Upstash rate-limit / 実 Clerk(HANDOFF)/ 実 Stripe(購入・PDF・寄付)/ 特商法 販売者情報(論点-003)
 - 残 no-key 未結線: ConsentGate(実購入=Stripe と対で release)/ capture-fab(CaptureSheet で代替済の design 案) — いずれも単独 no-key progress を生まない
 - セキュリティ: SEC-001〜004 実装完了(unit)。SEC-003 Sentry beforeSend / SEC-004 Upstash アダプタは release 配線
 - 各 feature の未決論点: SPEC §8 に登録。実装で大半解決(concept §8 reconcile 済)、release 待ち=特商法販売者情報(論点-003)
