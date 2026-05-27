@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 41（完了 40 + D20260527_003 /flow:auto ルーター進行中。下表は完了分）
-**総 decision 数**: 179
+**総セッション数**: 42（完了 41 + D20260527_003 /flow:auto ルーター進行中。下表は完了分）
+**総 decision 数**: 183
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_042_release_wiring.md](./D20260527_042_release_wiring.md) | 2026-05-27 | /flow:release→build | 本番 api/+実アダプタ+フロント認証(no-key build) | D20260527-180〜183 | 完了 |
 | [D20260527_041_audit_full.md](./D20260527_041_audit_full.md) | 2026-05-27 | /flow:audit | full(Release gate 前、C/H 0・M1・L3) | D20260527-177〜179 | 完了 |
 | [D20260527_040_wording_all.md](./D20260527_040_wording_all.md) | 2026-05-27 | /flow:wording | UI 文言校正(3 点)P4.45 gate 通過 | D20260527-176 | 完了 |
 | [D20260527_039_legal_paywall_e2e.md](./D20260527_039_legal_paywall_e2e.md) | 2026-05-27 | /flow:e2e | legal ページ(7/7)+ paywall(4/4)+ dev-api 分離 | D20260527-173〜175 | 完了 |
@@ -61,6 +62,10 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-183 | build | 決済導線+寄付UI | checkout 結線+寄付 CTA で AUDIT-monetization-001 解消、実 Stripe は release | auto-recommended | D20260527_042_release_wiring.md |
+| D20260527-182 | build | フロント認証 | apiFetch トークン付与+keyed/keyless ガード、keyless で E2E green 維持 | auto-recommended | D20260527_042_release_wiring.md |
+| D20260527-181 | build | 本番 HTTP 層 | route-api 共通化+実アダプタ4+api/2関数+vercel.json+SDK、O51 バンドル/import 検証 | auto-recommended | D20260527_042_release_wiring.md |
+| D20260527-180 | /flow:release→build | 本番配線判断 | 未実装の本番バックエンドを今 no-key でビルド（§4.5.1#0、共通ルーター方式） | explicit-choice | D20260527_042_release_wiring.md |
 | D20260527-179 | /flow:audit | drift シュート | Class-A 2 件 reconcile、Medium 寄付UI/Low Upstash は release 委譲、C/H 0 で gate 通過 | auto-recommended | D20260527_041_audit_full.md |
 | D20260527-178 | /flow:audit | カテゴリ検査 | full 検出 C0/H0/M1/L3、構造・依存・論点・観点・法務・テスト健全、トレンド改善 | auto-recommended | D20260527_041_audit_full.md |
 | D20260527-177 | /flow:audit | 入力収集 | full scope、過去 AUDIT 1件、抑制なし、AI_LOG 40 ファイル | auto-recommended | D20260527_041_audit_full.md |
