@@ -30,7 +30,7 @@
 | 2 | [_shared/auth](./_shared/auth/) | 設計済 | ✅ (2026-05-27) | [INDEX](./_shared/auth/INDEX.md) |
 | 2 | [_shared/ai](./_shared/ai/) | 設計済 | ✅ (2026-05-27) | [INDEX](./_shared/ai/INDEX.md) |
 | 2 | [_shared/billing](./_shared/billing/) | 設計済 | ✅ (2026-05-27) | [INDEX](./_shared/billing/INDEX.md) |
-| 2 | [_shared/legal](./_shared/legal/) | 設計前 | ❌ | [INDEX](./_shared/legal/INDEX.md) |
+| 2 | [_shared/legal](./_shared/legal/) | 設計済 | ✅ (2026-05-27) | [INDEX](./_shared/legal/INDEX.md) |
 | 2 | [_shared/service-info](./_shared/service-info/) | 設計前 | ❌ | [INDEX](./_shared/service-info/INDEX.md) |
 
 ## 見積もり
