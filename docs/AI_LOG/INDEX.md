@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 14
-**総 decision 数**: 93
+**総セッション数**: 15
+**総 decision 数**: 99
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_016_feature_reflection.md](./D20260527_016_feature_reflection.md) | 2026-05-27 | /flow:feature | reflection | D20260527-094〜099 | 完了 |
 | [D20260527_015_feature_investigate.md](./D20260527_015_feature_investigate.md) | 2026-05-27 | /flow:feature | investigate | D20260527-088〜093 | 完了 |
 | [D20260527_014_feature_feedback.md](./D20260527_014_feature_feedback.md) | 2026-05-27 | /flow:feature | feedback | D20260527-082〜087 | 完了 |
 | [D20260527_013_feature_questions.md](./D20260527_013_feature_questions.md) | 2026-05-27 | /flow:feature | questions | D20260527-076〜081 | 完了 |
@@ -35,6 +36,12 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-099 | /flow:feature | Step 6 | reflection E2E 表示/period/空状態+L1/L2 | auto-recommended | D20260527_016_feature_reflection.md |
+| D20260527-098 | /flow:feature | Step 5 | reflection UNIT_TEST 自分のみ集計 100% | auto-recommended | D20260527_016_feature_reflection.md |
+| D20260527-097 | /flow:feature | Step 4 | reflection PLAN aggregate→dashboard 2 Phase | auto-recommended | D20260527_016_feature_reflection.md |
+| D20260527-096 | /flow:feature | Step 3 | reflection SPEC 集計+好奇心の地図+煽らない | auto-recommended | D20260527_016_feature_reflection.md |
+| D20260527-095 | /flow:feature | Step 2 | reflection タグ feature/auth-required/analytics | auto-recommended | D20260527_016_feature_reflection.md |
+| D20260527-094 | /flow:feature | Step 0 | 連続設計 対象11=reflection(P4) | auto-recommended | D20260527_016_feature_reflection.md |
 | D20260527-093 | /flow:feature | Step 6 | investigate E2E 調査/memo/paywall(O43)/fallback | auto-recommended | D20260527_015_feature_investigate.md |
 | D20260527-092 | /flow:feature | Step 5 | investigate UNIT_TEST 消費整合 100% | auto-recommended | D20260527_015_feature_investigate.md |
 | D20260527-091 | /flow:feature | Step 4 | investigate PLAN API+消費→UI→Paywall 3 Phase | auto-recommended | D20260527_015_feature_investigate.md |
