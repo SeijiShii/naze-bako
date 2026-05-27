@@ -6,6 +6,11 @@ import { investigations, pdfPurchases } from "../schema";
 export { questionsRepo, questionsAggregate } from "./questions";
 export { aiUsageRepo } from "./ai-usage";
 export { creditsRepo } from "./credits";
+export {
+  feedbackRepo,
+  type FeedbackType,
+  type RecordFeedbackInput,
+} from "./feedback";
 
 // features は schema を直接 import できない（SEC-001 ガード）ため、型はここから再エクスポート。
 export type {
