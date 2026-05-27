@@ -19,6 +19,8 @@
 | Clerk | `CLERK_SECRET_KEY` / `CLERK_PUBLISHABLE_KEY` | 認証(ゲスト/段階的) | clerk.com | Free 10k MAU | — |
 | Neon | `DATABASE_URL` | DB 接続 | neon.tech | Free | — |
 | Sentry | `SENTRY_DSN` | エラー監視 | sentry.io | Free 5k events/月 | beforeSend で PII マスク |
+| Upstash | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | レート制限(SEC-004、本番は in-memory→Upstash) | upstash.com | Free 10k cmd/日 | AI 調査 API 濫用防止の release provider |
+| service-hub | `SERVICE_INFO_TOKEN` | service-info pull の共有秘密(O48) | (自己発行) | — | `/api/hub/service-info` 認証用 |
 
 > **AI / Stripe キーは server side のみで使用、ブラウザ非露出。`.gitignore` で `.env*.local` 除外必須。**
 
