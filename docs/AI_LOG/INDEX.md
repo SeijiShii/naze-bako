@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 10
-**総 decision 数**: 69
+**総セッション数**: 11
+**総 decision 数**: 75
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_012_feature__shared_service-info.md](./D20260527_012_feature__shared_service-info.md) | 2026-05-27 | /flow:feature | _shared/service-info | D20260527-070〜075 | 完了 |
 | [D20260527_011_feature__shared_legal.md](./D20260527_011_feature__shared_legal.md) | 2026-05-27 | /flow:feature | _shared/legal | D20260527-064〜069 | 完了 |
 | [D20260527_010_feature__shared_billing.md](./D20260527_010_feature__shared_billing.md) | 2026-05-27 | /flow:feature | _shared/billing | D20260527-058〜063 | 完了 |
 | [D20260527_009_feature__shared_ai.md](./D20260527_009_feature__shared_ai.md) | 2026-05-27 | /flow:feature | _shared/ai | D20260527-052〜057 | 完了 |
@@ -31,6 +32,12 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-075 | /flow:feature | Step 6 | service-info E2E スキップ→契約テスト | auto-recommended | D20260527_012_feature__shared_service-info.md |
+| D20260527-074 | /flow:feature | Step 5 | service-info UNIT_TEST 集計+PII 非含有 100% | auto-recommended | D20260527_012_feature__shared_service-info.md |
+| D20260527-073 | /flow:feature | Step 4 | service-info PLAN collect→endpoint 2 Phase | auto-recommended | D20260527_012_feature__shared_service-info.md |
+| D20260527-072 | /flow:feature | Step 3 | service-info SPEC 最小+PII 非含有+トークン | auto-recommended | D20260527_012_feature__shared_service-info.md |
+| D20260527-071 | /flow:feature | Step 2 | service-info タグ cross-cutting/analytics | auto-recommended | D20260527_012_feature__shared_service-info.md |
+| D20260527-070 | /flow:feature | Step 0 | 連続設計 対象7=_shared/service-info(P2) | auto-recommended | D20260527_012_feature__shared_service-info.md |
 | D20260527-069 | /flow:feature | Step 6 | legal E2E スキップ→購入 E2E に内包 | auto-recommended | D20260527_011_feature__shared_legal.md |
 | D20260527-068 | /flow:feature | Step 5 | legal UNIT_TEST 文言+ゲート分岐 100% | auto-recommended | D20260527_011_feature__shared_legal.md |
 | D20260527-067 | /flow:feature | Step 4 | legal PLAN ページ+フッタ→ConsentGate 2 Phase | auto-recommended | D20260527_011_feature__shared_legal.md |
