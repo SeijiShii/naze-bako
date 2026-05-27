@@ -11,7 +11,10 @@
 ## ファイル一覧（番号順）
 | 番号 | ファイル | 種別 | 状態 | 最終更新 | 短い説明 |
 |---|---|---|---|---|---|
-| (まだ設計文書なし。`/flow:feature export` で生成) |
+| 001 | [001_export_SPEC.md](./001_export_SPEC.md) | 仕様書 | 設計済 | 2026-05-27 | PDF ¥100 買い切り + CSV/JSON 可搬性 + O43 + CSV エスケープ |
+| 002 | [002_export_PLAN.md](./002_export_PLAN.md) | 実装計画 | 設計済 | 2026-05-27 | データ可搬性→PDF 生成+購入→画面(O43) 3 Phase |
+| 003 | [003_export_UNIT_TEST.md](./003_export_UNIT_TEST.md) | 単体テスト計画 | 設計済 | 2026-05-27 | CSV エスケープ+所有者 100%、生成失敗で非消費 |
+| 004 | [004_export_E2E_TEST.md](./004_export_E2E_TEST.md) | E2E テスト計画 | 設計済 | 2026-05-27 | PDF 購入→生成→DL + データ書き出し + O43 |
 
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
@@ -23,7 +26,7 @@
 - 実装コード: §1.4 参照
 
 ## 機能性質タグ
-- (まだ未確定。`/flow:feature` 実行時に決定)
+- feature / auth-required / stateful(pdf_purchase)
 
 <!-- auto-generated-end -->
 

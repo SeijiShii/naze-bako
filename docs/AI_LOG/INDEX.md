@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 15
-**総 decision 数**: 99
+**総セッション数**: 16
+**総 decision 数**: 105
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_017_feature_export.md](./D20260527_017_feature_export.md) | 2026-05-27 | /flow:feature | export | D20260527-100〜105 | 完了 |
 | [D20260527_016_feature_reflection.md](./D20260527_016_feature_reflection.md) | 2026-05-27 | /flow:feature | reflection | D20260527-094〜099 | 完了 |
 | [D20260527_015_feature_investigate.md](./D20260527_015_feature_investigate.md) | 2026-05-27 | /flow:feature | investigate | D20260527-088〜093 | 完了 |
 | [D20260527_014_feature_feedback.md](./D20260527_014_feature_feedback.md) | 2026-05-27 | /flow:feature | feedback | D20260527-082〜087 | 完了 |
@@ -36,6 +37,12 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-105 | /flow:feature | Step 6 | export E2E PDF購入→生成→DL+データ書出+O43 | auto-recommended | D20260527_017_feature_export.md |
+| D20260527-104 | /flow:feature | Step 5 | export UNIT_TEST CSV エスケープ+所有者 100% | auto-recommended | D20260527_017_feature_export.md |
+| D20260527-103 | /flow:feature | Step 4 | export PLAN 可搬性→PDF生成→画面 3 Phase | auto-recommended | D20260527_017_feature_export.md |
+| D20260527-102 | /flow:feature | Step 3 | export SPEC PDF¥100+CSV/JSON+O43+非消費 | auto-recommended | D20260527_017_feature_export.md |
+| D20260527-101 | /flow:feature | Step 2 | export タグ feature/auth-required/stateful | auto-recommended | D20260527_017_feature_export.md |
+| D20260527-100 | /flow:feature | Step 0 | 連続設計 対象12=export(P4 最後) | auto-recommended | D20260527_017_feature_export.md |
 | D20260527-099 | /flow:feature | Step 6 | reflection E2E 表示/period/空状態+L1/L2 | auto-recommended | D20260527_016_feature_reflection.md |
 | D20260527-098 | /flow:feature | Step 5 | reflection UNIT_TEST 自分のみ集計 100% | auto-recommended | D20260527_016_feature_reflection.md |
 | D20260527-097 | /flow:feature | Step 4 | reflection PLAN aggregate→dashboard 2 Phase | auto-recommended | D20260527_016_feature_reflection.md |
