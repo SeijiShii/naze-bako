@@ -1,0 +1,48 @@
+/* デザイントークン — design-system.md §2-4（方向A 藍×蜂蜜×生成り）を CSS 変数に。
+   Tailwind theme（tailwind.config.ts）がこれらを意味名ユーティリティへマップする。 */
+:root {
+  /* §2.1 ベース / 面 */
+  --color-canvas: #f6f1e7;
+  --color-surface: #fffdf8;
+  --color-surface-raised: #ffffff;
+  --color-border: #e3dccc;
+  --color-border-strong: #cfc6b2;
+
+  /* §2.2 テキスト */
+  --color-fg: #26262b;
+  --color-fg-muted: #6b6658;
+  --color-fg-subtle: #8c8676;
+
+  /* §2.3 主色（藍）/ アクセント（蜂蜜） */
+  --color-primary: #2c3e63;
+  --color-primary-hover: #233252;
+  --color-primary-fg: #fffdf8;
+  --color-primary-soft: #e6eaf2;
+  --color-accent: #e0a12f;
+  --color-accent-hover: #c8881c;
+  --color-accent-soft: #fbefd2;
+  --color-accent-fg: #3a2a06;
+
+  /* §2.4 状態色 */
+  --color-status-unexplored-fg: #6b6658;
+  --color-status-unexplored-bg: #efe8d8;
+  --color-status-resolved-fg: #3a2a06;
+  --color-status-resolved-bg: #fbefd2;
+  --color-status-mulling-fg: #7e78a0;
+  --color-status-mulling-bg: #ece9f2;
+
+  /* §2.5 汎用フィードバック */
+  --color-success: #5c8a66;
+  --color-danger: #b5503e;
+  --color-focus-ring: rgba(224, 161, 47, 0.6);
+
+  /* §4.2 角丸 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* §4.3 影（穏やか・藍ベース低エレベーション） */
+  --shadow-sm: 0 1px 2px rgba(44, 62, 99, 0.06);
+  --shadow-md: 0 4px 12px rgba(44, 62, 99, 0.08);
+}
