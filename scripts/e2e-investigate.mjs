@@ -15,14 +15,14 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await page.goto(base, { waitUntil: 'networkidle' });
 
-// 前提: 問いを 1 件投稿（investigate の対象を作る）
-const title = 'なんで空は青いんだろう?';
+// 前提: 問いを 1 件投稿（investigate の対象を作る）。dev-api 蓄積に備えタイトル一意化。
+const title = `なんで空は青いんだろう?#${Date.now()}`;
 await page.getByLabel('title').fill(title);
 await page.getByRole('button', { name: '問いを貯める' }).click();
 await page.waitForTimeout(400);
 
 // UC2-S1: 問いを開く → 調査パネル（「AI に聞く / 自分でメモ」）
-await page.getByRole('heading', { level: 2, name: title }).click();
+await page.getByRole('heading', { level: 2, name: title }).first().click();
 await page.waitForTimeout(200);
 check('UC2 調査パネルに「AI に聞く」表示', await page.getByRole('button', { name: 'AI に聞く' }).isVisible());
 

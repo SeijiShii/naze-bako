@@ -52,8 +52,9 @@ function reflectionFrom(
 
 export function App() {
   const [view, setView] = useState<View>("home");
-  const { items, error, create } = useQuestions(); // /api/questions に結線（dev-api / 本番 Functions）
+  const { items, error, create, update } = useQuestions(); // /api/questions に結線（dev-api / 本番 Functions）
   const [investigating, setInvestigating] = useState<string | null>(null);
+  const [flash, setFlash] = useState<string | null>(null); // 控えめな確認（UC3 スッキリ）
 
   // 振り返りはサーバ集計（/api/reflection、SQL 集計）を正とする。未取得時は手元の問いから即時表示。
   const localSummary = useMemo(() => reflectionFrom(items), [items]);
@@ -91,6 +92,27 @@ export function App() {
     URL.revokeObjectURL(url);
   };
 
+  // UC3 状態遷移。分かった→resolved（一言を添える）/ もやもや→mulling。chip がサーバ正で更新される。
+  const resolveQuestion = async (id: string, note: string) => {
+    await update(id, { status: "resolved", resolutionNote: note || undefined });
+    setInvestigating(null);
+    setFlash("スッキリ！ 記録しました。");
+    setTimeout(() => setFlash(null), 2400);
+  };
+  const mullQuestion = async (id: string) => {
+    await update(id, { status: "mulling" });
+    setInvestigating(null);
+  };
+  // 自分でメモ（AI 不使用・枠消費なし、UC2）: 記録して閉じる。
+  const memoQuestion = async (id: string, summary: string) => {
+    await fetch(`/api/questions/${id}/memo`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ summary }),
+    });
+    setInvestigating(null);
+  };
+
   // フィードバック送信（匿名可、O40）: route 文脈のみ付与（PII なし）。
   const submitFeedback = (
     input:
@@ -105,6 +127,15 @@ export function App() {
 
   return (
     <AppShell footer={<LegalFooter />}>
+      {flash && (
+        <p
+          role="status"
+          aria-live="polite"
+          className="mb-3 rounded-lg bg-primary-soft px-3 py-2 text-sm text-primary"
+        >
+          {flash}
+        </p>
+      )}
       <nav
         aria-label="メニュー"
         className="mb-4 flex gap-2 border-b border-border pb-2"
@@ -143,9 +174,12 @@ export function App() {
               );
               return r.json();
             }}
-            onMemo={() => setInvestigating(null)}
+            onMemo={(summary) => void memoQuestion(investigatingQ.id, summary)}
             onPurchase={() => {}}
-            onSummarize={() => setInvestigating(null)}
+            onSummarize={(summary) =>
+              void resolveQuestion(investigatingQ.id, summary)
+            }
+            onMull={() => void mullQuestion(investigatingQ.id)}
           />
         ) : (
           <>
