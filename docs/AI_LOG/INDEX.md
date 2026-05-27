@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 29
-**総 decision 数**: 153
+**総セッション数**: 30
+**総 decision 数**: 156
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_031_tdd_export.md](./D20260527_031_tdd_export.md) | 2026-05-27 | /flow:tdd | export | D20260527-154〜156 | 完了 |
 | [D20260527_030_tdd_reflection.md](./D20260527_030_tdd_reflection.md) | 2026-05-27 | /flow:tdd | reflection | D20260527-152〜153 | 完了 |
 | [D20260527_029_tdd_investigate.md](./D20260527_029_tdd_investigate.md) | 2026-05-27 | /flow:tdd | investigate | D20260527-149〜151 | 完了 |
 | [D20260527_028_tdd_feedback.md](./D20260527_028_tdd_feedback.md) | 2026-05-27 | /flow:tdd | feedback | D20260527-146〜148 | 完了 |

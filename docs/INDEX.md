@@ -21,7 +21,7 @@
 | 3 | ❌ | [feedback](./feedback/) | ✅実装完了(unit) | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./feedback/INDEX.md) |
 | 4 | ❌ | [investigate](./investigate/) | ✅実装完了(unit) | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./investigate/INDEX.md) |
 | 4 | ❌ | [reflection](./reflection/) | ✅実装完了(unit) | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./reflection/INDEX.md) |
-| 4 | ❌ | [export](./export/) | 設計済 | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./export/INDEX.md) |
+| 4 | ❌ | [export](./export/) | ✅実装完了(unit) | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./export/INDEX.md) |
 
 ## 横断フォルダ
 | 優先度 | フォルダ | 状態 | 設計完了 | INDEX |
