@@ -15,6 +15,8 @@ AI 調査・無料枠/買い切り消費。P4・コア有料ループ。
 | 002 | [002_investigate_PLAN.md](./002_investigate_PLAN.md) | 実装計画 | 設計済 | 2026-05-27 | API+消費整合→調査UI→Paywall+fallback 3 Phase |
 | 003 | [003_investigate_UNIT_TEST.md](./003_investigate_UNIT_TEST.md) | 単体テスト計画 | 設計済 | 2026-05-27 | 消費整合(成功時のみ+超過なし)100% |
 | 004 | [004_investigate_E2E_TEST.md](./004_investigate_E2E_TEST.md) | E2E テスト計画 | 設計済 | 2026-05-27 | 調査/memo/paywall(O43)/fallback + 視覚 L1/L2 |
+| 101 | [101_investigate_IMPL_REPORT.md](./101_investigate_IMPL_REPORT.md) | 実装レポート | 実装完了 | 2026-05-27 | コア有料ループ(消費整合 R3 + O43/注記/memo) |
+| 102 | [102_investigate_UNIT_TEST_REPORT.md](./102_investigate_UNIT_TEST_REPORT.md) | 単体テストレポート | 実装完了 | 2026-05-27 | 10 tests GREEN。E2E は /flow:e2e |
 
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
