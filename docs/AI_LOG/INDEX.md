@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 16
-**総 decision 数**: 105
+**総セッション数**: 17
+**総 decision 数**: 107
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_018_estimate_refined.md](./D20260527_018_estimate_refined.md) | 2026-05-27 | /flow:estimate | whole (refined) | D20260527-106〜107 | 完了 |
 | [D20260527_017_feature_export.md](./D20260527_017_feature_export.md) | 2026-05-27 | /flow:feature | export | D20260527-100〜105 | 完了 |
 | [D20260527_016_feature_reflection.md](./D20260527_016_feature_reflection.md) | 2026-05-27 | /flow:feature | reflection | D20260527-094〜099 | 完了 |
 | [D20260527_015_feature_investigate.md](./D20260527_015_feature_investigate.md) | 2026-05-27 | /flow:feature | investigate | D20260527-088〜093 | 完了 |
@@ -37,6 +38,8 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-107 | /flow:estimate | Step 10.5 | キャリブレ=デフォルト(実績なし)、band ±80% | auto-recommended | D20260527_018_estimate_refined.md |
+| D20260527-106 | /flow:estimate | Step 6/11 | refined: Std 171f/10,900 行/14h/1.8M(+118% 行) | auto-recommended | D20260527_018_estimate_refined.md |
 | D20260527-105 | /flow:feature | Step 6 | export E2E PDF購入→生成→DL+データ書出+O43 | auto-recommended | D20260527_017_feature_export.md |
 | D20260527-104 | /flow:feature | Step 5 | export UNIT_TEST CSV エスケープ+所有者 100% | auto-recommended | D20260527_017_feature_export.md |
 | D20260527-103 | /flow:feature | Step 4 | export PLAN 可搬性→PDF生成→画面 3 Phase | auto-recommended | D20260527_017_feature_export.md |

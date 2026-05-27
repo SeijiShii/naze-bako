@@ -36,6 +36,7 @@
 ## 見積もり
 | ファイル | 種別 | 最終更新 |
 |---|---|---|
+| [refined_20260527_naze-bako.md](./estimates/refined_20260527_naze-bako.md) | 全体・refined (Std ~171 files / ~10,900 lines / ~14h / ~1.8M tokens) | 2026-05-27 |
 | [initial_20260527_naze-bako.md](./estimates/initial_20260527_naze-bako.md) | 全体・初回 rough (Std ~118 files / ~5,000 lines / ~18h / ~1.3M tokens) | 2026-05-27 |
 
 ## AI アクセスガイド
