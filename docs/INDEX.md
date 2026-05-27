@@ -18,7 +18,7 @@
 | 優先度 | 基盤 | フォルダ | 状態 | 設計完了 | 改修件数 | バグ修正件数 | クレーム件数 | INDEX |
 |---|---|---|---|---|---|---|---|---|
 | 3 | ✅ | [questions](./questions/) | ✅実装完了(unit) | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./questions/INDEX.md) |
-| 3 | ❌ | [feedback](./feedback/) | 設計済 | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./feedback/INDEX.md) |
+| 3 | ❌ | [feedback](./feedback/) | ✅実装完了(unit) | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./feedback/INDEX.md) |
 | 4 | ❌ | [investigate](./investigate/) | 設計済 | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./investigate/INDEX.md) |
 | 4 | ❌ | [reflection](./reflection/) | 設計済 | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./reflection/INDEX.md) |
 | 4 | ❌ | [export](./export/) | 設計済 | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./export/INDEX.md) |
