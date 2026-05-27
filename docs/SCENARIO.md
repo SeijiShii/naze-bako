@@ -70,16 +70,18 @@
 ## 5. 現在地カーソル
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
-- 現在フェーズ: Phase 2 (機能設計) 着手前
-- 進行中ターゲット: なし（Phase 1 + Phase 1.5 完了。次は優先度 1 の横断基盤設計）
-- 最終更新セッション: D20260527_005_design_system
+- 現在フェーズ: Phase 2 (機能設計) 完了 → Phase 3 (実装) 着手前
+- 進行中ターゲット: なし（全 12 対象 001〜004 設計済。横断7 + 機能5）
+- 最終更新セッション: D20260527_017_feature_export
 - 最終更新時刻: 2026-05-27
-- 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインシステム]
-  - Phase 1 ゲート: concept 全節 ✅ / secure design L1(High×4 を §3.1 NFR 要件化)✅ / 初回見積 ✅
-  - Phase 1.5 ゲート: design-system.md 生成 ✅ / トークン反映は実装後(scaffold 後に /flow:design 適用)
-- 次の推奨コマンド: /flow:feature（優先度順: _shared/db → _shared/ui → auth/ai/billing/legal/service-info → questions/feedback → investigate/reflection/export）
-- 見積: initial(rough) 済 → Phase 2 最初の 1 feature 完了後に refined へ再校正(SCENARIO §3)
-- セキュリティ要件(各 feature 設計で展開): SEC-001 認可マトリクス / SEC-002 Zod+sanitize / SEC-003 Sentry beforeSend / SEC-004 レート制限（concept §3.1, §8 論点-006〜009）
+- 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインシステム, Phase 2 機能設計]
+  - Phase 1 ゲート: concept 全節 ✅ / secure design L1(High×4 §3.1 NFR)✅ / 初回見積 ✅
+  - Phase 1.5 ゲート: design-system.md 生成 ✅ / トークン反映は実装後
+  - Phase 2 ゲート: 全 12 対象 設計 4 文書生成 ✅(cross-cutting は E2E スキップ)
+- 次の推奨コマンド: /flow:estimate(refined 再校正) → /flow:spec-review(各 feature 設計レビュー、P3.7) → /flow:tdd(Phase 3 連続実装)
+- 見積: initial(rough) 済 → 全設計完了につき refined へ再校正(SCENARIO §3、estimate 2 回目)
+- セキュリティ要件展開済: SEC-001 ownedRepo 所有者強制 / SEC-002 Zod+sanitize+CSV エスケープ / SEC-003 PII scrub+ログ非保持 / SEC-004 レート制限（各 SPEC に反映）
+- 各 feature の未決論点: 各 SPEC §8 に登録(Q/INV/EXP/REF/AUTH/BILL/AI/LEGAL/SVC/DB/UI-系)。実装着手時に確定
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴
@@ -87,3 +89,4 @@
 - 2026-05-27: /flow:concept で初回生成(新規 MVP 立ち上げシナリオ、auto-pick)
 - 2026-05-27: /flow:secure design L1 完了(High×4 を §3.1 NFR 要件化)→ Phase 1 ゲート充足
 - 2026-05-27: /flow:design で design-system.md 生成(方向A 藍×蜂蜜)→ Phase 1.5 完了、カーソルを Phase 2 へ前進
+- 2026-05-27: /flow:feature 連続設計モードで全 12 対象(横断7+機能5)の設計 4 文書を生成 → Phase 2 完了、カーソルを Phase 3 へ前進
