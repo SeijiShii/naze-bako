@@ -61,4 +61,16 @@ export default tseslint.config(
     files: ["src/features/**/*.test.ts", "src/features/**/*.test.tsx"],
     rules: { "no-restricted-imports": "off" },
   },
+  {
+    // Node スクリプト(.mjs)は Node グローバルを許可。
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        process: "readonly",
+        console: "readonly",
+        URL: "readonly",
+        setTimeout: "readonly",
+      },
+    },
+  },
 );

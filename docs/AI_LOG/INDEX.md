@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 34
-**総 decision 数**: 165
+**総セッション数**: 35
+**総 decision 数**: 167
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_036_e2e_questions.md](./D20260527_036_e2e_questions.md) | 2026-05-27 | /flow:e2e | questions(4/4 PASS) | D20260527-166〜167 | 完了 |
 | [D20260527_035_design_review_full.md](./D20260527_035_design_review_full.md) | 2026-05-27 | /flow:design | review-only(headless GREEN) | D20260527-165 | 完了 |
 | [D20260527_034_audit_light.md](./D20260527_034_audit_light.md) | 2026-05-27 | /flow:audit | light(drift reconcile) | D20260527-162〜164 | 完了 |
 | [D20260527_033_secure_deps.md](./D20260527_033_secure_deps.md) | 2026-05-27 | /flow:secure | deps(High×1 修正) | D20260527-159〜161 | 完了 |

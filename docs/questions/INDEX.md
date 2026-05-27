@@ -17,6 +17,7 @@
 | 004 | [004_questions_E2E_TEST.md](./004_questions_E2E_TEST.md) | E2E テスト計画 | 設計済 | 2026-05-27 | CRUD+状態遷移+データ引き継ぎ owner+視覚 L1/L2 |
 | 101 | [101_questions_IMPL_REPORT.md](./101_questions_IMPL_REPORT.md) | 実装レポート | 実装完了 | 2026-05-27 | CRUD+状態遷移+楽観 UI + app shell(vite build✓) |
 | 102 | [102_questions_UNIT_TEST_REPORT.md](./102_questions_UNIT_TEST_REPORT.md) | 単体テストレポート | 実装完了 | 2026-05-27 | 15 tests GREEN。E2E は /flow:e2e(P4.5) |
+| 103 | [103_questions_E2E_REPORT.md](./103_questions_E2E_REPORT.md) | E2E 実行レポート | E2E green(core) | 2026-05-27 | 4/4 PASS(full-stack no-key) |
 
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |

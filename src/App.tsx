@@ -6,10 +6,7 @@ import { LegalFooter } from "@/components/legal/legal-footer";
 import { FeedbackWidget } from "@/components/feedback/feedback-widget";
 import { CaptureSheet } from "@/features/questions/CaptureSheet";
 import { QuestionList } from "@/features/questions/QuestionList";
-import {
-  addOptimistic,
-  type OptimisticState,
-} from "@/features/questions/optimistic";
+import { useQuestions } from "@/features/questions/use-questions";
 import { ReflectionDashboard } from "@/features/reflection/ReflectionDashboard";
 import type { ReflectionSummary } from "@/features/reflection/api";
 import { ExportPanel } from "@/features/export/ExportPanel";
@@ -55,25 +52,12 @@ function reflectionFrom(
 
 export function App() {
   const [view, setView] = useState<View>("home");
-  const [state, setState] = useState<OptimisticState>({
-    items: [],
-    pending: new Set(),
-  });
+  const { items, error, create } = useQuestions(); // /api/questions に結線（dev-api / 本番 Functions）
   const [investigating, setInvestigating] = useState<string | null>(null);
 
-  const onCapture = (input: { title: string }) =>
-    setState((s) =>
-      addOptimistic(s, {
-        id: crypto.randomUUID(),
-        title: input.title,
-        status: "unexplored",
-        tags: [],
-        createdAt: new Date().toISOString().slice(0, 10),
-      }),
-    );
-  // TODO(統合): 各ハンドラを /api（Vercel Functions: questions/investigate/billing/export）へ結線。
-  const summary = useMemo(() => reflectionFrom(state.items), [state.items]);
-  const investigatingQ = state.items.find((q) => q.id === investigating);
+  // TODO(統合): investigate/billing/export のハンドラも /api へ結線（次スライス）。
+  const summary = useMemo(() => reflectionFrom(items), [items]);
+  const investigatingQ = items.find((q) => q.id === investigating);
 
   return (
     <AppShell footer={<LegalFooter />}>
@@ -119,10 +103,15 @@ export function App() {
         ) : (
           <>
             <div className="mb-6">
-              <CaptureSheet onSubmit={onCapture} />
+              <CaptureSheet onSubmit={(input) => void create(input.title)} />
             </div>
+            {error && (
+              <p role="alert" className="mb-3 text-sm text-danger">
+                {error}
+              </p>
+            )}
             <QuestionList
-              questions={state.items}
+              questions={items}
               onOpen={(id) => setInvestigating(id)}
             />
           </>
