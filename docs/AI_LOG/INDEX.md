@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 6
-**総 decision 数**: 45
+**総セッション数**: 7
+**総 decision 数**: 51
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_008_feature__shared_auth.md](./D20260527_008_feature__shared_auth.md) | 2026-05-27 | /flow:feature | _shared/auth | D20260527-046〜051 | 完了 |
 | [D20260527_007_feature__shared_ui.md](./D20260527_007_feature__shared_ui.md) | 2026-05-27 | /flow:feature | _shared/ui | D20260527-041〜045 | 完了 |
 | [D20260527_006_feature__shared_db.md](./D20260527_006_feature__shared_db.md) | 2026-05-27 | /flow:feature | _shared/db | D20260527-035〜040 | 完了 |
 | [D20260527_005_design_system.md](./D20260527_005_design_system.md) | 2026-05-27 | /flow:design | design-system (NEW) | D20260527-032〜034 | 完了 |
@@ -27,6 +28,12 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-051 | /flow:feature | Step 6 | auth E2E スキップ→data-handoff は questions 004 | auto-recommended | D20260527_008_feature__shared_auth.md |
+| D20260527-050 | /flow:feature | Step 5 | auth UNIT_TEST provider mock+実 DB tx | auto-recommended | D20260527_008_feature__shared_auth.md |
+| D20260527-049 | /flow:feature | Step 4 | auth PLAN interface→resolver→guard→link→inject | auto-recommended | D20260527_008_feature__shared_auth.md |
+| D20260527-048 | /flow:feature | Step 3 | auth SPEC O22 段階認証+userId 出所(SEC-001) | auto-recommended | D20260527_008_feature__shared_auth.md |
+| D20260527-047 | /flow:feature | Step 2 | auth タグ cross-cutting/auth-required/stateful | auto-recommended | D20260527_008_feature__shared_auth.md |
+| D20260527-046 | /flow:feature | Step 0 | 連続設計 対象3=_shared/auth(P2) | auto-recommended | D20260527_008_feature__shared_auth.md |
 | D20260527-045 | /flow:feature | Step 5 | ui UNIT_TEST role/aria/トークン+E2E スキップ | auto-recommended | D20260527_007_feature__shared_ui.md |
 | D20260527-044 | /flow:feature | Step 4 | ui PLAN tokens→primitives→composites 3 Phase | auto-recommended | D20260527_007_feature__shared_ui.md |
 | D20260527-043 | /flow:feature | Step 3 | ui SPEC design-system→コンポーネント/O41/O45 | auto-recommended | D20260527_007_feature__shared_ui.md |

@@ -11,7 +11,10 @@ Clerk ゲスト/段階的認証。P2・基盤。
 ## ファイル一覧（番号順）
 | 番号 | ファイル | 種別 | 状態 | 最終更新 | 短い説明 |
 |---|---|---|---|---|---|
-| (まだ設計文書なし。`/flow:feature _shared/auth` で生成) |
+| 001 | [001_auth_SPEC.md](./001_auth_SPEC.md) | 仕様書 | 設計済 | 2026-05-27 | 段階的認証 O22 + userId 解決(SEC-001) + データ引き継ぎ |
+| 002 | [002_auth_PLAN.md](./002_auth_PLAN.md) | 実装計画 | 設計済 | 2026-05-27 | AuthProvider interface→resolver→guard→link→実 Clerk inject |
+| 003 | [003_auth_UNIT_TEST.md](./003_auth_UNIT_TEST.md) | 単体テスト計画 | 設計済 | 2026-05-27 | provider mock + 実 DB(連携 tx)、SEC-001 100% |
+| (004 E2E) | — | — | スキップ | — | data-handoff は questions 004 が owner 検証 |
 
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
@@ -23,7 +26,7 @@ Clerk ゲスト/段階的認証。P2・基盤。
 - 実装コード: §1.4 参照
 
 ## 機能性質タグ
-- (まだ未確定。`/flow:feature` 実行時に決定)
+- cross-cutting / auth-required / stateful(匿名→検証済の昇格)
 
 <!-- auto-generated-end -->
 
