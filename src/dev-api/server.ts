@@ -7,7 +7,6 @@ import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
-import { eq } from "drizzle-orm";
 import type { DB } from "@/db/client";
 import { schema, users } from "@/db/schema";
 import {

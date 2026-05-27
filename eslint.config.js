@@ -70,6 +70,8 @@ export default tseslint.config(
         console: "readonly",
         URL: "readonly",
         setTimeout: "readonly",
+        fetch: "readonly", // Node 18+ グローバル fetch（dev-api 叩き / __reset）
+        Node: "readonly", // page.evaluate 内 DOM 定数（DOCUMENT_POSITION_*）
       },
     },
   },

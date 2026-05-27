@@ -73,7 +73,7 @@ export function FeedbackWidget({ onSubmit }: { onSubmit: FeedbackSubmit }) {
           </div>
           <Textarea
             aria-label="bug"
-            placeholder="不具合や気づいたこと（任意）"
+            placeholder="気づいたこと・うまく動かないところ（任意）"
             value={bugText}
             onChange={(e) => setBugText(e.target.value)}
           />

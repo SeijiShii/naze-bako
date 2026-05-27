@@ -1,5 +1,5 @@
 // reflection E2E（004 計画の core）: 問い投稿→「振り返り」タブ→サーバ集計(/api/reflection)を表示。
-// 穏やかなダッシュボード（件数 / 解決率 / 好奇心の地図）。煽りバッジなし。
+// 穏やかなダッシュボード（件数 / 内訳 / 好奇心の地図）。煽りバッジなし・達成度を突きつけない。
 // full-stack no-key: frontend → vite dev-api(pglite + stub auth)。集計は SQL(groupCount/timeBucket)。
 import { chromium } from 'playwright';
 
@@ -25,8 +25,8 @@ await page.getByRole('button', { name: '振り返り' }).click();
 await page.waitForTimeout(500);
 check('UC5 今月の問い見出し表示', await page.getByRole('heading', { level: 2, name: '今月の問い' }).isVisible());
 check('UC5 好奇心の地図(タイムライン)表示', await page.getByRole('heading', { level: 2, name: '好奇心の地図' }).isVisible());
-// 件数テキスト（サーバ集計が反映されている = posted >= 1）
-check('UC5 件数サマリ表示(解決率)', await page.getByText(/解決率\s*\d+%/).isVisible());
+// 件数テキスト（サーバ集計が反映されている = posted >= 1、穏やかな内訳・%なし）
+check('UC5 件数サマリ表示(ぜんぶで N 件・これから)', await page.getByText(/ぜんぶで\s*\d+\s*件/).isVisible());
 
 await browser.close();
 const failed = results.filter((r) => !r.ok);

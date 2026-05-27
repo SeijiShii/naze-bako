@@ -3,40 +3,42 @@
 // トーン基準は design-system「ボイス&コピー」(O38/O39): 穏やか・知的・急かさない。
 export const messages = {
   app: {
-    name: 'なんで?の貯金箱',
-    lead: 'ふと浮かんだ「なんで?」を 1 タップで貯めて、あとで調べてスッキリを残す、好奇心のノート。',
+    name: "なんで?の貯金箱",
+    lead: "ふと浮かんだ「なんで?」を 1 タップで貯めて、あとで調べてスッキリを残す、好奇心のノート。",
   },
   question: {
-    capture: '問いを貯める',
+    capture: "問いを貯める",
     status: {
-      unexplored: '未調査',
-      resolved: '解決済み',
-      mulling: 'もやもや',
+      unexplored: "未調査",
+      resolved: "解決済み",
+      mulling: "もやもや",
     },
-    emptyTitle: 'まだ問いがありません',
-    emptyInvite: '気になったこと、ひとつ貯めてみますか?',
-    titlePlaceholder: '気になったこと（タイトルだけでも OK）',
+    emptyTitle: "まだ問いがありません",
+    emptyInvite: "気になったこと、ひとつ貯めてみますか?",
+    titlePlaceholder: "気になったこと（ひとことでも大丈夫）",
   },
   ai: {
-    progressReading: '問いを読み解いています…',
-    progressSummarizing: 'やさしくまとめています…',
-    disclaimer: '概説です。出典はご自身でも確認してみてください。',
-    failFallback: 'いまうまく調べられませんでした。「自分でメモ」で書き留めておけます。',
+    progressReading: "問いを読み解いています…",
+    progressSummarizing: "やさしくまとめています…",
+    disclaimer: "概説です。出典はご自身でも確認してみてください。",
+    failFallback:
+      "いまうまく調べられませんでした。「自分でメモ」で書き留めておけます。",
   },
   billing: {
-    creditOffer: '100 円で 10 回、追加で調べられます（買い切り・期限なし）。',
-    donateOffer: '100 円で応援（任意です。機能は増えません）。',
-    noCredits: '追加回数がありません。',
+    creditOffer: "100 円で 10 回、追加で調べられます（買い切り・期限なし）。",
+    donateOffer: "100 円で応援（任意です。機能は増えません）。",
+    noCredits: "追加回数がありません。",
   },
   error: {
-    generic: 'うまくいきませんでした。少し時間をおいて、もう一度お試しください。',
-    notFound: '見つかりませんでした。',
-    reauth: 'もう一度サインインが必要です。',
+    generic:
+      "うまくいきませんでした。少し時間をおいて、もう一度お試しください。",
+    notFound: "見つかりませんでした。",
+    reauth: "もう一度サインインが必要です。",
   },
   feedback: {
-    thanks: 'ありがとうございます。',
+    thanks: "ありがとうございます。",
   },
-  whatIsThis: 'これは何?',
+  whatIsThis: "これは何?",
 } as const;
 
 export type Messages = typeof messages;
