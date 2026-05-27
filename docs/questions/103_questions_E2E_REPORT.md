@@ -18,9 +18,19 @@
 
 **4/4 PASS**
 
+## UC3 状態遷移 E2E（scripts/e2e-status.mjs、後追い結線で green）
+| シナリオ | 結果 |
+|---|---|
+| UC3 分かった→resolved（一言添え + 控えめ「スッキリ」確認、status チップ更新） | ✅ PASS |
+| UC3 該当の問いが resolved チップ（蜂蜜色）に更新（サーバ正で reload） | ✅ PASS |
+| UC3 「また考える」→mulling チップに更新 | ✅ PASS |
+
+**3/3 PASS**（合計 7/7）
+
+> 結線詳細: InvestigatePanel の「まとめを残す」→ PATCH status=resolved(+resolutionNote)、「また考える」→ PATCH status=mulling。use-questions に update を追加し PATCH 後にサーバ正で reload。reflection の resolveRate が意味を持つ（全件 unexplored 固定の解消）。
+
 ## 未実施（次段階）
 - **HANDOFF（データ引き継ぎ）**: ゲスト投稿→アカウント連携→保持 は **実 Clerk test モード**が前提（stub auth は固定ユーザーのため連携を模擬できない）→ /flow:release で実施
-- UC3 状態遷移(分かった→resolved)の UI: QuestionDetail/状態変更 UI は App 未結線(次スライス)。api 層 + unit では検証済(questions.test.ts)
 - Level1 visual regression(スクショ baseline): /flow:design 視覚レビューで代替(P4.4b green 済)
 
 ## サマリ
