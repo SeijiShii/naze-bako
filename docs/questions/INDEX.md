@@ -15,6 +15,8 @@
 | 002 | [002_questions_PLAN.md](./002_questions_PLAN.md) | 実装計画 | 設計済 | 2026-05-27 | API→一覧→詳細 + Phase3.5 初回 bootstrap |
 | 003 | [003_questions_UNIT_TEST.md](./003_questions_UNIT_TEST.md) | 単体テスト計画 | 設計済 | 2026-05-27 | 所有者強制/検証/sanitize/楽観 UI |
 | 004 | [004_questions_E2E_TEST.md](./004_questions_E2E_TEST.md) | E2E テスト計画 | 設計済 | 2026-05-27 | CRUD+状態遷移+データ引き継ぎ owner+視覚 L1/L2 |
+| 101 | [101_questions_IMPL_REPORT.md](./101_questions_IMPL_REPORT.md) | 実装レポート | 実装完了 | 2026-05-27 | CRUD+状態遷移+楽観 UI + app shell(vite build✓) |
+| 102 | [102_questions_UNIT_TEST_REPORT.md](./102_questions_UNIT_TEST_REPORT.md) | 単体テストレポート | 実装完了 | 2026-05-27 | 15 tests GREEN。E2E は /flow:e2e(P4.5) |
 
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
