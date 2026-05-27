@@ -12,7 +12,10 @@ function devApiPlugin(): Plugin {
         let raw = "";
         req.on("data", (c) => (raw += c));
         req.on("end", async () => {
-          const fullPath = "/api" + (req.url ?? "/").split("?")[0];
+          const url = req.url ?? "/";
+          const qIdx = url.indexOf("?");
+          const fullPath = "/api" + (qIdx === -1 ? url : url.slice(0, qIdx));
+          const query = qIdx === -1 ? "" : url.slice(qIdx + 1);
           try {
             const mod = await server.ssrLoadModule("/src/dev-api/server.ts");
             const body = raw ? JSON.parse(raw) : undefined;
@@ -20,6 +23,7 @@ function devApiPlugin(): Plugin {
               req.method ?? "GET",
               fullPath,
               body,
+              query,
             );
             res.setHeader("content-type", "application/json");
             if (!result) {

@@ -1,6 +1,6 @@
 // アプリシェル wiring（Phase 3.5 bootstrap + app 統合）。nav で全画面に到達可能（視覚レビュー P4.4b 用）。
 // データ層は統合の次サブステップで /api（Vercel Functions）へ結線。現状はローカル/スタブで navigable shell。
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { LegalFooter } from "@/components/legal/legal-footer";
 import { FeedbackWidget } from "@/components/feedback/feedback-widget";
@@ -55,9 +55,53 @@ export function App() {
   const { items, error, create } = useQuestions(); // /api/questions に結線（dev-api / 本番 Functions）
   const [investigating, setInvestigating] = useState<string | null>(null);
 
-  // TODO(統合): investigate/billing/export のハンドラも /api へ結線（次スライス）。
-  const summary = useMemo(() => reflectionFrom(items), [items]);
+  // 振り返りはサーバ集計（/api/reflection、SQL 集計）を正とする。未取得時は手元の問いから即時表示。
+  const localSummary = useMemo(() => reflectionFrom(items), [items]);
+  const [serverSummary, setServerSummary] = useState<ReflectionSummary | null>(
+    null,
+  );
+  useEffect(() => {
+    if (view !== "reflection") return;
+    let alive = true;
+    void fetch("/api/reflection")
+      .then((r) => r.json())
+      .then((s: ReflectionSummary) => {
+        if (alive) setServerSummary(s);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [view]);
+  const summary = serverSummary ?? localSummary;
   const investigatingQ = items.find((q) => q.id === investigating);
+
+  // データ書き出し（無料）: サーバ生成の CSV/JSON を取得しダウンロード。
+  const exportData = async (format: "csv" | "json") => {
+    const r = await fetch(`/api/export/data?format=${format}`);
+    const text: string = await r.json();
+    const blob = new Blob([text], {
+      type: format === "csv" ? "text/csv" : "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `naze-bako.${format}`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // フィードバック送信（匿名可、O40）: route 文脈のみ付与（PII なし）。
+  const submitFeedback = (
+    input:
+      | { type: "reaction"; value: "up" | "down" }
+      | { type: "bug"; text: string },
+  ) =>
+    void fetch("/api/feedback", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...input, context: { route: view } }),
+    });
 
   return (
     <AppShell footer={<LegalFooter />}>
@@ -89,13 +133,16 @@ export function App() {
         (investigatingQ ? (
           <InvestigatePanel
             questionTitle={investigatingQ.title}
-            onInvestigate={async () => ({
-              ok: true,
-              investigationId: "demo",
-              response: "（ここに AI の概説が表示されます）",
-              searchHints: [],
-              source: "free",
-            })}
+            onInvestigate={async () => {
+              const r = await fetch(
+                `/api/questions/${investigatingQ.id}/investigate`,
+                {
+                  method: "POST",
+                  headers: { "content-type": "application/json" },
+                },
+              );
+              return r.json();
+            }}
             onMemo={() => setInvestigating(null)}
             onPurchase={() => {}}
             onSummarize={() => setInvestigating(null)}
@@ -119,11 +166,14 @@ export function App() {
 
       {view === "reflection" && <ReflectionDashboard summary={summary} />}
       {view === "export" && (
-        <ExportPanel onBuyPdf={() => {}} onExportData={() => {}} />
+        <ExportPanel
+          onBuyPdf={() => {}}
+          onExportData={(format) => void exportData(format)}
+        />
       )}
 
       <div className="mt-8">
-        <FeedbackWidget onSubmit={() => {}} />
+        <FeedbackWidget onSubmit={submitFeedback} />
       </div>
     </AppShell>
   );
