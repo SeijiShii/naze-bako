@@ -76,6 +76,12 @@ async function getDb(): Promise<DB> {
   return dbPromise;
 }
 
+/** dev/E2E 専用: DB を作り直してクリーンな状態にする（テスト分離。本番 Functions には存在しない）。 */
+async function resetDb(): Promise<void> {
+  dbPromise = null;
+  await getDb();
+}
+
 interface ApiResult {
   status: number;
   body: unknown;
@@ -89,6 +95,11 @@ export async function handleApi(
   query = "",
 ): Promise<ApiResult | null> {
   const params = new URLSearchParams(query);
+  // dev/E2E 専用: クリーンスレート（共有 pglite の run 間汚染を防ぐ）
+  if (path === "/api/__reset" && method === "POST") {
+    await resetDb();
+    return { status: 200, body: { ok: true } };
+  }
   const db = await getDb();
   const ctx = { userId: TEST_USER };
   try {

@@ -11,6 +11,7 @@ const check = (name, ok) => {
   console.log(`${ok ? 'PASS' : 'FAIL'}: ${name}`);
 };
 
+await fetch(`${base}/api/__reset`, { method: 'POST' }); // dev/E2E: クリーンスレート（run 間汚染防止）
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await page.goto(base, { waitUntil: 'networkidle' });
