@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 8
-**総 decision 数**: 57
+**総セッション数**: 9
+**総 decision 数**: 63
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_010_feature__shared_billing.md](./D20260527_010_feature__shared_billing.md) | 2026-05-27 | /flow:feature | _shared/billing | D20260527-058〜063 | 完了 |
 | [D20260527_009_feature__shared_ai.md](./D20260527_009_feature__shared_ai.md) | 2026-05-27 | /flow:feature | _shared/ai | D20260527-052〜057 | 完了 |
 | [D20260527_008_feature__shared_auth.md](./D20260527_008_feature__shared_auth.md) | 2026-05-27 | /flow:feature | _shared/auth | D20260527-046〜051 | 完了 |
 | [D20260527_007_feature__shared_ui.md](./D20260527_007_feature__shared_ui.md) | 2026-05-27 | /flow:feature | _shared/ui | D20260527-041〜045 | 完了 |
@@ -29,6 +30,12 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-063 | /flow:feature | Step 6 | billing E2E スキップ→investigate/export 004 Stripe スタブ | auto-recommended | D20260527_010_feature__shared_billing.md |
+| D20260527-062 | /flow:feature | Step 5 | billing UNIT_TEST 実 DB 冪等/超過売りなし 100% | auto-recommended | D20260527_010_feature__shared_billing.md |
+| D20260527-061 | /flow:feature | Step 4 | billing PLAN quota→checkout→webhook→inject | auto-recommended | D20260527_010_feature__shared_billing.md |
+| D20260527-060 | /flow:feature | Step 3 | billing SPEC 3ストリーム+webhook 冪等+消費順+O43 | auto-recommended | D20260527_010_feature__shared_billing.md |
+| D20260527-059 | /flow:feature | Step 2 | billing タグ cross-cutting/auth-required/stateful | auto-recommended | D20260527_010_feature__shared_billing.md |
+| D20260527-058 | /flow:feature | Step 0 | 連続設計 対象5=_shared/billing(P2) | auto-recommended | D20260527_010_feature__shared_billing.md |
 | D20260527-057 | /flow:feature | Step 6 | ai E2E スキップ→investigate 004 で AI スタブ | auto-recommended | D20260527_009_feature__shared_ai.md |
 | D20260527-056 | /flow:feature | Step 5 | ai UNIT_TEST provider mock/SEC-003 100% | auto-recommended | D20260527_009_feature__shared_ai.md |
 | D20260527-055 | /flow:feature | Step 4 | ai PLAN scrub/cost→investigate→rate→inject 4 Phase | auto-recommended | D20260527_009_feature__shared_ai.md |

@@ -11,7 +11,10 @@ Stripe 単発(AI買い切り/PDF/投げ銭)・クレジット残管理。P2・�
 ## ファイル一覧（番号順）
 | 番号 | ファイル | 種別 | 状態 | 最終更新 | 短い説明 |
 |---|---|---|---|---|---|
-| (まだ設計文書なし。`/flow:feature _shared/billing` で生成) |
+| 001 | [001_billing_SPEC.md](./001_billing_SPEC.md) | 仕様書 | 設計済 | 2026-05-27 | Stripe 3 ストリーム+webhook 冪等+消費順+O43 価格透明性 |
+| 002 | [002_billing_PLAN.md](./002_billing_PLAN.md) | 実装計画 | 設計済 | 2026-05-27 | quota→checkout→webhook→実 Stripe inject の 4 Phase |
+| 003 | [003_billing_UNIT_TEST.md](./003_billing_UNIT_TEST.md) | 単体テスト計画 | 設計済 | 2026-05-27 | 実 DB で冪等+超過売りなし 100%、Stripe mock |
+| (004 E2E) | — | — | スキップ | — | investigate/export 004 で Stripe スタブ、実課金は /flow:release B-4 |
 
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
@@ -23,7 +26,7 @@ Stripe 単発(AI買い切り/PDF/投げ銭)・クレジット残管理。P2・�
 - 実装コード: §1.4 参照
 
 ## 機能性質タグ
-- (まだ未確定。`/flow:feature` 実行時に決定)
+- cross-cutting / auth-required(枠は userId、投げ銭は匿名可) / stateful(pdf_purchase)
 
 <!-- auto-generated-end -->
 
