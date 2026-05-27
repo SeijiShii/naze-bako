@@ -18,6 +18,7 @@ DB 層が他機能へ提供する中核は **(a) Drizzle スキーマ/型** と 
 | 提供インターフェース | シグネチャ(例示) | 期待動作 |
 |---|---|---|
 | `ownedRepo(table)` | `(table) => { findMany(userId, where?), findOne(userId, id), insert(userId, values), update(userId, id, patch), softDelete(userId, id) }` | 全メソッドが `eq(table.userId, userId)` を**必ず**AND 結合。userId 省略は型エラー。他人の行は 0 件 / null を返す(404 相当)、更新・削除は 0 行 affected |
+| `ownedAggregate(table)` | `(table) => { count(userId, where?), groupCount(userId, byColumn, where?), timeBucket(userId, dateCol, unit, where?) }` | <!-- spec-review R2: reflection の所有者強制集計のため追加(P17 集計契約) -->集計クエリも `eq(table.userId, userId)` を**必ず**強制。reflection の件数/テーマ集計/時系列で使用。0 件は空配列/0 を返す(null でなく代替値、P17) |
 | `db`(生 Drizzle) | `drizzle(neonClient, { schema })` | 所有者概念のないテーブル(なし)・マイグレーション・集計専用。**機能コードからの直接 user テーブルアクセスは lint で禁止**(ownedRepo 経由を強制) |
 | `withTx(fn)` | `(fn: (tx) => Promise<T>) => Promise<T>` | トランザクション境界(課金の credit 消費 + investigation 記録など整合が要る箇所) |
 

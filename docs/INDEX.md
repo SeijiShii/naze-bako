@@ -11,6 +11,7 @@
 - [`./DOC_MAP.md`](./DOC_MAP.md) — AI 用エントリポイント（目的別アクセスガイド）
 - [`./PREREQUISITES.md`](./PREREQUISITES.md) — 実装前準備チェックリスト
 - [`./SECURITY_REVIEW_20260527.md`](./SECURITY_REVIEW_20260527.md) — 設計レベル脆弱性レビュー（L1、`/flow:secure`）
+- [`./SPEC_REVIEW_20260527.md`](./SPEC_REVIEW_20260527.md) — 設計レビュー（全体・統合整合、`/flow:spec-review`。R1-R4 反映済）
 - [`./design/design-system.md`](./design/design-system.md) — デザインシステム SoT（藍×蜂蜜×生成り、`/flow:design`）
 
 ## 機能フォルダ

@@ -21,6 +21,12 @@
 
 ## 2. 実装 Phase 分割（/flow:tdd / /flow:tdd-phase 連携）
 
+<!-- spec-review R1: プロジェクトツール雛形を db(最初の実装対象)に前倒し。UI app shell は questions に残す -->
+### Phase 0: プロジェクトツール雛形（最初の実装対象として 1 回、O36/O37 の最小核）
+- 対象: `package.json` / `tsconfig.json` / `vite.config.ts`(最小) / `vercel.json` / `drizzle.config.ts` / `.env.example`(DATABASE_URL 等) / `.github/workflows/ci.yml`(lint/typecheck/unit) / `scripts/dev.sh`(Neon dev branch + migrate) / `eslint`/`prettier` 設定
+- ゴール: `npm install` + `npm run db:migrate` が通る土台（db が最初に実装されるため、ここで最小ツール基盤を起こす）
+- 注: **UI app shell（ルーティング / AppShell / Vercel Functions の auth 配線）は questions の Phase 3.5** で別途（最初の UI feature の責務）。本 Phase 0 は「コードが動く土台」のみ。
+
 ### Phase 1 (RED→GREEN→IMPROVE): スキーマ定義 + 接続
 - 対象: `schema.ts`(全テーブル) + `client.ts`
 - テスト対象: スキーマの型推論 / enum 値 / migration 生成が通る / ローカル(or Neon dev branch)へ apply できる

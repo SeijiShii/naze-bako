@@ -72,6 +72,9 @@
 - 所有者強制(SEC-001)。枠消費は userId 紐付け。
 ### 6.2 消費と AI 実行の整合（重要）
 - **順序**: 枠/クレジットを「予約」せず、**AI 成功後に確定消費**。または consume → 失敗時に補償(返却)。MVP は「AI 成功時のみ consume」を基本(tx で investigation 記録 + consume を原子化)。
+<!-- spec-review R3: billing との消費契約を明確化(P9 トランザクション境界) -->
+- **billing との契約(R3)**: フローは **(1) `billing.getQuota` で事前チェック**(残 0 なら Paywall、AI 呼ばない)→ **(2) `ai.investigate`** → **(3) 成功時のみ `billing.consumeForInvestigation` を investigation 記録と同一 tx で実行**。`consumeForInvestigation` は条件付き UPDATE(`remaining>0`)で並行安全。
+- **稀な並行レース**: 事前チェック通過後・consume 前に他リクエストが残を 0 にした場合、AI コストは発生済だが consume が 402 になり得る。この時 **ユーザーには課金しない**(枠を減らさない)= 運営側が極小の AI コストを負担(許容)。予約方式は MVP では採らない(複雑さ回避)。
 ### 6.3 ログ・分析（analytics）
 - ai_investigation イベント(provider/tokens/cost/success)。PII/prompt 本文なし(ai 基盤が担保)。
 

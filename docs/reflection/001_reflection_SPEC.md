@@ -60,7 +60,7 @@
 
 ## 6. タグ別追加項目
 ### 6.1 認可（auth-required）
-- 集計クエリも user_id = 本人を強制(SEC-001、ownedRepo の集計メソッド or where 強制ヘルパ)。
+- 集計クエリも user_id = 本人を強制(SEC-001)。<!-- spec-review R2: db の ownedAggregate(count/groupCount/timeBucket) を使用 -->**db の `ownedAggregate(questions)`**(count/groupCount/timeBucket、user_id 強制)を使用。0 件は代替値(空配列/0)を返す(P17)。
 ### 6.2 ログ・分析（analytics=自分のデータ集計）
 - 集計は本人向け表示のみ。外部送信/トラッキングなし(GA4 不採用、concept §6)。
 

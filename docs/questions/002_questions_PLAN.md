@@ -34,14 +34,15 @@
 - テスト: 分かった→resolved(+note) / もやもや→mulling / 編集 / 削除確認
 - ゴール: 問いのライフサイクル UI 完成
 
-### Phase 3.5: app/api bootstrap（最初の UI feature のため、O35/O36/O37）
-- 既決事項の execute(concept §4.3 approved)。auto-pick で完遂:
-  - [ ] Vite+React+TS 雛形 + ルーティング + AppShell 配線(_shared/ui)
-  - [ ] Vercel Functions 雛形 + auth middleware 配線
-  - [ ] `.env.example` 整備(DATABASE_URL/CLERK_*/(VITE_)…実キーなし)
-  - [ ] `scripts/dev.sh`(Vite + vercel dev + Neon dev branch)+ smoke
-  - [ ] `.github/workflows/ci.yml`(lint/typecheck/unit/E2E sandbox/audit)+ dependabot.yml + PR テンプレ
-> 注: bootstrap は「最初に着手した UI feature」で 1 回。以降の feature は雛形を再利用。
+### Phase 3.5: UI app shell bootstrap（最初の UI feature のため、O35/O36/O37）
+<!-- spec-review R1: ツール雛形(package.json/tsconfig/vite/vercel/CI/dev.sh)は db Phase 0 に前倒し済。本 Phase は UI/app 層の配線に限定 -->
+- 既決事項の execute(concept §4.3 approved)。auto-pick で完遂。**プロジェクトツール雛形は db Phase 0 で起動済**のため、本 Phase は **UI/app 層**に限定:
+  - [ ] React ルーティング + AppShell 配線(_shared/ui、FeedbackWidget/CaptureFab 常設)
+  - [ ] Vercel Functions の auth middleware 配線(requireUser を全 `/api/*` に)
+  - [ ] `.env.example` に UI 系(VITE_CLERK_*)追記(db Phase 0 のスケルトンへ追補)
+  - [ ] CI に E2E sandbox(Playwright)ジョブ追加(db Phase 0 の ci.yml へ追補)+ dependabot.yml + PR テンプレ
+  - [ ] `scripts/dev.sh` に Vite + vercel dev を追補(db Phase 0 の Neon 部分へ追加)
+> 注: ツール土台は db Phase 0、UI app shell は本 Phase(最初の UI feature)で 1 回。以降の feature は雛形を再利用。
 
 ## 3. 依存関係順序
 ```mermaid
