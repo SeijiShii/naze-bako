@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 18
-**総 decision 数**: 112
+**総セッション数**: 19
+**総 decision 数**: 118
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_020_tdd__shared_db.md](./D20260527_020_tdd__shared_db.md) | 2026-05-27 | /flow:tdd | _shared/db | D20260527-113〜118 | 完了 |
 | [D20260527_019_spec-review_whole.md](./D20260527_019_spec-review_whole.md) | 2026-05-27 | /flow:spec-review | whole (統合整合) | D20260527-108〜112 | 完了 |
 | [D20260527_018_estimate_refined.md](./D20260527_018_estimate_refined.md) | 2026-05-27 | /flow:estimate | whole (refined) | D20260527-106〜107 | 完了 |
 | [D20260527_017_feature_export.md](./D20260527_017_feature_export.md) | 2026-05-27 | /flow:feature | export | D20260527-100〜105 | 完了 |
@@ -39,6 +40,12 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-118 | /flow:tdd | Phase4 | db SEC-001 eslint ガード(発火確認) | auto-recommended | D20260527_020_tdd__shared_db.md |
+| D20260527-117 | /flow:tdd | Phase3 | db consumeFree/credits 原子操作・冪等 | auto-recommended | D20260527_020_tdd__shared_db.md |
+| D20260527-116 | /flow:tdd | Phase2 | db ownedRepo/ownedAggregate 所有者強制 | auto-recommended | D20260527_020_tdd__shared_db.md |
+| D20260527-115 | /flow:tdd | Phase1 | db client ドライバ非依存 DB 型(Neon/pglite) | auto-recommended | D20260527_020_tdd__shared_db.md |
+| D20260527-114 | /flow:tdd | Phase0 | db scaffold(R1 前倒し) | auto-recommended | D20260527_020_tdd__shared_db.md |
+| D20260527-113 | /flow:tdd | Step0-2 | 対象1=db + テスト環境 pglite(no-key) | auto-recommended | D20260527_020_tdd__shared_db.md |
 | D20260527-112 | /flow:spec-review | Step 5 | R4 rate-limit 共有+master/905×5 生成 | auto-recommended | D20260527_019_spec-review_whole.md |
 | D20260527-111 | /flow:spec-review | Step 4 | R3 消費契約 getQuota→AI→成功時 consume(tx,P9) | auto-recommended | D20260527_019_spec-review_whole.md |
 | D20260527-110 | /flow:spec-review | Step 4 | R2 db ownedAggregate 追加(P17) | auto-recommended | D20260527_019_spec-review_whole.md |
