@@ -11,6 +11,8 @@ import { ReflectionDashboard } from "@/features/reflection/ReflectionDashboard";
 import type { ReflectionSummary } from "@/features/reflection/api";
 import { ExportPanel } from "@/features/export/ExportPanel";
 import { InvestigatePanel } from "@/features/investigate/InvestigatePanel";
+import { apiFetch } from "@/lib/api-client";
+import { messages } from "@/lib/messages";
 import type { QuestionStatus } from "@/db/repositories";
 
 type View = "home" | "reflection" | "export";
@@ -64,7 +66,7 @@ export function App() {
   useEffect(() => {
     if (view !== "reflection") return;
     let alive = true;
-    void fetch("/api/reflection")
+    void apiFetch("/api/reflection")
       .then((r) => r.json())
       .then((s: ReflectionSummary) => {
         if (alive) setServerSummary(s);
@@ -79,7 +81,7 @@ export function App() {
 
   // データ書き出し（無料）: サーバ生成の CSV/JSON を取得しダウンロード。
   const exportData = async (format: "csv" | "json") => {
-    const r = await fetch(`/api/export/data?format=${format}`);
+    const r = await apiFetch(`/api/export/data?format=${format}`);
     const text: string = await r.json();
     const blob = new Blob([text], {
       type: format === "csv" ? "text/csv" : "application/json",
@@ -105,12 +107,21 @@ export function App() {
   };
   // 自分でメモ（AI 不使用・枠消費なし、UC2）: 記録して閉じる。
   const memoQuestion = async (id: string, summary: string) => {
-    await fetch(`/api/questions/${id}/memo`, {
+    await apiFetch(`/api/questions/${id}/memo`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
       body: JSON.stringify({ summary }),
     });
     setInvestigating(null);
+  };
+
+  // 決済（一律 ¥100、O43）: Checkout セッションを作り Stripe へ遷移。実 Stripe は release で検証。
+  const purchase = async (kind: "ai_credit" | "pdf" | "donation") => {
+    const r = await apiFetch("/api/checkout", {
+      method: "POST",
+      body: JSON.stringify({ kind }),
+    });
+    const { checkoutUrl } = (await r.json()) as { checkoutUrl?: string };
+    if (checkoutUrl) window.location.href = checkoutUrl;
   };
 
   // フィードバック送信（匿名可、O40）: route 文脈のみ付与（PII なし）。
@@ -119,9 +130,8 @@ export function App() {
       | { type: "reaction"; value: "up" | "down" }
       | { type: "bug"; text: string },
   ) =>
-    void fetch("/api/feedback", {
+    void apiFetch("/api/feedback", {
       method: "POST",
-      headers: { "content-type": "application/json" },
       body: JSON.stringify({ ...input, context: { route: view } }),
     });
 
@@ -165,17 +175,14 @@ export function App() {
           <InvestigatePanel
             questionTitle={investigatingQ.title}
             onInvestigate={async () => {
-              const r = await fetch(
+              const r = await apiFetch(
                 `/api/questions/${investigatingQ.id}/investigate`,
-                {
-                  method: "POST",
-                  headers: { "content-type": "application/json" },
-                },
+                { method: "POST" },
               );
               return r.json();
             }}
             onMemo={(summary) => void memoQuestion(investigatingQ.id, summary)}
-            onPurchase={() => {}}
+            onPurchase={() => void purchase("ai_credit")}
             onSummarize={(summary) =>
               void resolveQuestion(investigatingQ.id, summary)
             }
@@ -201,13 +208,24 @@ export function App() {
       {view === "reflection" && <ReflectionDashboard summary={summary} />}
       {view === "export" && (
         <ExportPanel
-          onBuyPdf={() => {}}
+          onBuyPdf={() => void purchase("pdf")}
           onExportData={(format) => void exportData(format)}
         />
       )}
 
-      <div className="mt-8">
+      <div className="mt-8 flex flex-col gap-3">
         <FeedbackWidget onSubmit={submitFeedback} />
+        {/* 投げ銭（任意・O43 価格透明）。控えめに常設。実 Stripe は release で検証。 */}
+        <p className="text-sm text-fg-muted">
+          {messages.billing.donateOffer}{" "}
+          <button
+            type="button"
+            onClick={() => void purchase("donation")}
+            className="text-primary hover:underline"
+          >
+            応援する
+          </button>
+        </p>
       </div>
     </AppShell>
   );

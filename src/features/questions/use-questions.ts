@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { QuestionCardVM } from "@/components/question-card";
 import type { QuestionStatus } from "@/db/repositories";
+import { apiFetch } from "@/lib/api-client";
 import {
   addOptimistic,
   confirm,
@@ -25,10 +26,7 @@ const toVM = (q: ApiQuestion): QuestionCardVM => ({
 });
 
 async function api<T>(path: string, opts?: RequestInit): Promise<T | null> {
-  const r = await fetch(path, {
-    headers: { "content-type": "application/json" },
-    ...opts,
-  });
+  const r = await apiFetch(path, opts); // 認証トークンは本番で自動付与（dev は keyless）
   if (r.status === 204) return null;
   if (!r.ok) throw new Error(`api ${r.status}`);
   return (await r.json()) as T;

@@ -21,6 +21,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.99.0",
     "@clerk/backend": "^3.4.13",
+    "@clerk/clerk-react": "^5.61.7",
     "@neondatabase/serverless": "^0.10.4",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.2",
