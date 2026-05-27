@@ -15,6 +15,8 @@ Clerk ゲスト/段階的認証。P2・基盤。
 | 002 | [002_auth_PLAN.md](./002_auth_PLAN.md) | 実装計画 | 設計済 | 2026-05-27 | AuthProvider interface→resolver→guard→link→実 Clerk inject |
 | 003 | [003_auth_UNIT_TEST.md](./003_auth_UNIT_TEST.md) | 単体テスト計画 | 設計済 | 2026-05-27 | provider mock + 実 DB(連携 tx)、SEC-001 100% |
 | (004 E2E) | — | — | スキップ | — | data-handoff は questions 004 が owner 検証 |
+| 101 | [101_auth_IMPL_REPORT.md](./101_auth_IMPL_REPORT.md) | 実装レポート | 実装完了 | 2026-05-27 | interface/resolver/guard/link(Phase4 実 Clerk+UI は release) |
+| 102 | [102_auth_UNIT_TEST_REPORT.md](./102_auth_UNIT_TEST_REPORT.md) | 単体テストレポート | 実装完了 | 2026-05-27 | 9 tests GREEN(mock provider+pglite)、SEC-001 100% |
 
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
