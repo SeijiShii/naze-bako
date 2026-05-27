@@ -1,7 +1,10 @@
 // repositories バレル — feature は必ずここ（ownedRepo 経由）から取得する（SEC-001、eslint ガード）。
 import type { DB } from "../client";
-import { ownedRepo } from "../owned-repo";
+import { ownedRepo, withTx as _withTx } from "../owned-repo";
 import { investigations, pdfPurchases } from "../schema";
+
+// tx 境界ヘルパ（features も消費+記録の整合のため使用可。raw query ではない）。
+export const withTx = _withTx;
 
 export { questionsRepo, questionsAggregate } from "./questions";
 export { aiUsageRepo } from "./ai-usage";
