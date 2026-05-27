@@ -23,8 +23,21 @@
 - SEC-003: PII scrub を通した上で AI へ送信・保存（stub でも経路は本番同一）
 - 出典注記の強制付与（disclaimer）+ 検索語サジェスト（buildDisclaimer）
 
-## 未実施（次段階）
-- **paywall（無料枠 0 → O43 価格透明性導線 → クレジット購入）**: 実 Stripe が前提 → /flow:release で実施。枠 0 分岐の api 層 + unit は検証済（investigate.test.ts）
+## paywall 表示 E2E（scripts/e2e-paywall.mjs、収益モーメント・no-key）
+無料枠（MONTHLY_VERIFIED=20）を API で使い切り → 「AI に聞く」で paywall 表示を検証。
+| シナリオ | 結果 |
+|---|---|
+| 枠消尽後の API が paywall を返す（AI を呼ばない） | ✅ PASS |
+| 枠 0 で paywall 表示（O43: 100 円で 10 回） | ✅ PASS |
+| 購入 CTA（追加する）表示 | ✅ PASS |
+| 価格が購入 CTA より前（後出し禁止 = ダークパターン回避） | ✅ PASS |
+
+**4/4 PASS**（合計 8/8）
+
+> dev-api に dev 専用 `POST /api/__reset`（pglite 作り直し）を追加し、各 E2E を clean slate で開始（共有シングルトンの枠消費が run 間で累積しテスト汚染する問題を解消）。
+
+## 未実施（次段階 / release）
+- **実購入（Stripe Checkout → クレジット付与 → webhook）**: 実 Stripe が前提 → /flow:release。paywall 表示までは no-key で green
 - 実 AI プロバイダ（OpenAI/Claude）応答の品質確認は実キー必須 → release スモーク
 - AI 失敗フォールバック（「自分でメモ」誘導）の UI は api 層 + unit で検証済
 

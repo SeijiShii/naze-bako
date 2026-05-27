@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 37
-**総 decision 数**: 172
+**総セッション数**: 38
+**総 decision 数**: 175
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_039_legal_paywall_e2e.md](./D20260527_039_legal_paywall_e2e.md) | 2026-05-27 | /flow:e2e | legal ページ(7/7)+ paywall(4/4)+ dev-api 分離 | D20260527-173〜175 | 完了 |
 | [D20260527_038_uc3_status_wiring.md](./D20260527_038_uc3_status_wiring.md) | 2026-05-27 | /flow:e2e | questions UC3 状態遷移(3/3 PASS) | D20260527-172 | 完了 |
 | [D20260527_037_e2e_remaining.md](./D20260527_037_e2e_remaining.md) | 2026-05-27 | /flow:e2e | investigate/reflection/feedback/export(15/15 PASS) | D20260527-168〜171 | 完了 |
 | [D20260527_036_e2e_questions.md](./D20260527_036_e2e_questions.md) | 2026-05-27 | /flow:e2e | questions(4/4 PASS) | D20260527-166〜167 | 完了 |
@@ -58,6 +59,9 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-175 | /flow:e2e | テスト基盤 | dev 専用 /api/__reset で共有 pglite の run 間汚染を断つ、全 8 本冪等 | auto-recommended | D20260527_039_legal_paywall_e2e.md |
+| D20260527-174 | /flow:e2e | E2E(収益) | 枠消尽→paywall 表示 + O43 価格 CTA 前、実購入は release | auto-recommended | D20260527_039_legal_paywall_e2e.md |
+| D20260527-173 | /flow:e2e | ルーティング統合 | main.tsx 軽量ルーティング + LegalPage で /legal/* 表示(宙吊り解消)、E2E 7/7 | auto-recommended | D20260527_039_legal_paywall_e2e.md |
 | D20260527-172 | /flow:e2e | HTTP 統合(UC3) | UC3 状態遷移 UI 結線(resolved/mulling)+E2E 3/3、no-key core 取り切り | auto-recommended | D20260527_038_uc3_status_wiring.md |
 | D20260527-171 | /flow:e2e | E2E(export) | export 4/4(O43 価格透明性/CSV・JSON DL)、PDF は release | auto-recommended | D20260527_037_e2e_remaining.md |
 | D20260527-170 | /flow:e2e | E2E(reflection/feedback) | reflection 3/3(サーバ集計)/ feedback 4/4(匿名) | auto-recommended | D20260527_037_e2e_remaining.md |
