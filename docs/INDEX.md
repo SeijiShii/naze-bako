@@ -14,6 +14,9 @@
 - [`./SPEC_REVIEW_20260527.md`](./SPEC_REVIEW_20260527.md) — 設計レビュー（全体・統合整合、`/flow:spec-review`。R1-R4 反映済）
 - [`./SECURITY_DEPS_20260527.md`](./SECURITY_DEPS_20260527.md) — 依存脆弱性スキャン（`/flow:secure --phase=deps`。High×1 修正済 / Moderate×9 dev-only）
 - [`./design/design-system.md`](./design/design-system.md) — デザインシステム SoT（藍×蜂蜜×生成り、`/flow:design`）
+- [`./AUDIT_20260527_1446.md`](./AUDIT_20260527_1446.md) — 整合性監査（full、Release gate 直前。Critical/High 0）
+
+> **現在フェーズ**: Phase 3 完了（全 12 対象 unit + **app HTTP 統合 + E2E gate(P4.5) green 8 本33チェック + 視覚 P4.4b + Wording P4.45**）。下表「状態」列は unit 実装粒度。E2E/統合の詳細は各 `103_*_E2E_REPORT.md` と `SCENARIO.md §5` を参照。次は **P4.7 リリース工程**（実キー/実機/デプロイ）。
 
 ## 機能フォルダ
 | 優先度 | 基盤 | フォルダ | 状態 | 設計完了 | 改修件数 | バグ修正件数 | クレーム件数 | INDEX |

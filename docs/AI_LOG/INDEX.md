@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 39
-**総 decision 数**: 176
+**総セッション数**: 41（完了 40 + D20260527_003 /flow:auto ルーター進行中。下表は完了分）
+**総 decision 数**: 179
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_041_audit_full.md](./D20260527_041_audit_full.md) | 2026-05-27 | /flow:audit | full(Release gate 前、C/H 0・M1・L3) | D20260527-177〜179 | 完了 |
 | [D20260527_040_wording_all.md](./D20260527_040_wording_all.md) | 2026-05-27 | /flow:wording | UI 文言校正(3 点)P4.45 gate 通過 | D20260527-176 | 完了 |
 | [D20260527_039_legal_paywall_e2e.md](./D20260527_039_legal_paywall_e2e.md) | 2026-05-27 | /flow:e2e | legal ページ(7/7)+ paywall(4/4)+ dev-api 分離 | D20260527-173〜175 | 完了 |
 | [D20260527_038_uc3_status_wiring.md](./D20260527_038_uc3_status_wiring.md) | 2026-05-27 | /flow:e2e | questions UC3 状態遷移(3/3 PASS) | D20260527-172 | 完了 |
@@ -60,6 +61,9 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-179 | /flow:audit | drift シュート | Class-A 2 件 reconcile、Medium 寄付UI/Low Upstash は release 委譲、C/H 0 で gate 通過 | auto-recommended | D20260527_041_audit_full.md |
+| D20260527-178 | /flow:audit | カテゴリ検査 | full 検出 C0/H0/M1/L3、構造・依存・論点・観点・法務・テスト健全、トレンド改善 | auto-recommended | D20260527_041_audit_full.md |
+| D20260527-177 | /flow:audit | 入力収集 | full scope、過去 AUDIT 1件、抑制なし、AI_LOG 40 ファイル | auto-recommended | D20260527_041_audit_full.md |
 | D20260527-176 | /flow:wording | 対話校正 | UI 文言 3 点を穏やかに(placeholder×2 + 振り返り集計 reframe、解決率%除去)、EN は単言語 MVP で先送り | explicit-choice | D20260527_040_wording_all.md |
 | D20260527-175 | /flow:e2e | テスト基盤 | dev 専用 /api/__reset で共有 pglite の run 間汚染を断つ、全 8 本冪等 | auto-recommended | D20260527_039_legal_paywall_e2e.md |
 | D20260527-174 | /flow:e2e | E2E(収益) | 枠消尽→paywall 表示 + O43 価格 CTA 前、実購入は release | auto-recommended | D20260527_039_legal_paywall_e2e.md |
