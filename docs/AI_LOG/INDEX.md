@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 11
-**総 decision 数**: 75
+**総セッション数**: 12
+**総 decision 数**: 81
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_013_feature_questions.md](./D20260527_013_feature_questions.md) | 2026-05-27 | /flow:feature | questions | D20260527-076〜081 | 完了 |
 | [D20260527_012_feature__shared_service-info.md](./D20260527_012_feature__shared_service-info.md) | 2026-05-27 | /flow:feature | _shared/service-info | D20260527-070〜075 | 完了 |
 | [D20260527_011_feature__shared_legal.md](./D20260527_011_feature__shared_legal.md) | 2026-05-27 | /flow:feature | _shared/legal | D20260527-064〜069 | 完了 |
 | [D20260527_010_feature__shared_billing.md](./D20260527_010_feature__shared_billing.md) | 2026-05-27 | /flow:feature | _shared/billing | D20260527-058〜063 | 完了 |
@@ -32,6 +33,12 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-081 | /flow:feature | Step 6 | questions E2E CRUD+状態+データ引き継ぎ owner+L1/L2 | auto-recommended | D20260527_013_feature_questions.md |
+| D20260527-080 | /flow:feature | Step 5 | questions UNIT_TEST 所有者/検証/sanitize/楽観 100% | auto-recommended | D20260527_013_feature_questions.md |
+| D20260527-079 | /flow:feature | Step 4 | questions PLAN API→一覧→詳細+Phase3.5 bootstrap | auto-recommended | D20260527_013_feature_questions.md |
+| D20260527-078 | /flow:feature | Step 3 | questions SPEC CRUD+状態+楽観 UI+SEC | auto-recommended | D20260527_013_feature_questions.md |
+| D20260527-077 | /flow:feature | Step 2 | questions タグ feature/auth-required/stateful | auto-recommended | D20260527_013_feature_questions.md |
+| D20260527-076 | /flow:feature | Step 0 | 連続設計 対象8=questions(P3 基盤) | auto-recommended | D20260527_013_feature_questions.md |
 | D20260527-075 | /flow:feature | Step 6 | service-info E2E スキップ→契約テスト | auto-recommended | D20260527_012_feature__shared_service-info.md |
 | D20260527-074 | /flow:feature | Step 5 | service-info UNIT_TEST 集計+PII 非含有 100% | auto-recommended | D20260527_012_feature__shared_service-info.md |
 | D20260527-073 | /flow:feature | Step 4 | service-info PLAN collect→endpoint 2 Phase | auto-recommended | D20260527_012_feature__shared_service-info.md |
