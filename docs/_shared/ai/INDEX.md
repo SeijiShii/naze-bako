@@ -11,7 +11,10 @@
 ## ファイル一覧（番号順）
 | 番号 | ファイル | 種別 | 状態 | 最終更新 | 短い説明 |
 |---|---|---|---|---|---|
-| (まだ設計文書なし。`/flow:feature _shared/ai` で生成) |
+| 001 | [001_ai_SPEC.md](./001_ai_SPEC.md) | 仕様書 | 設計済 | 2026-05-27 | AiProvider+PII scrub(SEC-003)+store=false+注記+コスト積算+レート(SEC-004) |
+| 002 | [002_ai_PLAN.md](./002_ai_PLAN.md) | 実装計画 | 設計済 | 2026-05-27 | scrub/cost→interface+investigate(mock)→レート/fallback→実 provider inject |
+| 003 | [003_ai_UNIT_TEST.md](./003_ai_UNIT_TEST.md) | 単体テスト計画 | 設計済 | 2026-05-27 | provider mock、SEC-003 scrub+ログ非保持 100% |
+| (004 E2E) | — | — | スキップ | — | investigate 004 で AI スタブ E2E |
 
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
@@ -23,7 +26,7 @@
 - 実装コード: §1.4 参照
 
 ## 機能性質タグ
-- (まだ未確定。`/flow:feature` 実行時に決定)
+- cross-cutting / analytics(コスト積算) / auth-required(枠連携)
 
 <!-- auto-generated-end -->
 
