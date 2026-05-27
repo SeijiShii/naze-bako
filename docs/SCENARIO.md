@@ -78,12 +78,12 @@
   - Phase 3 ゲート: 全 12 対象 101/102 ✅ / **122 unit tests GREEN** / typecheck ✅ / lint(SEC-001 eslint ガード稼働)✅ / vite build ✅
   - 実装メトリクス: 46+ commits、~6,000 行(src) + テスト。pglite で no-key 検証
   - deps: drizzle-orm High SQL インジェクション CVE 修正済(0.45.2、SECURITY_DEPS_20260527)
-  - 視覚レビュー: コードレベル適合 + 絵文字逸脱(V1)修正済。**headless スクショ full レビューは playwright 導入 + app routing 統合が前提(未)**
+  - 視覚レビュー: **P4.4b green**(playwright headless スクショ 5 画面、design-system 適合・O41/O43/O45・煽らない・絵文字なし確認、新規逸脱なし)
 - 次の推奨コマンド（残ゲート、すべて no-key Class-A、最後に Class C/B）:
   1. **app 統合**: routing で全画面到達 + Vercel Functions HTTP API + frontend データ結線（現状 App は home のみ mount、各 feature の HTTP 配線未）
-  2. **P4.4 視覚 full**: playwright/chromium 導入 → headless スクショ → マルチモーダル批評
+  2. ~~P4.4 視覚 full~~ ✅ green(headless スクショ確認済)
   3. **P4.45 wording**: UI 文言の対話校正（human=Class C、提示）
-  4. **P4.5 E2E**: `/flow:e2e` で 004 実行 → 103 green
+  4. **P4.5 E2E**: `/flow:e2e` で 004 実行 → 103 green（app の HTTP API 結線が前提）
   5. **P4.7 release**: 実キー FILL(Class C)→ スマホ実機 → デプロイ(Class B)
 - セキュリティ: SEC-001〜004 実装完了(unit)。SEC-003 Sentry beforeSend / SEC-004 Upstash アダプタは release 配線
 - 各 feature の未決論点: SPEC §8 に登録。実装で大半解決(concept §8 reconcile 済)、release 待ち=特商法販売者情報(論点-003)
