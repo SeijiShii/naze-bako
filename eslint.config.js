@@ -56,4 +56,9 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // テストは feature ランタイムでなく検証コード。seed 等で schema を使うため SEC-001 import 制限を解除。
+    files: ["src/features/**/*.test.ts", "src/features/**/*.test.tsx"],
+    rules: { "no-restricted-imports": "off" },
+  },
 );
