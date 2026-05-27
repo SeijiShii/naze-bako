@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|---|---|---|
 | 3 | ✅ | [questions](./questions/) | 設計済 | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./questions/INDEX.md) |
 | 3 | ❌ | [feedback](./feedback/) | 設計済 | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./feedback/INDEX.md) |
-| 4 | ❌ | [investigate](./investigate/) | 設計前 | ❌ | 0 | 0 | 0 | [INDEX](./investigate/INDEX.md) |
+| 4 | ❌ | [investigate](./investigate/) | 設計済 | ✅ (2026-05-27) | 0 | 0 | 0 | [INDEX](./investigate/INDEX.md) |
 | 4 | ❌ | [reflection](./reflection/) | 設計前 | ❌ | 0 | 0 | 0 | [INDEX](./reflection/INDEX.md) |
 | 4 | ❌ | [export](./export/) | 設計前 | ❌ | 0 | 0 | 0 | [INDEX](./export/INDEX.md) |
 

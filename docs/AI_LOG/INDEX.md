@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
 **最終更新**: 2026-05-27
-**総セッション数**: 13
-**総 decision 数**: 87
+**総セッション数**: 14
+**総 decision 数**: 93
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260527_015_feature_investigate.md](./D20260527_015_feature_investigate.md) | 2026-05-27 | /flow:feature | investigate | D20260527-088〜093 | 完了 |
 | [D20260527_014_feature_feedback.md](./D20260527_014_feature_feedback.md) | 2026-05-27 | /flow:feature | feedback | D20260527-082〜087 | 完了 |
 | [D20260527_013_feature_questions.md](./D20260527_013_feature_questions.md) | 2026-05-27 | /flow:feature | questions | D20260527-076〜081 | 完了 |
 | [D20260527_012_feature__shared_service-info.md](./D20260527_012_feature__shared_service-info.md) | 2026-05-27 | /flow:feature | _shared/service-info | D20260527-070〜075 | 完了 |
@@ -34,6 +35,12 @@
 
 | ID | command | phase | chosen (短縮) | type | ファイル |
 |---|---|---|---|---|---|
+| D20260527-093 | /flow:feature | Step 6 | investigate E2E 調査/memo/paywall(O43)/fallback | auto-recommended | D20260527_015_feature_investigate.md |
+| D20260527-092 | /flow:feature | Step 5 | investigate UNIT_TEST 消費整合 100% | auto-recommended | D20260527_015_feature_investigate.md |
+| D20260527-091 | /flow:feature | Step 4 | investigate PLAN API+消費→UI→Paywall 3 Phase | auto-recommended | D20260527_015_feature_investigate.md |
+| D20260527-090 | /flow:feature | Step 3 | investigate SPEC UC2+消費整合+注記+fallback | auto-recommended | D20260527_015_feature_investigate.md |
+| D20260527-089 | /flow:feature | Step 2 | investigate タグ feature/auth-required/analytics | auto-recommended | D20260527_015_feature_investigate.md |
+| D20260527-088 | /flow:feature | Step 0 | 連続設計 対象10=investigate(P4 コア有料) | auto-recommended | D20260527_015_feature_investigate.md |
 | D20260527-087 | /flow:feature | Step 6 | feedback E2E reaction/bug+視覚 L1/L2 | auto-recommended | D20260527_014_feature_feedback.md |
 | D20260527-086 | /flow:feature | Step 5 | feedback UNIT_TEST PII scrub 100%+匿名+レート | auto-recommended | D20260527_014_feature_feedback.md |
 | D20260527-085 | /flow:feature | Step 4 | feedback PLAN API+scrub→通知+widget 2 Phase | auto-recommended | D20260527_014_feature_feedback.md |

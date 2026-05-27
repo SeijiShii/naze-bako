@@ -11,7 +11,10 @@ AI 調査・無料枠/買い切り消費。P4・コア有料ループ。
 ## ファイル一覧（番号順）
 | 番号 | ファイル | 種別 | 状態 | 最終更新 | 短い説明 |
 |---|---|---|---|---|---|
-| (まだ設計文書なし。`/flow:feature investigate` で生成) |
+| 001 | [001_investigate_SPEC.md](./001_investigate_SPEC.md) | 仕様書 | 設計済 | 2026-05-27 | UC2 AI 調査/自分でメモ + 消費整合 + 注記 + O43/O45 |
+| 002 | [002_investigate_PLAN.md](./002_investigate_PLAN.md) | 実装計画 | 設計済 | 2026-05-27 | API+消費整合→調査UI→Paywall+fallback 3 Phase |
+| 003 | [003_investigate_UNIT_TEST.md](./003_investigate_UNIT_TEST.md) | 単体テスト計画 | 設計済 | 2026-05-27 | 消費整合(成功時のみ+超過なし)100% |
+| 004 | [004_investigate_E2E_TEST.md](./004_investigate_E2E_TEST.md) | E2E テスト計画 | 設計済 | 2026-05-27 | 調査/memo/paywall(O43)/fallback + 視覚 L1/L2 |
 
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
@@ -23,7 +26,7 @@ AI 調査・無料枠/買い切り消費。P4・コア有料ループ。
 - 実装コード: §1.4 参照
 
 ## 機能性質タグ
-- (まだ未確定。`/flow:feature` 実行時に決定)
+- feature / auth-required / analytics(コスト積算)
 
 <!-- auto-generated-end -->
 
