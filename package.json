@@ -27,7 +27,7 @@
     "drizzle-orm": "^0.45.2",
     "lucide-react": "^0.460.0",
     "openai": "^6.39.0",
-    "react": "^18.3.1",
+    "react": "^19.2.6",
     "stripe": "^22.1.1",
     "tailwind-merge": "^2.5.4"
   },
@@ -38,7 +38,7 @@
     "@testing-library/react": "^16.0.1",
     "@testing-library/user-event": "^14.5.2",
     "@types/node": "^22.9.0",
-    "@types/react": "^18.3.12",
+    "@types/react": "^19.2.15",
     "@types/react-dom": "^18.3.1",
     "@vercel/node": "^5.8.5",
     "@vitejs/plugin-react": "^4.3.3",
