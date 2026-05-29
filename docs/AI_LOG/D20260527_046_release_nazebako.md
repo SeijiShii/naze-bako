@@ -64,3 +64,34 @@
   chosen: GitHub UI 作成 + URL 貼り戻し + `git remote add` + `git push -u origin HEAD:main` (CF-20260528-023 既定路)
   chosen_type: explicit-choice
   context: gh CLI install は CF-023 で release skill 責務外と判定、UI fallback 既定化
+
+## Phase 3b §3.0a アカウント整合性 + Vercel project link (D20260529 /flow:auto 続き)
+
+- §1.0 live判定: `.env.production.local` 不在 + `.vercel/` 不在 + git remote=SeijiShii(個人) = **test/dev のまま / 初回 release** 確定
+- §3.0a 手順0 mismatch: Vercel=`quadiishii-9506`(quadii) ↔ GitHub owner=`SeijiShii`(個人) = cross-account
+- **seiji [flow] 明示方針 (2026-05-29)**: GitHub と Vercel は今後とも別 Gmail、両者を**連携しない** → **(C) CLI デプロイ (git 連携なし) 既定**採用。memory user-microservice-account 更新 + CF-20260529-001 feedback 登録
+- `vercel project add naze-bako` → 作成 (quadiishii-9506s-projects)
+- `vercel link --yes --project naze-bako` → 既存 project に link 成功 (git import なし=400 回避)。`.vercel/project.json` 生成 (gitignored)
+- Class-A release infra commit: b5fc504 (deploy scaffold + favicon + env example + gitignore !.env.*.example)
+
+- id: D20260529-002
+  command: /flow:release (resume)
+  phase: Phase 3b account + link
+  chosen: CLI デプロイ (git 連携なし)。vercel project add + link to existing (git import skip で cross-account 400 回避)
+  chosen_type: explicit-choice
+  context: seiji [flow] GitHub/Vercel 非連携方針。test/dev のまま → preview deploy で real(test)-key smoke 予定
+
+## Phase 3 deploy 準備 (D20260529 /flow:auto 続き)
+
+- §1.0 live 判定 (SoT 順): ① `.env.production.local` 不在 / ② `vercel env ls`=0 / DEV live-prefix 0 → **test/dev のまま・初回 release** 確定
+- Vercel link 済: project=naze-bako (prj_dxb2...) @ quadiishii-9506
+- Phase 2 戦略 (D-191 確定済) 踏襲: preview deploy 上で real(test)-key smoke = ローカル real-key smoke の代替。O51 関数起動 + 実 test-key 結合を実 Vercel Functions で検証
+- Class A: `scripts/sync-env.sh <env-file> <target>` 汎用版を追加 (preview スコープへ test キー同期用、後方互換で sync-prod-env.sh は据置)
+- 次: preview env へ 7 test キー同期 (user 実行) → `vercel deploy` (Class B) → /api スモーク (O51)
+
+- id: D20260529-004
+  command: /flow:release (resume)
+  phase: Phase 3 preview deploy 準備
+  chosen: preview deploy (test キー) を実施。sync-env.sh 汎用版で preview スコープ同期 → vercel deploy → /api 200 検証
+  chosen_type: auto-recommended
+  context: test/dev 確定、Phase2 戦略=preview smoke。deploy は Class B で user 承認待ち

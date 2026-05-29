@@ -42,3 +42,17 @@
   chosen: /flow:release --resume（D20260527_046 Phase 3 deploy: 未コミット release インフラ commit → Vercel link/deploy(Class B) → live key FILL(Class C)）
   chosen_type: auto-recommended
   context: P2 進行中 session = P4.7。no-key 枯渇済、鮮度 fresh、HEAD 不変。vercel CLI 利用可、live key 未取得
+
+## 反復 2 (/flow:auto 再起動 — /clear 後、loop marker 継続)
+
+- 照合再評価: P1 SEC なし / P2 進行中=D046 release (P4.7) / 鮮度 fresh（139cb9a 以降 3 commits 全て非 app: env example・docs・favicon・deploy script・gitignore、src/api 変更ゼロ）
+- live 判定 SoT: `.env.production.local` 不在 + `.env.development.local` live-prefix 0 = test/dev、初回 release
+- §4.5.1#0: no-key/Class-A 枯渇済（SCENARIO §5）。残 = preview deploy(Class B) + live key(Class C) → 停止せず release 継続
+- 未コミット: `.gitignore`(+.vercel) / D046 AI_LOG(Phase 3b) = release skill 所有 → release が commit
+- auto-pick: **/flow:release --resume**（Phase 3 deploy。Class B deploy / Class C key sync は release skill 内 1問1答で処理）
+
+- id: D20260529-003（反復 2）
+  question: 進行中 P4.7 Release session の次アクション
+  chosen: /flow:release --resume（Phase 3 deploy: preview 先行・test key で real-key smoke）
+  chosen_type: auto-recommended
+  context: P2 進行中=P4.7、鮮度 fresh、HEAD=b5fc504。Phase 3a/3b 完了、残 deploy。Class B は release 内で確認

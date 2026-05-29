@@ -43,3 +43,4 @@ drizzle/.cache/
 # flow continuous-loop marker (transient, /flow:auto SessionStart 連携)
 .flow-loop-active
 .flow-needs-compact
+.vercel
