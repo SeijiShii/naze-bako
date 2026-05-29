@@ -39,4 +39,10 @@ if [ "$#" -eq 0 ]; then
   exit 2
 fi
 
+# local npm bin を PATH に追加 (drizzle-kit / vitest 等の local CLI を npm script を
+# 介さず with-env.sh 直叩きで起動できるように。直叩きだと PATH に入らず not found になる)。
+if [ -d "node_modules/.bin" ]; then
+  PATH="$PWD/node_modules/.bin:$PATH"
+fi
+
 exec "$@"

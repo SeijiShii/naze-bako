@@ -48,15 +48,19 @@ while IFS= read -r line || [ -n "$line" ]; do
     TODO_*|TODO|replace*|REPLACE*|xxxx*|XXXX*|'<'*'>') val="" ;;
   esac
 
+  # ⚠ while read < file ループ内なので vercel に </dev/null を付ける。
+  # 付けないと vercel がループの stdin (= env ファイル残り全行) を値として誤読する。
   if [ -z "$val" ]; then
     echo "  - $key: empty/placeholder → remove from $TARGET"
-    vercel env rm "$key" "$TARGET" -y >/dev/null 2>&1 || true
+    vercel env rm "$key" "$TARGET" -y </dev/null >/dev/null 2>&1 || true
     continue
   fi
 
   echo "  + $key: sync to $TARGET (****${val: -4})"
-  vercel env rm "$key" "$TARGET" -y >/dev/null 2>&1 || true
-  printf '%s' "$val" | vercel env add "$key" "$TARGET" >/dev/null
+  vercel env rm "$key" "$TARGET" -y </dev/null >/dev/null 2>&1 || true
+  # 非 TTY (agent/CI) では vercel が stdin を拒否し --value を要求するため --value を使う。
+  # 値は argv に乗る (実行中の ps で一瞬見える) が、シェル履歴や agent 出力には残さない。
+  vercel env add "$key" "$TARGET" --value "$val" --yes </dev/null >/dev/null
   COUNT=$((COUNT + 1))
 done < "$ENV_FILE"
 
