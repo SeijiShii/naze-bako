@@ -26,8 +26,7 @@ MVP は **1 人で価値が完結する単一ユーザー設計**(自分の好�
 3. **スッキリ記録** — 分かったら一言で「分かったこと」を残し「解決済み」に。腑に落ちなければ「もやもや」タグで保留
 4. **振り返る** — 月次/年次で「今月の問い」「よく疑問に思うテーマ」を眺める。好奇心の地図ができる
 5. **エクスポート** — 溜まった問いと答えを「好奇心ノート PDF」に書き出す(**¥100 の買い切り**)
-6. **投げ銭で応援する(任意)** — 役立ったら **¥100 の投げ銭**で運営を任意支援(非ブロッキング・機能アンロックは伴わない・複数回可)
-7. **フィードバックを送る** — 好き嫌い(👍/👎)+ バグ報告ウィジェット(運用品質シグナル、O40)
+6. **フィードバックを送る** — 好き嫌い(👍/👎)+ バグ報告ウィジェット(運用品質シグナル、O40)
 
 ### 1.2 スコープ
 **含むもの (MVP / v1)**:
@@ -36,7 +35,6 @@ MVP は **1 人で価値が完結する単一ユーザー設計**(自分の好�
 - AI 調査(外部 AI で平易な解説 + 出典/概説注記 + 自分の言葉での要約導線)
 - AI 調査の無料枠(認証済=月 20 回リセット / 匿名=生涯有限枠、O47 濫用耐性)+ **超過 ¥100/10 回の買い切り(無期限クレジット)**
 - 好奇心ノート PDF 書き出し(**¥100 買い切り**)
-- ¥100 の投げ銭(任意支援、Stripe・ログイン不要・複数回可・**機能アンロックなし**)
 - 月次/年次の振り返り(問い数・テーマ集計)
 - フィードバックウィジェット
 
@@ -69,7 +67,7 @@ MVP は **1 人で価値が完結する単一ユーザー設計**(自分の好�
 | docs/_shared/ui/ | UI 基盤・デザイントークン | shadcn/ui + Tailwind + design-system トークン(O39) | (なし) | 1 | ✅ |
 | docs/_shared/auth/ | 認証基盤(ゲスト/段階的認証) | Clerk Anonymous → アカウント連携、データ引き継ぎ(O22) | _shared/db | 2 | ✅ |
 | docs/_shared/ai/ | 外部 AI 呼び出し基盤 | AI クライアントラッパ(OpenAI/Claude)、`store=false`、**送信前 PII scrub(O26)**、出典/概説注記付与、コストログ積算(§4.6.2) | _shared/db | 2 | ✅ |
-| docs/_shared/billing/ | 課金基盤(一律 ¥100) | Stripe 単発決済、AI 調査買い切りクレジット(無期限)・PDF 買い切り・投げ銭、無料枠/クレジット残管理 | _shared/db | 2 | ✅ |
+| docs/_shared/billing/ | 課金基盤(一律 ¥100) | Stripe 単発決済、AI 調査買い切りクレジット(無期限)・PDF 買い切り、無料枠/クレジット残管理 | _shared/db | 2 | ✅ |
 | docs/_shared/legal/ | 法務書類 | プライバシーポリシー/利用規約/特商法表記(公開前) | (なし) | 2 | ❌ |
 | docs/_shared/service-info/ | service-hub 連携(O48) | service-info エンドポイント(アプリ層指標を HUB が pull) | _shared/db | 2 | ❌ |
 
@@ -153,7 +151,7 @@ Vercel (Vite+React フロント / Functions API)
    ├─ Clerk (Auth: ゲスト→段階的認証)
    ├─ Neon (Postgres, この PJ 専用 DB) ── Drizzle ORM
    ├─ 外部 AI API (OpenAI gpt-4o-mini / Claude Haiku、store=false、送信前 PII scrub)
-   ├─ Stripe (一律 ¥100: AI 買い切り / PDF / 投げ銭)
+   ├─ Stripe (一律 ¥100: AI 買い切り / PDF)
    └─ /api/service-info (service-hub が pull、O48)
    │
    ▼
@@ -168,7 +166,7 @@ Sentry (エラー監視) / 自前コストログ(AI API コスト積算)
 | DB | 問い・調査記録・AI 利用枠・課金記録 | Neon (Postgres) + Drizzle |
 | 認証 | ゲスト→段階的認証 | Clerk |
 | AI 調査 | 平易な解説 + 出典/概説注記 + コストログ | 外部 AI API(OpenAI/Claude) |
-| 課金 | 一律 ¥100(AI 買い切り/PDF/投げ銭) | Stripe |
+| 課金 | 一律 ¥100(AI 買い切り/PDF) | Stripe |
 
 ### 4.2 技術スタック（方向性）
 - フロント: SPA + PWA(例: Vite + React + TypeScript + shadcn/ui + Tailwind)
@@ -191,7 +189,7 @@ Sentry (エラー監視) / 自前コストログ(AI API コスト積算)
 | 認証 | Clerk | Supabase Auth / Lucia | charter §0.2、ゲスト/段階的認証(O22)、Free 10k MAU | $0(Free) ※ 同上 |
 | ホスティング | Vercel (Hobby) | Cloudflare Pages | preferences §2.5(3 PJ、強い選好)、Functions/Cron 統合 | $0(Hobby) ※ 同上 |
 | 外部 AI | OpenAI gpt-4o-mini | Claude Haiku | preferences §2.10、安価($0.001〜/req)・平易な解説・`store=false` | 従量(無料枠 + 買い切りで自己資金化) ※ 同上 |
-| 課金 | Stripe | — | 一律 ¥100(AI 買い切り/PDF/投げ銭)、従量手数料のみ | 売上の ~3.6%+固定費 ※ 同上 |
+| 課金 | Stripe | — | 一律 ¥100(AI 買い切り/PDF)、従量手数料のみ | 売上の ~3.6%+固定費 ※ 同上 |
 | 監視 | Sentry (Free) | — | preferences §2.6(3 PJ、強い選好)、5k events/月 | $0(Free) ※ 同上 |
 | CI/CD | GitHub Actions + Vercel Preview | — | preferences §2.8(3 PJ、強い選好) | $0 ※ 同上 |
 | ドメイン | 既存ドメインのサブドメ | 新規取得 | O29 撤退リスク最小、DNS 1 行で完結 | $0(既存) ※ 同上 |
@@ -205,7 +203,7 @@ Sentry (エラー監視) / 自前コストログ(AI API コスト積算)
 | 個人・無料枠(本 PJ) | $0 + 外部 AI 従量 | Neon Free + Vercel Hobby + Clerk Free + Sentry Free + 既存ドメインのサブドメ。外部 AI のみ従量(無料枠 20 回/月 + 買い切りで回収) |
 
 **本プロジェクトのレンジ**: 個人・無料枠。商用化想定なし、**無料枠厳守、上限到達時は §4.3 代替候補に切替判断**。
-**収益と AI コストの関係(重要)**: AI 買い切りは ¥100/10 回 = **¥10/調査**(≈ $0.067)。gpt-4o-mini の 1 調査コストは ~$0.001〜0.005 程度の桁感で、**買い切り単価がコストを十分上回る**ため、無料枠超過分は自己資金化できる(§4.6.2 で実コストを積算検証)。投げ銭・PDF は付随的収益。Stripe 手数料(~3.6% + 固定費)控除後の実手取りは小さく、収益目的でなく運用コスト回収 + 任意支援。
+**収益と AI コストの関係(重要)**: AI 買い切りは ¥100/10 回 = **¥10/調査**(≈ $0.067)。gpt-4o-mini の 1 調査コストは ~$0.001〜0.005 程度の桁感で、**買い切り単価がコストを十分上回る**ため、無料枠超過分は自己資金化できる(§4.6.2 で実コストを積算検証)。PDF は付随的収益。Stripe 手数料(~3.6% + 固定費)控除後の実手取りは小さく、収益目的でなく運用コスト回収。
 
 ### 4.5 ローカル開発環境計画
 
@@ -272,7 +270,7 @@ Sentry (エラー監視) / 自前コストログ(AI API コスト積算)
 | Vercel 帯域 / Functions 実行 | 日次 | Vercel ダッシュボード |
 
 #### 4.6.4 収益指標
-本 PJ はサブスクなし(全課金が単発/買い切り)のため MRR/ARR/Churn は不要。**累計のみ任意記録**(Stripe ダッシュボード): AI 買い切り購入数 / PDF 購入数 / 投げ銭累計。AI 売上が AI コストを上回っているか(粗利)を月次で確認。
+本 PJ はサブスクなし(全課金が単発/買い切り)のため MRR/ARR/Churn は不要。**累計のみ任意記録**(Stripe ダッシュボード): AI 買い切り購入数 / PDF 購入数。AI 売上が AI コストを上回っているか(粗利)を月次で確認。
 
 #### 4.6.7 継続 / 縮退 / 撤退判断基準
 | 判断 | 基準 | 対応 |
@@ -306,7 +304,7 @@ Sentry (エラー監視) / 自前コストログ(AI API コスト積算)
 #### 4.7.5 撤退時の手順
 1. ユーザーに事前通知(1〜3 ヶ月前、アプリ内 + メール)
 2. データエクスポート機能を提供(CSV/JSON + 既存の PDF 書き出しで問い/答えを持ち出し)
-3. 課金停止(全て単発/買い切り・継続課金なし。未提供の対価はないため精算不要。投げ銭は対価なき任意支援)
+3. 課金停止(全て単発/買い切り・継続課金なし。未提供の対価はないため精算不要)
 4. DNS サブドメレコード削除(1 行)
 5. Vercel プロジェクト停止
 6. データバックアップ 6 ヶ月保管(個人情報保護法対応)
@@ -355,7 +353,6 @@ Sentry (エラー監視) / 自前コストログ(AI API コスト積算)
 - **ai_usage**(調査回数枠): user_id, period_type(monthly=検証済 / lifetime=匿名), period_key(例 2026-05 or "lifetime"), free_used(消費した無料回数), updated_at
 - **credit**(買い切りクレジット、**無期限**): id, user_id, kind(ai_investigation), total(=10), remaining, stripe_payment_id, created_at(失効日なし)
 - **pdf_purchase**(PDF 書き出し購入): id, user_id, stripe_payment_id, status(paid/generated), export_url?, created_at
-- **donation**(投げ銭): id, user_id?(ゲスト可で nullable), stripe_payment_id, amount(default 100), created_at
 - **feedback**: id, user_id?, type(reaction/bug), payload(PII scrub 済), context(route/version/UA), created_at
 
 ### 5.2 データフロー
@@ -366,7 +363,6 @@ AI 調査 → 無料枠チェック(ai_usage: 検証済=月20回 / 匿名=生涯
 スッキリ記録 → question.status=resolved + resolution_note(もやもやは mulling タグ)
 振り返り → question を月次/年次・タグ別に集計
 PDF 書き出し → Stripe Checkout(¥100) → webhook(署名検証) → pdf_purchase → 問い/答えを PDF 生成 → export_url
-投げ銭 → Stripe Checkout(¥100) → webhook → donation 記録(機能アンロックなし)
 service-hub → /api/service-info を pull(アプリ層指標)
 ```
 
@@ -379,7 +375,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 | Clerk | 認証(ゲスト/段階的) | SDK + REST | API キー(.env.local) |
 | Neon | DB | Drizzle / 接続文字列 | DATABASE_URL |
 | 外部 AI(OpenAI/Claude) | 調査補助(平易な解説 + 出典/概説注記) | REST API(server side のみ、`store=false`) | API キー(.env.local、ブラウザ非露出) |
-| Stripe | 一律 ¥100(AI 買い切り/PDF/投げ銭) | SDK + Webhook | API キー + Webhook 署名 |
+| Stripe | 一律 ¥100(AI 買い切り/PDF) | SDK + Webhook | API キー + Webhook 署名 |
 | service-hub | アプリ層指標の提供(O48) | `GET /api/service-info`(HUB が pull) | 契約 SoT=service-hub |
 
 **外部 AI サービス利用: あり**(Q12.5)。
@@ -443,7 +439,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **推奨**: 案 A。理由: 収益モデルの核(AI 買い切り)が役務販売のため特商法は必須。有料機能公開前に §9.4 を確定。住所はバーチャルオフィス or 請求時開示で対応
 - **判断期限**: 有料機能(AI 買い切り/PDF)公開前
 - **担当**: seiji
-- **status**: partial / release 待ち（2026-05-27 audit reconcile）— 該当範囲確定 + 特商法ページ雛形・価格/返金原則不可・公開ゲート(特商法未整備で有料機能を出さない)を `_shared/legal` に実装済。**販売者情報の実値(氏名/住所/連絡先)は本人入力=Class C → /flow:release で確定**。それまで `LEGAL_TOKUSHOHO_READY` 未設定で有料機能は非公開、投げ銭のみ先行可
+- **status**: partial / release 待ち（2026-05-27 audit reconcile）— 該当範囲確定 + 特商法ページ雛形・価格/返金原則不可・公開ゲート(特商法未整備で有料機能を出さない)を `_shared/legal` に実装済。**販売者情報の実値(氏名/住所/連絡先)は本人入力=Class C → /flow:release で確定**。それまで `LEGAL_TOKUSHOHO_READY` 未設定で有料機能は非公開
 
 ### [論点-004] feedback-hub が未構築
 - **影響範囲**: feedback
@@ -589,3 +585,4 @@ auto_branch_prefix: "flow/"
 | 日付 | 変更概要 | 実行者 |
 |---|---|---|
 | 2026-05-27 | 初版作成(wants.md I20260526-020 由来)。MVP=単一ユーザー、外部 AI 利用、収益=一律 ¥100 の 3 ストリーム(AI 買い切り無期限/PDF/投げ銭) | /flow:concept |
+| 2026-05-29 | 課金 UX 整理(revise_001 payment-ux): **投げ銭(donation)を削除**し収益を 2 ストリーム(AI 買い切り/PDF)へ集約 + 残り調査回数の常時表示を追加。§1.1/§1.2/§4/§5 を reconcile。§9 法務論点内の投げ銭言及(特商法非該当の例示)は superseded(donation 廃止により ai_credit/PDF のみが特商法対象) | /flow:revise |

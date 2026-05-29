@@ -26,8 +26,12 @@ export const messages = {
   },
   billing: {
     creditOffer: "100 円で 10 回、追加で調べられます（買い切り・期限なし）。",
-    donateOffer: "100 円で応援（任意です。機能は増えません）。",
     noCredits: "追加回数がありません。",
+    // 残り調査回数の常時表示（接尾辞・ラベルも i18n 対象として catalog に集約）
+    quotaLabel: "残り調査回数",
+    quotaFree: "無料",
+    quotaCredit: "追加",
+    quotaUnit: "回",
   },
   error: {
     generic:

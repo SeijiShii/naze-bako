@@ -14,6 +14,7 @@ import { InvestigatePanel } from "@/features/investigate/InvestigatePanel";
 import { apiFetch } from "@/lib/api-client";
 import { messages } from "@/lib/messages";
 import type { QuestionStatus } from "@/db/repositories";
+import type { Quota } from "@/services/billing/quota";
 
 type View = "home" | "reflection" | "export";
 const TABS: { id: View; label: string }[] = [
@@ -57,6 +58,18 @@ export function App() {
   const { items, error, create, update } = useQuestions(); // /api/questions に結線（dev-api / 本番 Functions）
   const [investigating, setInvestigating] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(null); // 控えめな確認（UC3 スッキリ）
+  const [quota, setQuota] = useState<Quota | null>(null); // 残り調査回数（O43 透明性）
+
+  // 残り調査回数を取得（マウント時 + 調査実行後にリフレッシュ）。
+  const refreshQuota = () => {
+    void apiFetch("/api/quota")
+      .then((r) => r.json())
+      .then((q: Quota) => setQuota(q))
+      .catch(() => {});
+  };
+  useEffect(() => {
+    refreshQuota();
+  }, []);
 
   // 振り返りはサーバ集計（/api/reflection、SQL 集計）を正とする。未取得時は手元の問いから即時表示。
   const localSummary = useMemo(() => reflectionFrom(items), [items]);
@@ -115,7 +128,7 @@ export function App() {
   };
 
   // 決済（一律 ¥100、O43）: Checkout セッションを作り Stripe へ遷移。実 Stripe は release で検証。
-  const purchase = async (kind: "ai_credit" | "pdf" | "donation") => {
+  const purchase = async (kind: "ai_credit" | "pdf") => {
     const r = await apiFetch("/api/checkout", {
       method: "POST",
       body: JSON.stringify({ kind }),
@@ -170,6 +183,16 @@ export function App() {
         ))}
       </nav>
 
+      {view === "home" && quota && (
+        <p aria-live="polite" className="mb-3 text-sm text-fg-muted">
+          {messages.billing.quotaLabel}: {messages.billing.quotaFree}{" "}
+          {quota.freeRemaining}
+          {messages.billing.quotaUnit}・{messages.billing.quotaCredit}{" "}
+          {quota.creditRemaining}
+          {messages.billing.quotaUnit}
+        </p>
+      )}
+
       {view === "home" &&
         (investigatingQ ? (
           <InvestigatePanel
@@ -179,7 +202,9 @@ export function App() {
                 `/api/questions/${investigatingQ.id}/investigate`,
                 { method: "POST" },
               );
-              return r.json();
+              const result = await r.json();
+              refreshQuota(); // 消費後の残数を反映
+              return result;
             }}
             onMemo={(summary) => void memoQuestion(investigatingQ.id, summary)}
             onPurchase={() => void purchase("ai_credit")}
@@ -215,17 +240,6 @@ export function App() {
 
       <div className="mt-8 flex flex-col gap-3">
         <FeedbackWidget onSubmit={submitFeedback} />
-        {/* 投げ銭（任意・O43 価格透明）。控えめに常設。実 Stripe は release で検証。 */}
-        <p className="text-sm text-fg-muted">
-          {messages.billing.donateOffer}{" "}
-          <button
-            type="button"
-            onClick={() => void purchase("donation")}
-            className="text-primary hover:underline"
-          >
-            応援する
-          </button>
-        </p>
       </div>
     </AppShell>
   );
