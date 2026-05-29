@@ -120,3 +120,25 @@
   chosen: production prebuilt deploy。O51 (@/ alias) を esbuild bundle + Build Output API で修正、/api 401 回復
   chosen_type: explicit-choice
   context: 非git連携で preview不可→production承認。test キー本番一本化、Stripe後回し
+
+## ゲスト認証実装 (O22, CF-20260529-011 PJ 側) — 本番 401 解消
+
+- 発覚: 本番 /api 全 401。診断: 認証 UX (ゲスト/匿名セッション起動 O22) が「release で確定」と先送りされ未実装 (dev stub auth が隠蔽)
+- Clerk probe: インスタンスは email+password 必須 → 匿名 Clerk user 作成不可 → Clerk-ticket 方式は fake email 量産で不適
+- 採用: 自前署名 guest JWT (HS256, node:crypto, iss=naze-bako-guest, isVerified:false, 1y)
+  - src/services/auth/guest-token.ts (mint/verify/peekIssuer) + 12 unit tests
+  - resolve-session.ts: issuer で guest/Clerk 振り分け
+  - api/[...path].ts: 公開 /api/auth/guest (IP rate-limit 10/min) + resolveSession
+  - api-client.ts getOrCreateGuestToken (localStorage 永続) / main.tsx Clerk 無時 fallback
+  - GUEST_TOKEN_SECRET 生成 (openssl) → .env.development.local + Vercel production sync
+- 検証 (typecheck/lint/build/134 unit) green、commit f049838
+- 本番 smoke (CF-011 authed happy-path 必須チェック): mint 200 / GET questions 200(was 401) / POST 201(guest user 行作成) / no-token 401(SEC-001 維持) = **全 pass**
+- deploy: naze-bako-36gl07hfn (prebuilt prod、alias naze-bako.vercel.app)
+- O22 データ引き継ぎ (guest→Clerk 連携時の移行) は将来 (verified サインイン実装時)
+
+- id: D20260529-006
+  command: /flow:release (resume)
+  phase: Phase 3 後 — O22 guest auth 実装
+  chosen: 自前 guest JWT で匿名セッション。Clerk probe で email+password 必須を確認し Clerk-ticket を回避
+  chosen_type: explicit-choice
+  context: CF-011 (認証 UX 先送り→401)。本番 happy-path smoke 全 pass でアプリ可用化
