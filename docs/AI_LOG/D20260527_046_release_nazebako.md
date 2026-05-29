@@ -51,3 +51,16 @@
   chosen: Phase 1 = 7 keys 設定済で進行可能 (UPSTASH/ANTHROPIC/COST_* deferred、in-memory fallback で safe)。Phase 2 = preview deploy で real-key smoke (vite local + vercel dev は冗長)
   chosen_type: auto-recommended
   context: live 判定 = test/dev confirmed (production env 不在 + Vercel unlink + git remote 不在 = 初回 release)
+
+## Phase 3a §3.0a GitHub remote setup ✅
+
+- repo: `SeijiShii/naze-bako` (private、UI 作成 + rename `nazo-bako`→`naze-bako`)
+- push: `flow/secure-20260527` → `origin/main` (HEAD:main syntax で初回 push、ローカル branch 名は保持)
+- commit at push: bd380a3 (Phase 1/2 AI_LOG 更新)
+
+- id: D20260527-192
+  command: /flow:release
+  phase: Phase 3a §3.0a GitHub remote
+  chosen: GitHub UI 作成 + URL 貼り戻し + `git remote add` + `git push -u origin HEAD:main` (CF-20260528-023 既定路)
+  chosen_type: explicit-choice
+  context: gh CLI install は CF-023 で release skill 責務外と判定、UI fallback 既定化
