@@ -11,7 +11,7 @@ import { ReflectionDashboard } from "@/features/reflection/ReflectionDashboard";
 import type { ReflectionSummary } from "@/features/reflection/api";
 import { ExportPanel } from "@/features/export/ExportPanel";
 import { InvestigatePanel } from "@/features/investigate/InvestigatePanel";
-import { apiFetch } from "@/lib/api-client";
+import { apiFetch, clearGuestToken } from "@/lib/api-client";
 import { messages } from "@/lib/messages";
 import type { QuestionStatus } from "@/db/repositories";
 import type { Quota } from "@/services/billing/quota";
@@ -128,6 +128,13 @@ export function App() {
     setTimeout(() => setFlash(null), 2400);
   };
 
+  // 全データ削除（消去権、O12×O22）: 自分の全データを削除 → guest token 破棄 → リロード（新規ゲスト）。
+  const deleteAllData = async () => {
+    await apiFetch("/api/me", { method: "DELETE" });
+    clearGuestToken();
+    window.location.reload();
+  };
+
   // 決済（一律 ¥100、O43）: Checkout セッションを作り Stripe へ遷移。実 Stripe は release で検証。
   const purchase = async (kind: "ai_credit" | "pdf") => {
     const r = await apiFetch("/api/checkout", {
@@ -239,6 +246,7 @@ export function App() {
         <ExportPanel
           onBuyPdf={() => void purchase("pdf")}
           onExportData={(format) => void exportData(format)}
+          onDeleteAll={() => void deleteAllData()}
         />
       )}
 

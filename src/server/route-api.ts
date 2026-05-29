@@ -6,6 +6,7 @@ import type { AiProvider } from "@/services/ai/ai-provider";
 import type { PaymentProvider } from "@/services/billing/payment-provider";
 import { createCheckout } from "@/services/billing/checkout";
 import { getQuota } from "@/services/billing/quota";
+import { deleteAllUserData } from "@/services/auth/delete-account";
 import {
   createQuestion,
   deleteQuestion,
@@ -93,6 +94,11 @@ export async function routeApi(
         status: 201,
         body: await memoQuestion(db, ctx, memo[1]!, summary),
       };
+    }
+    // DELETE /api/me（セルフサービス全データ削除＝消去権。SEC-001: ctx.userId のみ）
+    if (path === "/api/me" && method === "DELETE") {
+      await deleteAllUserData(db, ctx.userId);
+      return { status: 204, body: null };
     }
     // GET /api/quota（残り調査回数の表示用。SEC-001: ctx.userId のみ）
     if (path === "/api/quota" && method === "GET") {

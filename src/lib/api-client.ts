@@ -38,6 +38,15 @@ function isJwtExpired(jwt: string): boolean {
   }
 }
 
+/** guest token を破棄（全データ削除後に新規ゲストへ戻すため）。 */
+export function clearGuestToken(): void {
+  try {
+    localStorage.removeItem(GUEST_TOKEN_KEY);
+  } catch {
+    /* localStorage 不可環境は無視 */
+  }
+}
+
 /** localStorage の guest token を返す。無い/期限切れなら /api/auth/guest で発行して永続。 */
 export async function getOrCreateGuestToken(): Promise<string | null> {
   try {

@@ -41,6 +41,14 @@ export const messages = {
   feedback: {
     thanks: "ありがとうございます。",
   },
+  data: {
+    deleteTitle: "データを削除する",
+    deleteBody:
+      "あなたのデータ（問い・調べたこと・購入記録）をすべて削除できます。ゲスト利用ではこちらでご本人を特定できないため、削除はこのセルフサービスで行ってください。この操作は取り消せません。",
+    deleteCta: "全データを削除",
+    deleteConfirm: "本当に削除（取り消せません）",
+    deleteCancel: "やめる",
+  },
   whatIsThis: "これは何?",
 } as const;
 

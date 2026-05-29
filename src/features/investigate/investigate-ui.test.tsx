@@ -83,7 +83,7 @@ describe("InvestigatePanel: 解決済みビュー", () => {
     status: "resolved" as const,
     resolutionNote: "光の散乱で青が強く届くから",
     onInvestigate: vi.fn(async () => ({
-      ok: false,
+      ok: false as const,
       reason: "paywall" as const,
     })),
     onMemo: vi.fn(),
@@ -121,7 +121,7 @@ describe("InvestigatePanel: 解決済みビュー", () => {
 
   it("R3: もう1回AIに聞くで onInvestigate を呼ぶ", async () => {
     const onInvestigate = vi.fn(async () => ({
-      ok: false,
+      ok: false as const,
       reason: "paywall" as const,
     }));
     render(
