@@ -1,6 +1,6 @@
-// 控えめなフィードバックウィジェット（UC7, O40）。常時主張せず、トリガから展開。
-import { useState } from "react";
-import { ThumbsDown, ThumbsUp } from "lucide-react";
+// 控えめなフィードバックウィジェット（UC7, O40）。常時主張せず、トリガから展開（開閉可）。
+import { useEffect, useRef, useState } from "react";
+import { ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { messages } from "@/lib/messages";
@@ -13,20 +13,39 @@ export interface FeedbackSubmit {
   ): void | Promise<void>;
 }
 
+const THANKS_MS = 1800; // 「ありがとうございます」軽いトースト（SPEC §20、一過性）
+
 export function FeedbackWidget({ onSubmit }: { onSubmit: FeedbackSubmit }) {
   const [open, setOpen] = useState(false);
   const [thanks, setThanks] = useState(false);
   const [bugText, setBugText] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout>>();
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // 閉じる（ご意見トリガに収納、状態リセット）。
+  const close = () => {
+    clearTimeout(timer.current);
+    setThanks(false);
+    setBugText("");
+    setOpen(false);
+  };
+  // 送信後: お礼を一時表示（トースト）→ 自動収納。
+  const ackThenClose = () => {
+    setThanks(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(close, THANKS_MS);
+  };
 
   const react = (value: "up" | "down") => {
     void onSubmit({ type: "reaction", value });
-    setThanks(true);
+    ackThenClose();
   };
   const sendBug = () => {
     if (bugText.trim()) {
       void onSubmit({ type: "bug", text: bugText.trim() });
       setBugText("");
-      setThanks(true);
+      ackThenClose();
     }
   };
 
@@ -49,6 +68,16 @@ export function FeedbackWidget({ onSubmit }: { onSubmit: FeedbackSubmit }) {
       aria-label="フィードバック"
       className="rounded-lg border border-border bg-surface p-4"
     >
+      <div className="mb-2 flex justify-end">
+        <button
+          type="button"
+          aria-label="閉じる"
+          onClick={close}
+          className="text-fg-muted hover:text-primary"
+        >
+          <X className="h-4 w-4" aria-hidden />
+        </button>
+      </div>
       {thanks ? (
         <p className="text-sm text-fg-muted">{messages.feedback.thanks}</p>
       ) : (
