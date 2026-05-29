@@ -40,3 +40,17 @@
   chosen: prices/型/checkout/webhook/stripe-provider/route-api/schema/UI/messages/concept から除去 + donations DROP migration
   chosen_type: auto-recommended
   context: 本番 donations 空・UI 経由のみで実運用なし → 非互換だが実害なし
+
+## 実装 + デプロイ（同セッション、flow:revise → 実装）
+- **状態: 完了**
+- 実装: route-api GET /api/quota / App 残数常時表示 / donation 全削除（prices/型/checkout/webhook/stripe-provider/route-api/schema/UI/messages/legal gate コメント/repositories）+ donations DROP migration 0001 + concept reconcile（2 ストリーム）
+- tests: route-api.test.ts 4件追加 / billing.test donation 削除 → 138 unit green / typecheck / lint / build green
+- commit: 80ea152
+- 本番 smoke（prebuilt deploy）: GET /api/quota 200(lifetime freeRemaining:5) / checkout donation 400 / バンドル「応援」0 = 両改修稼働
+- 残: donations DROP migration の本番適用（任意クリーンアップ、Class B user 実行）。コードは table 有無非依存
+
+- id: D20260529-012
+  command: /flow:revise(impl)
+  phase: 実装 + デプロイ
+  chosen: 設計どおり実装・138 unit green・prebuilt deploy・smoke 確認
+  chosen_type: explicit-choice
