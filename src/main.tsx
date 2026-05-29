@@ -1,18 +1,18 @@
-import { StrictMode, useEffect, type ReactNode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { ClerkProvider, useAuth } from '@clerk/clerk-react';
-import { App } from './App';
-import { AppShell } from './components/app-shell';
-import { LegalFooter } from './components/legal/legal-footer';
-import { LEGAL_DOCS } from './features/legal/content';
-import { LegalPage } from './features/legal/LegalPage';
-import { setAuthTokenGetter } from './lib/api-client';
-import { FONT_HREF } from './styles/fonts';
-import './index.css';
+import { StrictMode, useEffect, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import { ClerkProvider, useAuth } from "@clerk/clerk-react";
+import { App } from "./App";
+import { AppShell } from "./components/app-shell";
+import { LegalFooter } from "./components/legal/legal-footer";
+import { LEGAL_DOCS } from "./features/legal/content";
+import { LegalPage } from "./features/legal/LegalPage";
+import { getOrCreateGuestToken, setAuthTokenGetter } from "./lib/api-client";
+import { FONT_HREF } from "./styles/fonts";
+import "./index.css";
 
 // Web フォント（design-system §3、swap、no-key）。
-const link = document.createElement('link');
-link.rel = 'stylesheet';
+const link = document.createElement("link");
+link.rel = "stylesheet";
 link.href = FONT_HREF;
 document.head.appendChild(link);
 
@@ -33,7 +33,10 @@ function Root() {
 function ClerkBridge({ children }: { children: ReactNode }) {
   const { getToken } = useAuth();
   useEffect(() => {
-    setAuthTokenGetter(() => getToken());
+    // Clerk セッションがあればその JWT、無ければゲスト(匿名)トークンに fallback（O22）。
+    setAuthTokenGetter(
+      async () => (await getToken()) ?? (await getOrCreateGuestToken()),
+    );
     return () => setAuthTokenGetter(null);
   }, [getToken]);
   return <>{children}</>;
@@ -41,9 +44,11 @@ function ClerkBridge({ children }: { children: ReactNode }) {
 
 // VITE_CLERK_PUBLISHABLE_KEY があれば Clerk を有効化、無ければ keyless（dev/E2E は dev-api の stub auth）。
 // 注: 本番のゲスト/匿名セッション(Clerk Anonymous, O22)の起動 UX は release で実 Clerk アプリ設定時に確定。
-const CLERK_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined;
+const CLERK_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as
+  | string
+  | undefined;
 
-const root = document.getElementById('root');
+const root = document.getElementById("root");
 if (root) {
   createRoot(root).render(
     <StrictMode>

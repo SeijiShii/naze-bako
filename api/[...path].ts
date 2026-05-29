@@ -3,8 +3,10 @@
 // webhook は raw body + 署名のため別関数 api/webhooks/stripe.ts（より具体的 path が優先）。
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { createNeonDb } from "@/db/client";
-import { ClerkAuthProvider } from "@/services/auth/clerk-auth-provider";
+import { resolveSession } from "@/services/auth/resolve-session";
+import { mintGuestToken } from "@/services/auth/guest-token";
 import { resolveUser } from "@/services/auth/user-resolver";
+import { inMemoryRateLimiter } from "@/lib/rate-limit";
 import { OpenAiProvider } from "@/services/ai/openai-provider";
 import { ClaudeProvider } from "@/services/ai/claude-provider";
 import type { AiProvider } from "@/services/ai/ai-provider";
@@ -30,6 +32,16 @@ function lazyPayment(): PaymentProvider {
   };
 }
 
+// ゲストトークン発行の濫用抑止（IP 単位、SEC-004/O27。serverless は warm 間のみ有効=ベストエフォート、
+// release で Upstash 差し替え可）。新規 guest 量産による無料枠濫用の自然な障壁。
+const guestMintLimiter = inMemoryRateLimiter({ limit: 10, windowMs: 60_000 });
+
+function clientIp(req: VercelRequest): string {
+  const xff = req.headers["x-forwarded-for"];
+  const raw = Array.isArray(xff) ? xff[0] : xff;
+  return raw?.split(",")[0]?.trim() || "unknown";
+}
+
 export default async function handler(
   req: VercelRequest,
   res: VercelResponse,
@@ -41,11 +53,30 @@ export default async function handler(
   const method = req.method ?? "GET";
 
   try {
+    // 公開: ゲスト(匿名)セッショントークンの発行（認証ゲートの前。O22 fallback）。
+    // Clerk セッションが無い訪問者はこれを取得して Bearer に付け、生涯有限枠で利用開始する。
+    if (path === "/api/auth/guest" && method === "POST") {
+      if (!guestMintLimiter.check(clientIp(req)).allowed) {
+        res.status(429).json({ error: "しばらくしてから再度お試しください。" });
+        return;
+      }
+      const guestSecret = process.env.GUEST_TOKEN_SECRET;
+      if (!guestSecret) {
+        res.status(500).json({ error: "guest auth not configured" });
+        return;
+      }
+      res.status(200).json({ token: mintGuestToken(guestSecret) });
+      return;
+    }
+
     const db = await createNeonDb();
 
-    // Clerk 認証解決（Bearer JWT → subject → users 行。匿名含め有効セッション必須）
+    // 認証解決（Bearer JWT → subject → users 行）。guest JWT(自前署名) と Clerk JWT を
+    // issuer で振り分け（resolve-session）。匿名含め有効セッション必須。
     const token = req.headers.authorization?.replace(/^Bearer\s+/i, "");
-    const session = await new ClerkAuthProvider().verify(token);
+    const session = await resolveSession(token, {
+      guestSecret: process.env.GUEST_TOKEN_SECRET,
+    });
     if (!session) {
       res.status(401).json({ error: "もう一度サインインが必要です。" });
       return;
