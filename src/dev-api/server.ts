@@ -17,8 +17,9 @@ import type { PaymentProvider } from "@/services/billing/payment-provider";
 const stubAi: AiProvider = {
   name: "gpt-4o-mini",
   async complete() {
+    // 「まとめ:」マーカー付き（要約ドラフト prefill の dev/E2E 確認用）。
     return {
-      text: "空が青く見えるのは「レイリー散乱」によります（概説）。",
+      text: "まとめ: 空が青いのは光の散乱（レイリー散乱）のためです。\n\n空が青く見えるのは「レイリー散乱」によります（概説）。",
       usage: { inputTokens: 40, outputTokens: 24 },
     };
   },

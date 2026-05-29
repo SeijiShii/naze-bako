@@ -67,6 +67,7 @@ export function InvestigatePanel({
         <AnswerView
           response={result.response}
           searchHints={result.searchHints}
+          summaryDraft={result.summaryDraft}
           onSummarize={onSummarize}
         />
       )}
