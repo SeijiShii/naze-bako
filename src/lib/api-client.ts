@@ -3,12 +3,22 @@
 // これにより同じフロントコードが「実 Clerk あり/なし」両方で動く（白画面回避、§4.5.1#0）。
 
 let tokenGetter: (() => Promise<string | null>) | null = null;
+let guestFallbackEnabled = false;
 
 /** Clerk ブートストラップ（keyed 本番のみ）が getToken を登録する。dev/E2E では未登録のまま。 */
 export function setAuthTokenGetter(
   fn: (() => Promise<string | null>) | null,
 ): void {
   tokenGetter = fn;
+}
+
+/**
+ * 本番(keyed)で guest(匿名)フォールバックを有効化する。**モジュールロード時に同期呼び出し**する
+ * こと（useEffect で登録すると、子コンポーネントの初回データ取得 effect が親の登録 effect より
+ * 先に走り、初回 /api 呼び出しがトークン無し=401 になるため）。dev/E2E では呼ばない（stub auth）。
+ */
+export function enableGuestFallback(): void {
+  guestFallbackEnabled = true;
 }
 
 // ゲスト(匿名)セッション（O22 fallback）。Clerk セッションが無い訪問者でも /api を使えるよう、
@@ -55,7 +65,14 @@ export async function apiFetch(
   if (opts.body && !headers.has("content-type")) {
     headers.set("content-type", "application/json");
   }
-  const token = tokenGetter ? await tokenGetter() : null;
+  // Clerk セッショントークン優先。取得不能(未署名/未ロード/getter 未登録)で本番なら guest に fallback。
+  let token: string | null = null;
+  try {
+    token = tokenGetter ? await tokenGetter() : null;
+  } catch {
+    token = null;
+  }
+  if (!token && guestFallbackEnabled) token = await getOrCreateGuestToken();
   if (token) headers.set("authorization", `Bearer ${token}`);
   return fetch(path, { ...opts, headers });
 }

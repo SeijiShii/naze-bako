@@ -6,7 +6,7 @@ import { AppShell } from "./components/app-shell";
 import { LegalFooter } from "./components/legal/legal-footer";
 import { LEGAL_DOCS } from "./features/legal/content";
 import { LegalPage } from "./features/legal/LegalPage";
-import { getOrCreateGuestToken, setAuthTokenGetter } from "./lib/api-client";
+import { enableGuestFallback, setAuthTokenGetter } from "./lib/api-client";
 import { FONT_HREF } from "./styles/fonts";
 import "./index.css";
 
@@ -30,23 +30,25 @@ function Root() {
 }
 
 // keyed 本番のみ: Clerk セッショントークンを api-client に配線（/api 呼び出しに Bearer 付与）。
+// guest fallback は下の enableGuestFallback() がモジュールロード時に有効化済（effect 順依存を避ける）。
 function ClerkBridge({ children }: { children: ReactNode }) {
   const { getToken } = useAuth();
   useEffect(() => {
-    // Clerk セッションがあればその JWT、無ければゲスト(匿名)トークンに fallback（O22）。
-    setAuthTokenGetter(
-      async () => (await getToken()) ?? (await getOrCreateGuestToken()),
-    );
+    setAuthTokenGetter(() => getToken());
     return () => setAuthTokenGetter(null);
   }, [getToken]);
   return <>{children}</>;
 }
 
 // VITE_CLERK_PUBLISHABLE_KEY があれば Clerk を有効化、無ければ keyless（dev/E2E は dev-api の stub auth）。
-// 注: 本番のゲスト/匿名セッション(Clerk Anonymous, O22)の起動 UX は release で実 Clerk アプリ設定時に確定。
+// 本番のゲスト/匿名セッション(O22)は自前 guest token (api-client) で起動する。
 const CLERK_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as
   | string
   | undefined;
+
+// keyed 本番: guest fallback を *レンダー前に同期で* 有効化（初回 /api 呼び出しがトークン無し=401
+// になる effect 順依存を回避）。Clerk セッションが無ければ apiFetch が guest token を発行・付与する。
+if (CLERK_KEY) enableGuestFallback();
 
 const root = document.getElementById("root");
 if (root) {
