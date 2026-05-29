@@ -76,3 +76,68 @@ describe("InvestigatePanel: AIを使わずにまとめる", () => {
     expect(onMemo).toHaveBeenCalledWith("自分の理解");
   });
 });
+
+describe("InvestigatePanel: 解決済みビュー", () => {
+  const resolvedProps = {
+    questionTitle: "なぜ空は青い",
+    status: "resolved" as const,
+    resolutionNote: "光の散乱で青が強く届くから",
+    onInvestigate: vi.fn(async () => ({
+      ok: false,
+      reason: "paywall" as const,
+    })),
+    onMemo: vi.fn(),
+    onPurchase: vi.fn(),
+    onSummarize: vi.fn(),
+  };
+
+  it("R1: まとめノートと編集メニューを表示（調査開始 UI は出ない）", () => {
+    render(<InvestigatePanel {...resolvedProps} />);
+    expect(screen.getByText("まとめノート")).toBeInTheDocument();
+    expect(screen.getByText("光の散乱で青が強く届くから")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "もう1回AIに聞く" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "まとめを書き換える" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "AI に聞く" })).toBeNull();
+  });
+
+  it("R2: 書き換えは現ノートを prefill し、編集後 onSummarize に渡す", async () => {
+    const onSummarize = vi.fn();
+    render(<InvestigatePanel {...resolvedProps} onSummarize={onSummarize} />);
+    await userEvent.click(
+      screen.getByRole("button", { name: "まとめを書き換える" }),
+    );
+    const ta = screen.getByLabelText("self_memo");
+    expect(ta).toHaveValue("光の散乱で青が強く届くから"); // prefill
+    await userEvent.type(ta, "（加筆）");
+    await userEvent.click(screen.getByRole("button", { name: "まとめを残す" }));
+    expect(onSummarize).toHaveBeenCalledWith(
+      "光の散乱で青が強く届くから（加筆）",
+    );
+  });
+
+  it("R3: もう1回AIに聞くで onInvestigate を呼ぶ", async () => {
+    const onInvestigate = vi.fn(async () => ({
+      ok: false,
+      reason: "paywall" as const,
+    }));
+    render(
+      <InvestigatePanel {...resolvedProps} onInvestigate={onInvestigate} />,
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "もう1回AIに聞く" }),
+    );
+    expect(onInvestigate).toHaveBeenCalled();
+  });
+
+  it("R4: 未調査は従来の調査開始 UI（resolved ビューは出ない）", () => {
+    render(<InvestigatePanel {...resolvedProps} status="unexplored" />);
+    expect(screen.queryByText("まとめノート")).toBeNull();
+    expect(
+      screen.getByRole("button", { name: "AI に聞く" }),
+    ).toBeInTheDocument();
+  });
+});

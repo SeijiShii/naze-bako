@@ -197,7 +197,10 @@ export function App() {
       {view === "home" &&
         (investigatingQ ? (
           <InvestigatePanel
+            key={investigatingQ.id}
             questionTitle={investigatingQ.title}
+            status={investigatingQ.status}
+            resolutionNote={investigatingQ.resolutionNote}
             onInvestigate={async () => {
               const r = await apiFetch(
                 `/api/questions/${investigatingQ.id}/investigate`,

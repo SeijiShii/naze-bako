@@ -16,6 +16,7 @@ interface ApiQuestion {
   status: QuestionStatus;
   tags: string[];
   createdAt: string;
+  resolutionNote?: string | null;
 }
 const toVM = (q: ApiQuestion): QuestionCardVM => ({
   id: q.id,
@@ -23,6 +24,7 @@ const toVM = (q: ApiQuestion): QuestionCardVM => ({
   status: q.status,
   tags: q.tags ?? [],
   createdAt: q.createdAt,
+  resolutionNote: q.resolutionNote ?? null,
 });
 
 async function api<T>(path: string, opts?: RequestInit): Promise<T | null> {
