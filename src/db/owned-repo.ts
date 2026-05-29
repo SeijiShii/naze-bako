@@ -154,12 +154,29 @@ function sqlDateTrunc(
   return sql<string>`to_char(date_trunc(${unit}, ${col}), 'YYYY-MM-DD')`;
 }
 
-/** トランザクション境界（消費 + 記録の整合など）。pglite/Neon Pool で利用可能。 */
+/**
+ * トランザクション境界（消費 + 記録の整合など）。pglite / Neon Pool(serverless) では本物の tx。
+ * 本番の **neon-http ドライバはインタラクティブ tx 非対応**（`.transaction()` が即 throw、fn は未実行）
+ * のため、その場合は逐次実行に degrade する。本 withTx の用途(investigate 消費)は R3 で
+ * race-tolerant（PaymentRequired を absorb）に設計されており、非 tx 実行でも最悪ケースは
+ * 稀な単一クレジットのズレに留まる（運用許容）。厳密な原子性が必要になったら neon-serverless へ。
+ */
 export async function withTx<R>(
   db: DB,
   fn: (tx: DB) => Promise<R>,
 ): Promise<R> {
-  return (
-    db as unknown as { transaction: (f: (tx: DB) => Promise<R>) => Promise<R> }
-  ).transaction(fn);
+  const runner = db as unknown as {
+    transaction: (f: (tx: DB) => Promise<R>) => Promise<R>;
+  };
+  try {
+    return await runner.transaction(fn);
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    // neon-http: "No transactions support in neon-http driver"（fn 未実行で throw）→ 逐次実行に degrade。
+    // この固有メッセージのみ拾う（正規 tx 内のエラーを誤って再実行しないよう広い一致は避ける）。
+    if (/no transactions support/i.test(msg)) {
+      return fn(db);
+    }
+    throw e;
+  }
 }
