@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260530_002_spec-review__shared_auth.md](./D20260530_002_spec-review__shared_auth.md) | 2026-05-30 | /flow:spec-review | _shared/auth (revise_002 account-linking) | R1〜R8 + D-AUTH-004 | 完了 |
 | [D20260530_001_revise__shared_auth_account-linking.md](./D20260530_001_revise__shared_auth_account-linking.md) | 2026-05-30 | /flow:revise | _shared/auth (アカウント連携 + 連携解除＝全削除 + プラポリ是正) | — | 完了 |
 | [D20260527_042_release_wiring.md](./D20260527_042_release_wiring.md) | 2026-05-27 | /flow:release→build | 本番 api/+実アダプタ+フロント認証(no-key build) | D20260527-180〜183 | 完了 |
 | [D20260527_041_audit_full.md](./D20260527_041_audit_full.md) | 2026-05-27 | /flow:audit | full(Release gate 前、C/H 0・M1・L3) | D20260527-177〜179 | 完了 |
