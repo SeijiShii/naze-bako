@@ -142,3 +142,17 @@
   chosen: 自前 guest JWT で匿名セッション。Clerk probe で email+password 必須を確認し Clerk-ticket を回避
   chosen_type: explicit-choice
   context: CF-011 (認証 UX 先送り→401)。本番 happy-path smoke 全 pass でアプリ可用化
+
+## 本番ハッピーパス修正 (effect 順 401 + neon-http tx 500)
+
+- ① 初回 /api 401 再発: ClerkBridge useEffect で tokenGetter 登録 → 子(App)のデータ取得 effect が親登録 effect より先に走り初回トークン無し。修正: enableGuestFallback() をモジュールロード同期化 + apiFetch 内で guest fallback (commit 5dccd70)。ブラウザで /api/auth/guest 200 → /api/questions 200 確認
+- ② investigate 500 = "No transactions support in neon-http driver": 消費契約(R3)の withTx が本番 neon-http(tx 非対応)で throw (dev pglite は tx 対応で緑)。AI 呼び出し自体は成功。修正: withTx を neon-http 固有メッセージ検出時のみ逐次実行に degrade、R3 は race-tolerant 設計 (commit 019fb28)
+- 本番 smoke: guest mint 200 / question POST 201 / **investigate 200 ok (実 OpenAI レイリー散乱回答 + consume+記録)** = フルハッピーパス green
+- 残: ユーザーブラウザ最終確認 / live 化(test→live) / service-info(O48 後回し) / Stripe(後回し) / promote
+
+- id: D20260529-007
+  command: /flow:release (resume)
+  phase: Phase 3 後 — 本番ハッピーパス修正
+  chosen: effect 順 401 を module-load 同期化で解消、neon-http tx 非対応を withTx degrade で解消
+  chosen_type: explicit-choice
+  context: dev(pglite/stub) 緑・本番のみ露見の 2 ギャップ。実 OpenAI investigate 200 で本番可用
