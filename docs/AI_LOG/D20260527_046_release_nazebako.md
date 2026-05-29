@@ -95,3 +95,28 @@
   chosen: preview deploy (test キー) を実施。sync-env.sh 汎用版で preview スコープ同期 → vercel deploy → /api 200 検証
   chosen_type: auto-recommended
   context: test/dev 確定、Phase2 戦略=preview smoke。deploy は Class B で user 承認待ち
+
+## Phase 3 deploy 実行 + O51 修正 (D20260529 /flow:auto 続き)
+
+- deploy 先判断: 非 git 連携のため preview env の CLI 非対話投入不可 (all-branches=action_required ループ / branch-scope=git連携必須) → user 承認で **production 直接** (本番一本化モデル)
+- env 同期: `sync-env.sh .env.development.local production` で 7 test keys (Stripe placeholder は skip)。VITE_CLERK は publishable 警告のみ
+- DB migrate: user 実行 `with-env.sh drizzle-kit migrate` → ✓ applied (Neon 本番にスキーマ)
+- 1st deploy (remote build): `/api/questions` 500 **FUNCTION_INVOCATION_FAILED**
+  - logs: `ERR_MODULE_NOT_FOUND: Cannot find package '@/db' imported from /var/task/api/[...path].js`
+  - 原因 (O51): @vercel/node が TS path alias (@/* → src/*) を runtime で解決しない
+- 修正 (Class A): esbuild self-contained bundle + Build Output API
+  - `scripts/build-vercel.mjs`: esbuild で各関数を bundle (@/ + node_modules inline) → .vercel/output v3
+  - `scripts/deploy-prod.sh`: remote build → `vercel deploy --prebuilt --prod`
+  - ローカル import sanity で ERR_MODULE_NOT_FOUND 解消を事前確認
+  - commit 5db45df
+- 2nd deploy (--prebuilt): **O51 解消確認** — `/api/questions` 500 → **401 正規 JSON**、`/api/reflection` 401、frontend 200
+- 公開 URL (alias): https://naze-bako.vercel.app (target=production、test キー)
+- **finding (O48 require 観点)**: service-info handler 実装済だが HTTP 未配線 (route-api になく専用関数もない、Clerk 非経由 token 認証のため catchall に載らない) → 本番 `/api/hub/service-info` 404。リリースブロッカーではないが要配線 (flow:auto audit #4 / revise 対象)
+- 残: 実機スマホ smoke (login + 実 OpenAI、Stripe 後回し) = user / live 化 (test→live swap) / service-info 配線 / promote
+
+- id: D20260529-005
+  command: /flow:release (resume)
+  phase: Phase 3 deploy + O51 fix
+  chosen: production prebuilt deploy。O51 (@/ alias) を esbuild bundle + Build Output API で修正、/api 401 回復
+  chosen_type: explicit-choice
+  context: 非git連携で preview不可→production承認。test キー本番一本化、Stripe後回し
