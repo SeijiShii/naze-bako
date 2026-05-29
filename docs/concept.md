@@ -22,15 +22,15 @@ MVP は **1 人で価値が完結する単一ユーザー設計**(自分の好�
 
 ### 1.1 主要ユースケース
 1. **貯める** — 疑問が浮かんだら 1 タップで「?」を投稿(タイトルだけでも可)。ステータスは「未調査」。楽観的 UI で即時反映
-2. **あとで調べる** — 一覧から未調査の問いを選び「AI に聞く」or「自分でメモ」。AI 回答は**出典/根拠を併記**し「概説です」を明示、自分の言葉で要約する導線を出す。**AI 調査は月 20 回まで無料、超過は ¥100 で 10 回追加(買い切り・無期限)**
-3. **スッキリ記録** — 分かったら一言で「分かったこと」を残し「解決済み」に。腑に落ちなければ「もやもや」タグで保留
+2. **あとで調べる** — 一覧から未調査の問いを選び「AI に聞く」or「AIを使わずにまとめる」。AI 回答は**出典/根拠を併記**し「概説です」を明示、自分の言葉で要約する導線を出す。**AI 調査は月 20 回まで無料、超過は ¥100 で 10 回追加(買い切り・無期限)**
+3. **スッキリ記録** — 分かったら一言で「分かったこと」を残し「解決済み」に
 4. **振り返る** — 月次/年次で「今月の問い」「よく疑問に思うテーマ」を眺める。好奇心の地図ができる
 5. **エクスポート** — 溜まった問いと答えを「好奇心ノート PDF」に書き出す(**¥100 の買い切り**)
 6. **フィードバックを送る** — 好き嫌い(👍/👎)+ バグ報告ウィジェット(運用品質シグナル、O40)
 
 ### 1.2 スコープ
 **含むもの (MVP / v1)**:
-- 単一ユーザーの問い管理(投稿・ステータス=未調査/解決済み/もやもや・タグ・一覧)
+- 単一ユーザーの問い管理(投稿・ステータス=未調査/解決済み・タグ・一覧)
 - ゲスト開始 → クラウド同期/課金時に Clerk 認証(段階的認証、O22)
 - AI 調査(外部 AI で平易な解説 + 出典/概説注記 + 自分の言葉での要約導線)
 - AI 調査の無料枠(認証済=月 20 回リセット / 匿名=生涯有限枠、O47 濫用耐性)+ **超過 ¥100/10 回の買い切り(無期限クレジット)**
@@ -53,7 +53,7 @@ MVP は **1 人で価値が完結する単一ユーザー設計**(自分の好�
 
 | フォルダ (docs/ 配下) | 含む機能 | 担当する画面 / API | 依存 | 優先度 | 基盤 |
 |---|---|---|---|---|---|
-| docs/questions/ | 問いの投稿・編集・一覧・ステータス(未調査/解決済み/もやもや)・タグ(UC1, UC3) | 問い一覧・投稿/編集フォーム・ステータス更新・問い CRUD API | _shared/db, _shared/auth, _shared/ui | 3 | ✅ |
+| docs/questions/ | 問いの投稿・編集・一覧・ステータス(未調査/解決済み)・タグ(UC1, UC3) | 問い一覧・投稿/編集フォーム・ステータス更新・問い CRUD API | _shared/db, _shared/auth, _shared/ui | 3 | ✅ |
 | docs/investigate/ | AI 調査(平易な解説 + 出典/概説注記 + 自分の言葉での要約)。無料枠/買い切りクレジット消費(UC2、**コア有料ループ**) | 調査画面・AI 回答表示・要約入力・調査 API | questions, _shared/ai, _shared/billing | 4 | ❌ |
 | docs/reflection/ | 月次/年次の振り返り・テーマ集計・好奇心の地図(UC4) | 振り返りダッシュボード・集計 API | questions | 4 | ❌ |
 | docs/export/ | 好奇心ノート PDF 書き出し(UC5、**¥100 買い切り**) | エクスポート画面・PDF 生成 API・購入導線 | questions, _shared/billing | 4 | ❌ |
@@ -348,7 +348,7 @@ Sentry (エラー監視) / 自前コストログ(AI API コスト積算)
 
 ### 5.1 主要エンティティ
 - **user**(Clerk 連携、ゲスト→アカウント): id, clerk_user_id, is_verified(匿名 vs 検証済、無料枠ロジックに使用), created_at
-- **question**(問い): id, user_id, title, body?(任意の補足), status(unexplored=未調査 / resolved=解決済み / mulling=もやもや), tags[], resolution_note(分かったこと一言), created_at, resolved_at
+- **question**(問い): id, user_id, title, body?(任意の補足), status(unexplored=未調査 / resolved=解決済み), tags[], resolution_note(分かったこと一言), created_at, resolved_at
 - **investigation**(AI 調査記録): id, question_id, user_id, prompt(scrub 済), ai_provider(gpt-4o-mini/claude-haiku), ai_response, disclaimer_shown(概説/出典注記), user_summary(自分の言葉), input_tokens, output_tokens, cost_estimate, created_at
 - **ai_usage**(調査回数枠): user_id, period_type(monthly=検証済 / lifetime=匿名), period_key(例 2026-05 or "lifetime"), free_used(消費した無料回数), updated_at
 - **credit**(買い切りクレジット、**無期限**): id, user_id, kind(ai_investigation), total(=10), remaining, stripe_payment_id, created_at(失効日なし)
@@ -360,7 +360,7 @@ Sentry (エラー監視) / 自前コストログ(AI API コスト積算)
 問い投稿 → question(status=unexplored、楽観的 UI)
 AI 調査 → 無料枠チェック(ai_usage: 検証済=月20回 / 匿名=生涯有限) → 残あり: 消費 / 無: credit.remaining を消費 / 両方無: 買い切り導線
         → 送信前 PII scrub → 外部 AI(store=false) → 出典/概説注記付き回答 → user_summary 入力 → investigation 記録 + コストログ積算
-スッキリ記録 → question.status=resolved + resolution_note(もやもやは mulling タグ)
+スッキリ記録 → question.status=resolved + resolution_note
 振り返り → question を月次/年次・タグ別に集計
 PDF 書き出し → Stripe Checkout(¥100) → webhook(署名検証) → pdf_purchase → 問い/答えを PDF 生成 → export_url
 service-hub → /api/service-info を pull(アプリ層指標)
@@ -382,8 +382,8 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **用途**: ユーザーの「問い」への平易な解説 + 「概説です、出典は確認を」注記
 - **プロバイダ**: OpenAI gpt-4o-mini(第一候補) / Claude Haiku(代替)。安価・要約/解説向き
 - **プライバシー方針**: `store=false` 相当で学習拒否。**送信前に PII scrub(O26、wants 明示)**。AI キーは server side のみ
-- **オプトアウト**: AI 調査は「自分でメモ」と並ぶ任意機能(ON/OFF はユーザー選択)。利用規約・プラポリに AI 送信を明記(O20)
-- **フォールバック**: API ダウン/レート超過時は「自分でメモ」へ誘導(機能停止でなく代替導線)
+- **オプトアウト**: AI 調査は「AIを使わずにまとめる」と並ぶ任意機能(ON/OFF はユーザー選択)。利用規約・プラポリに AI 送信を明記(O20)
+- **フォールバック**: API ダウン/レート超過時は「AIを使わずにまとめる」へ誘導(機能停止でなく代替導線)
 - **AI 価値検証観点(Q12.5(7)、差別化根拠)**: ユーザーが直接 AI チャットを叩くのに対し、本サービス経由が優れる根拠 = **(a) その場 1 タップ投稿で疑問の取りこぼしを防ぐ**(チャットを開く摩擦すら無くす)、**(b) 問いの蓄積・状態管理・振り返り**という AI チャットに無い構造、**(c) 出力後処理**(出典/概説注記の強制付与 + 自分の言葉での要約導線で「調べて分かった」体験に変換)。= UI 統合 + 文脈構造 + 出力後処理 で差別化。AI は補助であり主役ではない
 
 **アナリティクス・計測ツール利用: 最小構成**(Q12.6)。Sentry(エラー監視)+ 自前コストログ(§4.6、特に AI API コスト積算)のみ。**GA4 等の行動分析は入れない**(個人ツール、Cookie バナー実装コスト回避、preferences §2.7 と同方針)。トラッキング Cookie 不使用のため consent banner 不要。
@@ -424,7 +424,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
   2. デバイス ID / Clerk Anonymous の使い回しによる濫用をどう抑えるか(O47)。買い切りはゲストも可(O46)だが決済が濫用の自然な障壁になる
 - **候補案**:
   - 案 A: 匿名=生涯累計 N 回(小さめ)、検証済=月 20 回。買い切りは匿名/検証済とも可 ／ 利点: 気軽さ(O22)と濫用耐性の両立 ／ 欠点: N の調整が必要
-  - 案 B: AI 調査は検証済のみ(匿名は問い投稿/自分でメモまで) ／ 利点: 濫用耐性高 ／ 欠点: 気軽さが下がる
+  - 案 B: AI 調査は検証済のみ(匿名は問い投稿/AIを使わずにまとめるまで) ／ 利点: 濫用耐性高 ／ 欠点: 気軽さが下がる
 - **推奨**: 案 A。理由: charter §1.1「無料で気軽に触れる」+ O22 ゲスト段階認証に整合。N は実コスト(§4.6.2)を見て feature 設計時に確定(初期値の目安: 累計 5 回)
 - **判断期限**: _shared/billing / investigate feature 設計時
 - **担当**: seiji
@@ -586,3 +586,4 @@ auto_branch_prefix: "flow/"
 |---|---|---|
 | 2026-05-27 | 初版作成(wants.md I20260526-020 由来)。MVP=単一ユーザー、外部 AI 利用、収益=一律 ¥100 の 3 ストリーム(AI 買い切り無期限/PDF/投げ銭) | /flow:concept |
 | 2026-05-29 | 課金 UX 整理(revise_001 payment-ux): **投げ銭(donation)を削除**し収益を 2 ストリーム(AI 買い切り/PDF)へ集約 + 残り調査回数の常時表示を追加。§1.1/§1.2/§4/§5 を reconcile。§9 法務論点内の投げ銭言及(特商法非該当の例示)は superseded(donation 廃止により ai_credit/PDF のみが特商法対象) | /flow:revise |
+| 2026-05-29 | UX 改善: investigate に **AI 短いまとめドラフトの prefill**(自分の言葉化は維持) + 「自分でメモ」→「AIを使わずにまとめる」(入力 UI 追加・空文字バグ修正)。**「もやもや」状態を廃止**しステータスを 2 状態(未調査/解決済み)へ縮小(「また考える」→「一覧に戻る」純粋戻る、question_status enum から mulling 削除 migration 0002)。§1.1/§1.2/§5 + db ステータス記述を reconcile | /flow:revise + fix(実機指摘) |

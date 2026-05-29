@@ -17,14 +17,14 @@ export function InvestigatePanel({
   onMemo,
   onPurchase,
   onSummarize,
-  onMull,
+  onBack,
 }: {
   questionTitle: string;
   onInvestigate: () => Promise<InvestigateApiResult>;
   onMemo: (summary: string) => void | Promise<void>; // AI 不使用で自分の言葉を保存（枠消費なし）
   onPurchase: () => void;
   onSummarize: (summary: string) => void;
-  onMull?: () => void | Promise<void>; // UC3: もやもや（また考える）
+  onBack?: () => void; // 一覧に戻る（状態変更なし）
 }) {
   const [view, setView] = useState<View>("idle");
   const [result, setResult] = useState<Extract<
@@ -63,9 +63,9 @@ export function InvestigatePanel({
           <Button variant="quiet" onClick={startMemo}>
             AIを使わずにまとめる
           </Button>
-          {onMull && (
-            <Button variant="quiet" onClick={() => void onMull()}>
-              また考える
+          {onBack && (
+            <Button variant="quiet" onClick={onBack}>
+              一覧に戻る
             </Button>
           )}
         </div>

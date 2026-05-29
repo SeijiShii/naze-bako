@@ -29,7 +29,6 @@ function reflectionFrom(
   const totals = {
     posted: items.length,
     resolved: 0,
-    mulling: 0,
     unexplored: 0,
   };
   const themes = new Map<string, number>();
@@ -107,16 +106,12 @@ export function App() {
     URL.revokeObjectURL(url);
   };
 
-  // UC3 状態遷移。分かった→resolved（一言を添える）/ もやもや→mulling。chip がサーバ正で更新される。
+  // UC3 状態遷移。分かった→resolved（一言を添える）。chip がサーバ正で更新される。
   const resolveQuestion = async (id: string, note: string) => {
     await update(id, { status: "resolved", resolutionNote: note || undefined });
     setInvestigating(null);
     setFlash("スッキリ！ 記録しました。");
     setTimeout(() => setFlash(null), 2400);
-  };
-  const mullQuestion = async (id: string) => {
-    await update(id, { status: "mulling" });
-    setInvestigating(null);
   };
   // AIを使わずにまとめる（AI 不使用・枠消費なし、UC2）: 自分の言葉を記録し、解決済みにする。
   const memoQuestion = async (id: string, summary: string) => {
@@ -217,7 +212,7 @@ export function App() {
             onSummarize={(summary) =>
               void resolveQuestion(investigatingQ.id, summary)
             }
-            onMull={() => void mullQuestion(investigatingQ.id)}
+            onBack={() => setInvestigating(null)}
           />
         ) : (
           <>

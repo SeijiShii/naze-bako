@@ -21,7 +21,6 @@ import type { InferInsertModel, InferSelectModel } from "drizzle-orm";
 export const questionStatus = pgEnum("question_status", [
   "unexplored",
   "resolved",
-  "mulling",
 ]);
 export const aiPeriodType = pgEnum("ai_period_type", ["monthly", "lifetime"]);
 export const aiProvider = pgEnum("ai_provider", [

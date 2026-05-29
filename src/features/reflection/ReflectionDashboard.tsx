@@ -49,8 +49,7 @@ export function ReflectionDashboard({
         <h2 className="mb-2 font-heading text-lg text-fg">今月の問い</h2>
         <p className="text-sm text-fg-muted">
           ぜんぶで {summary.totals.posted} 件。スッキリ{" "}
-          {summary.totals.resolved}・もやもや {summary.totals.mulling}・これから{" "}
-          {summary.totals.unexplored}。
+          {summary.totals.resolved}・これから {summary.totals.unexplored}。
         </p>
       </Card>
       {summary.themes.length > 0 && (

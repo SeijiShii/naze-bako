@@ -11,7 +11,6 @@ export const messages = {
     status: {
       unexplored: "未調査",
       resolved: "解決済み",
-      mulling: "もやもや",
     },
     emptyTitle: "まだ問いがありません",
     emptyInvite: "気になったこと、ひとつ貯めてみますか?",

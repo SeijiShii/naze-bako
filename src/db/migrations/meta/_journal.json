@@ -15,6 +15,13 @@
       "when": 1780033009252,
       "tag": "0001_unique_bastion",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1780041672493,
+      "tag": "0002_futuristic_thundra",
+      "breakpoints": true
     }
   ]
 }
