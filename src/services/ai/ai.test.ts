@@ -124,7 +124,7 @@ describe("investigate パイプライン", () => {
     expect(res.ok).toBe(false);
     if (res.ok) return;
     expect(res.reason).toBe("provider_error");
-    expect(res.message).toContain("自分でメモ");
+    expect(res.message).toContain("まとめ"); // フォールバックは自分でまとめる導線を案内
   });
 
   it("U-E2: 空出力でフォールバック", async () => {

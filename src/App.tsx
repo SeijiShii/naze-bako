@@ -118,13 +118,19 @@ export function App() {
     await update(id, { status: "mulling" });
     setInvestigating(null);
   };
-  // 自分でメモ（AI 不使用・枠消費なし、UC2）: 記録して閉じる。
+  // AIを使わずにまとめる（AI 不使用・枠消費なし、UC2）: 自分の言葉を記録し、解決済みにする。
   const memoQuestion = async (id: string, summary: string) => {
     await apiFetch(`/api/questions/${id}/memo`, {
       method: "POST",
       body: JSON.stringify({ summary }),
     });
+    await update(id, {
+      status: "resolved",
+      resolutionNote: summary || undefined,
+    });
     setInvestigating(null);
+    setFlash("スッキリ！ 記録しました。");
+    setTimeout(() => setFlash(null), 2400);
   };
 
   // 決済（一律 ¥100、O43）: Checkout セッションを作り Stripe へ遷移。実 Stripe は release で検証。

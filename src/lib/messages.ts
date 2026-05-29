@@ -22,7 +22,7 @@ export const messages = {
     progressSummarizing: "やさしくまとめています…",
     disclaimer: "概説です。出典はご自身でも確認してみてください。",
     failFallback:
-      "いまうまく調べられませんでした。「自分でメモ」で書き留めておけます。",
+      "いまうまく調べられませんでした。「AIを使わずにまとめる」で書き留めておけます。",
   },
   billing: {
     creditOffer: "100 円で 10 回、追加で調べられます（買い切り・期限なし）。",
