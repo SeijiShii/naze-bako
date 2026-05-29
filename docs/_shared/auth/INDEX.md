@@ -21,7 +21,7 @@ Clerk ゲスト/段階的認証。P2・基盤。
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
 |---|---|---|---|---|---|
-| (なし。`/flow:revise` / `/flow:fix` / `/flow:claim` で生成) |
+| [revise_002_20260530_account-linking/](./revise_002_20260530_account-linking/) | 改修 | revise_002 / account-linking | 設計完了 / 実施日 2026-05-30 | アカウント連携（マルチデバイス）+ 連携解除＝全削除 + プラポリ是正 | [INDEX](./revise_002_20260530_account-linking/INDEX.md) |
 
 ## 関連
 - 親 concept: `../concept.md` §1.3.2 _shared/auth 行
