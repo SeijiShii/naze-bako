@@ -14,6 +14,11 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260530_007_audit_full.md](./D20260530_007_audit_full.md) | 2026-05-30 | /flow:audit | full(release-pre 必須監査、全 clean C/H/M/L 0) | D20260530-020〜022 | 完了 |
+| [D20260530_006_scenario_update.md](./D20260530_006_scenario_update.md) | 2026-05-30 | /flow:scenario | §5→Phase 5 公開後運用(鮮度 drift reconcile) | D20260530-019 | 完了 |
+| [D20260530_005_audit_standard.md](./D20260530_005_audit_standard.md) | 2026-05-30 | /flow:audit | standard(C/H 0・M1 SCENARIO 鮮度) | — | 完了 |
+| [D20260530_004_e2e__shared_auth.md](./D20260530_004_e2e__shared_auth.md) | 2026-05-30 | /flow:e2e | _shared/auth revise_002 (E2E 8/8 keyless mock) | — | 完了 |
+| [D20260530_003_tdd__shared_auth_account-linking.md](./D20260530_003_tdd__shared_auth_account-linking.md) | 2026-05-30 | /flow:tdd | _shared/auth account-linking (新規 18, 全 170 green) | — | 完了 |
 | [D20260530_002_spec-review__shared_auth.md](./D20260530_002_spec-review__shared_auth.md) | 2026-05-30 | /flow:spec-review | _shared/auth (revise_002 account-linking) | R1〜R8 + D-AUTH-004 | 完了 |
 | [D20260530_001_revise__shared_auth_account-linking.md](./D20260530_001_revise__shared_auth_account-linking.md) | 2026-05-30 | /flow:revise | _shared/auth (アカウント連携 + 連携解除＝全削除 + プラポリ是正) | — | 完了 |
 | [D20260527_042_release_wiring.md](./D20260527_042_release_wiring.md) | 2026-05-27 | /flow:release→build | 本番 api/+実アダプタ+フロント認証(no-key build) | D20260527-180〜183 | 完了 |
