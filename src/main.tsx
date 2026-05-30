@@ -6,7 +6,17 @@ import { AppShell } from "./components/app-shell";
 import { LegalFooter } from "./components/legal/legal-footer";
 import { LEGAL_DOCS } from "./features/legal/content";
 import { LegalPage } from "./features/legal/LegalPage";
-import { enableGuestFallback, setAuthTokenGetter } from "./lib/api-client";
+import {
+  apiFetch,
+  clearGuestToken,
+  enableGuestFallback,
+  setAuthTokenGetter,
+} from "./lib/api-client";
+import {
+  signOutOnly,
+  unlinkAndDeleteAll,
+} from "./components/auth/account-actions";
+import type { AccountProps } from "./App";
 import { FONT_HREF } from "./styles/fonts";
 import "./index.css";
 
@@ -26,7 +36,31 @@ function Root() {
       </AppShell>
     );
   }
-  return <App />;
+  return <App account={devMockAccount()} />;
+}
+
+// dev/E2E 専用: keyless 時に `?e2e_account=signed|guest` でアカウント連携シーム(O22)を注入し、
+// AccountMenu/AccountLink を headless E2E で検証可能にする。本番は keyed(Clerk)経路でこの分岐に来ないため無効。
+// パラメータ未指定なら undefined を返し従来どおりゲストのみ表示（既存 E2E/視覚レビューに非干渉）。
+// 実ハンドラ(実 Clerk signOut / SignIn)は /flow:release が差し替える。account-actions の実 orchestration は共有。
+function devMockAccount(): AccountProps | undefined {
+  if (CLERK_KEY) return undefined; // keyed 本番は Clerk から注入（release）
+  const v = new URLSearchParams(window.location.search).get("e2e_account");
+  if (v !== "signed" && v !== "guest") return undefined;
+  const deps = {
+    deleteAllRemote: async () => {
+      await apiFetch("/api/me", { method: "DELETE" });
+    },
+    signOut: async () => {}, // dev mock（実 Clerk signOut は release）
+    clearLocal: clearGuestToken,
+    reload: () => window.location.reload(),
+  };
+  return {
+    isSignedIn: v === "signed",
+    onLink: () => {}, // 実 Clerk SignIn/SignUp 起動は release
+    onSignOut: () => void signOutOnly(deps),
+    onUnlink: () => void unlinkAndDeleteAll(deps),
+  };
 }
 
 // keyed 本番のみ: Clerk セッショントークンを api-client に配線（/api 呼び出しに Bearer 付与）。
