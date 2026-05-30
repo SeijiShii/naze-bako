@@ -152,7 +152,7 @@ Vercel (Vite+React フロント / Functions API)
    ├─ Neon (Postgres, この PJ 専用 DB) ── Drizzle ORM
    ├─ 外部 AI API (OpenAI gpt-4o-mini / Claude Haiku、store=false、送信前 PII scrub)
    ├─ Stripe (一律 ¥100: AI 買い切り / PDF)
-   └─ /api/service-info (service-hub が pull、O48)
+   └─ /api/hub/service-info (service-hub が pull、O48。共通秘密 HUB_SERVICE_INFO_SECRET)
    │
    ▼
 Sentry (エラー監視) / 自前コストログ(AI API コスト積算)
@@ -363,7 +363,7 @@ AI 調査 → 無料枠チェック(ai_usage: 検証済=月20回 / 匿名=生涯
 スッキリ記録 → question.status=resolved + resolution_note
 振り返り → question を月次/年次・タグ別に集計
 PDF 書き出し → Stripe Checkout(¥100) → webhook(署名検証) → pdf_purchase → 問い/答えを PDF 生成 → export_url
-service-hub → /api/service-info を pull(アプリ層指標)
+service-hub → /api/hub/service-info を pull(アプリ層指標、MAU 含む)
 ```
 
 > 無料枠の消費順: **無料枠 → 買い切りクレジット**。買い切りクレジットは無期限(D20260527-009)。
@@ -376,7 +376,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 | Neon | DB | Drizzle / 接続文字列 | DATABASE_URL |
 | 外部 AI(OpenAI/Claude) | 調査補助(平易な解説 + 出典/概説注記) | REST API(server side のみ、`store=false`) | API キー(.env.local、ブラウザ非露出) |
 | Stripe | 一律 ¥100(AI 買い切り/PDF) | SDK + Webhook | API キー + Webhook 署名 |
-| service-hub | アプリ層指標の提供(O48) | `GET /api/service-info`(HUB が pull) | 契約 SoT=service-hub |
+| service-hub | アプリ層指標の提供(O48) | `GET /api/hub/service-info`(HUB が pull、共通秘密) | 契約 SoT=service-hub |
 
 **外部 AI サービス利用: あり**(Q12.5)。
 - **用途**: ユーザーの「問い」への平易な解説 + 「概説です、出典は確認を」注記

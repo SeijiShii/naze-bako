@@ -1,6 +1,8 @@
 # _shared/service-info 仕様書（service-hub 連携エンドポイント・横断）
 
-> **役割**: service-hub(O48)が pull するアプリ層指標エンドポイント `GET /api/service-info` を提供。MVP は最小指標(稼働/エラー数/ユーザー数程度)。契約スキーマは service-hub 側 SoT に従う。
+> **⚠️ 契約更新（2026-05-30）**: 本初版の `GET /api/service-info` + `SERVICE_INFO_TOKEN` + 旧 schema は、**現 O48 契約へ retrofit 済**。最新仕様は `revise_001_20260530_o48-hub-contract/001_REVISE_SPEC.md` を参照（`GET /api/hub/service-info` + 共通秘密 `HUB_SERVICE_INFO_SECRET` + `metrics[]`（MAU 含む））。以下は初版（歴史的記録）。
+>
+> **役割**: service-hub(O48)が pull するアプリ層指標エンドポイントを提供。MVP は最小指標(稼働/エラー数/ユーザー数程度)。契約スキーマは service-hub 側 SoT に従う。
 > **タグ**: `cross-cutting`, `analytics`
 > **最終更新**: 2026-05-27
 > **入力アーティファクト**: `../../concept.md`(§6 service-hub / §4.6 指標), `../db/001_db_SPEC.md`, `./README.md`
