@@ -1,5 +1,5 @@
 // 法務書類コンテンツ（_shared/legal）。原稿はここに集約し /legal/* ページがレンダリング。
-// 販売者情報（氏名/住所/連絡先）は本人入力（Class C）→ release で確定。ここは枠 + 必須条項。
+// 販売者情報（氏名/連絡先）は release で確定済（Class C 本人入力）。所在地/電話は請求時開示方式。
 export const PRIVACY = {
   path: "/legal/privacy",
   title: "プライバシーポリシー",
@@ -22,13 +22,16 @@ export const TERMS = {
 export const TOKUSHOHO = {
   path: "/legal/specified-commercial-transactions",
   title: "特定商取引法に基づく表記",
-  // 必須: 販売者情報(release で確定) / 価格 / 支払 / 提供時期 / 返品
-  body: `販売事業者・代表者・所在地・連絡先: 〔公開前に確定〕（請求があれば遅滞なく開示します）
+  // 必須: 販売者情報(release で確定済) / 価格 / 支払 / 提供時期 / 返品
+  // 個人事業者のため所在地・電話番号は「請求があれば遅滞なく開示」方式（特商法上許容）。
+  body: `販売事業者: 四伊清司
+所在地・電話番号: 請求があれば遅滞なく開示します
+連絡先: quadii.shii@gmail.com
 販売価格: 各 100 円（AI 追加回数 10 回 / PDF 書き出し）
 支払方法: クレジットカード（Stripe）／ 提供時期: 決済後すみやかに
 返品・キャンセル: デジタル役務の性質上、提供後の返金は原則不可です。`,
   clauses: ["価格", "支払", "提供時期", "返金", "原則不可"],
-  needsOperatorInfo: true, // release で販売者情報を埋める（Class C）
+  needsOperatorInfo: false, // release で販売者情報を確定済（氏名+連絡先表示、所在地/電話は請求時開示）
 } as const;
 
 export const LEGAL_DOCS = [PRIVACY, TERMS, TOKUSHOHO] as const;
