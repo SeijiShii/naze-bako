@@ -49,6 +49,27 @@ export const messages = {
     deleteConfirm: "本当に削除（取り消せません）",
     deleteCancel: "やめる",
   },
+  account: {
+    // 連携導線（未連携ゲスト向け、O22 段階的認証）
+    linkTitle: "他の端末にも引き継ぐ",
+    linkBody:
+      "アカウントを作ると、スマホとパソコンなど複数の端末で同じ問いを見られます。",
+    linkCta: "アカウントを連携する",
+    linkNote:
+      "この端末で連携前に貯めたデータは、連携したアカウントに引き継がれます。",
+    // サインアウト（非破壊・データ保持）
+    signOutCta: "サインアウト",
+    signOutNote:
+      "データはアカウントに残ります。もう一度サインインすれば戻ってきます。",
+    // 連携解除（破壊的＝全削除、2 段階確認）
+    unlinkTitle: "連携を解除してすべて削除",
+    unlinkBody:
+      "アカウントとひも付くすべてのデータ（問い・調べたこと・購入記録）を削除します。",
+    unlinkWarning: "この操作は取り消せません。削除したデータは元に戻せません。",
+    unlinkCta: "連携を解除して全データを削除",
+    unlinkConfirm: "本当に解除して全削除（取り消せません）",
+    unlinkCancel: "やめる",
+  },
   whatIsThis: "これは何?",
 } as const;
 

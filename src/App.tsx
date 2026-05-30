@@ -11,10 +11,22 @@ import { ReflectionDashboard } from "@/features/reflection/ReflectionDashboard";
 import type { ReflectionSummary } from "@/features/reflection/api";
 import { ExportPanel } from "@/features/export/ExportPanel";
 import { InvestigatePanel } from "@/features/investigate/InvestigatePanel";
+import { AccountLink } from "@/components/auth/AccountLink";
+import { AccountMenu } from "@/components/auth/AccountMenu";
 import { apiFetch, clearGuestToken } from "@/lib/api-client";
 import { messages } from "@/lib/messages";
 import type { QuestionStatus } from "@/db/repositories";
 import type { Quota } from "@/services/billing/quota";
+
+// アカウント連携（O22）の配線シーム。Clerk セッション状態 + 実ハンドラは main.tsx(ClerkProvider 配下)が
+// 注入する（実 Clerk SignIn/SignOut/Unlink の実キー配線は /flow:release）。未注入(keyless/dev)では
+// account=undefined となり、従来どおりゲストのみ表示（spec §6: Clerk 設定有無で自然に出し分け）。
+export interface AccountProps {
+  isSignedIn: boolean;
+  onLink: () => void; // 未連携ゲスト → Clerk SignIn/SignUp 起動
+  onSignOut: () => void; // 非破壊サインアウト
+  onUnlink: () => void; // 連携解除＝全削除（2 段階確認は AccountMenu が担う）
+}
 
 type View = "home" | "reflection" | "export";
 const TABS: { id: View; label: string }[] = [
@@ -52,7 +64,7 @@ function reflectionFrom(
   };
 }
 
-export function App() {
+export function App({ account }: { account?: AccountProps } = {}) {
   const [view, setView] = useState<View>("home");
   const { items, error, create, update } = useQuestions(); // /api/questions に結線（dev-api / 本番 Functions）
   const [investigating, setInvestigating] = useState<string | null>(null);
@@ -243,11 +255,23 @@ export function App() {
 
       {view === "reflection" && <ReflectionDashboard summary={summary} />}
       {view === "export" && (
-        <ExportPanel
-          onBuyPdf={() => void purchase("pdf")}
-          onExportData={(format) => void exportData(format)}
-          onDeleteAll={() => void deleteAllData()}
-        />
+        <div className="flex flex-col gap-4">
+          <ExportPanel
+            onBuyPdf={() => void purchase("pdf")}
+            onExportData={(format) => void exportData(format)}
+            onDeleteAll={() => void deleteAllData()}
+          />
+          {/* アカウント連携（O22）。Clerk 設定時のみ表示（main.tsx が account を注入）。 */}
+          {account &&
+            (account.isSignedIn ? (
+              <AccountMenu
+                onSignOut={account.onSignOut}
+                onUnlink={account.onUnlink}
+              />
+            ) : (
+              <AccountLink onLink={account.onLink} />
+            ))}
+        </div>
       )}
 
       <div className="mt-8 flex flex-col gap-3">
