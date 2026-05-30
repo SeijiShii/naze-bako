@@ -80,10 +80,10 @@ export function useClerkAccount(): AccountProps {
       if (linked) {
         window.location.reload();
       } else {
-        // 連携失敗（多くは Clerk JWT に verified/email クレームが無い = dashboard 未設定）。
+        // 連携失敗（多くは Clerk JWT に verified クレームが無い = dashboard 未設定）。
         // 実機検証で診断するためのエラー出力（debug トレースではなく恒久のエラー報告）。
         console.error(
-          "[account-link] link API が失敗しました。Clerk session token に email クレームが付与されているか確認してください。",
+          "[account-link] link API が失敗しました。Clerk session token に { verified: true } クレームが付与されているか確認してください。",
         );
       }
     })();
