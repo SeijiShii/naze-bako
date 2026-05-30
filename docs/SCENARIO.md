@@ -83,10 +83,13 @@
     - _shared/auth self-service-delete: セルフサービス全データ削除(消去権) + プラポリ是正（revise_001）
     - **_shared/auth account-linking（revise_002、本波の最新）**: 連携解除＝全削除 service / link R5 unique衝突ガード / POST /api/auth/link(SEC-001) / 連携・サインアウト・連携解除 UI + App 配線シーム。**unit(新規18, 全170 green)+ E2E(8/8, keyless mock account)** 完了
   - 鮮度: AUDIT_20260530_0940（standard）= Critical/High 0、検出は本 §5 の鮮度ドリフト 1 のみ（本更新で解消）。require 観点 O22/O48/O56/legal/SEC 実装済
+- **live 化判定（2026-05-30 /flow:release で SoT② 実 read 確定、CF-20260528-011）**: `vercel env pull` の prefix 確認で **Clerk は本番 live 化済**（`CLERK_SECRET_KEY=sk_live_*` / `VITE_CLERK_PUBLISHABLE_KEY=pk_live_*`）+ DATABASE_URL/OPENAI/GUEST_TOKEN_SECRET/SERVICE_INFO_TOKEN 設定済。**Stripe は本番未設定**（`vercel env ls production` に不在）= 一律¥100 課金フローが本番で 500（課金は lazy 化で他 EP に非伝播）。**SCENARIO の旧「Clerk dev instance」記述は stale だったため本更新で訂正**。
 - **残作業（リリース工程・Class C/B、人間必須）**:
-  1. **account-linking Phase 4（実 Clerk 配線）**: main.tsx で ClerkProvider 配下から App に account props 注入（SignIn/SignOut/Unlink 実キー連携・JWT verified クレーム・連携後 link API 起動・連携解除時 Clerk ユーザー破棄=論点-AUTH-004）。実機マルチデバイス引き継ぎ/連携解除目視（004 §4、E2E-LINK-2 等）→ `/flow:release`
-  2. **特商法 販売者情報の実値**（氏名/住所/連絡先、論点-003、Class C）→ `/flow:release` で確定（LEGAL_TOKUSHOHO_READY）
-  3. **本番キー production-spec(live)化の確認**（CF-20260528-011）: `.env.development.local` は Clerk **dev** instance。本番 `.env.production.local` / `vercel env ls production` で live 仕様(Stripe `sk_live_`/Clerk production instance)か要確認 → test/dev のままなら `/flow:release` で live 化（実課金 B-4 + 本人承認）
+  1. **account-linking Phase 4（実 Clerk 配線）= コード実装済（333a843、2026-05-30）**: `src/components/auth/clerk-account.tsx`（useClerkAccount）+ main.tsx KeyedRoot/KeylessRoot 分離で実 Clerk から AccountProps 構築（onLink=ゲストトークンで ctx=匿名固定 → Clerk サインイン → link API でデータ昇格、onSignOut/onUnlink=共有 orchestration に Clerk signOut 注入）。typecheck/build/unit 170 green。**残: ① Clerk dashboard で session token に email クレーム付与（linkVerify が isVerified=true を要求、Class C browser）② 再デプロイ ③ 実機マルチデバイス引き継ぎ/連携解除目視（004 §4 E2E-LINK-2）**
+  2. **Stripe 本番設定（課金有効化）**: ユーザー判断で**今回パス**（2026-05-30）。有効化時は Stripe live キー(`sk_live_`/`whsec_`)を `.env.production.local` に FILL → sync → 再デプロイ（実課金 B-4）
+  3. **特商法 販売者情報の実値**（氏名/住所/連絡先、論点-003、Class C）→ `/flow:release` で確定（LEGAL_TOKUSHOHO_READY）
+  4. **再デプロイ**: 本番 1782efc 以降 **20 commits 未デプロイ**（post-launch 改修波 + account-linking + keyed 配線）。`ENV_FILE=.env.production.local bash scripts/deploy-prod.sh`（Build Output API + esbuild + `--prebuilt`、Class B 明示確認）
+- **鮮度（release-pre 必須監査 2026-05-30 通過、CF-20260528-009）**: AUDIT_20260530_1209（full、C/H/M/L 0、現 HEAD）+ SECURITY_DEPS_20260530（本番出荷物 CVE 0、新 endpoint /api/auth/link SEC-001 準拠）。両者 fresh
 - セキュリティ: SEC-001〜004 実装済(unit)。SEC-003 Sentry beforeSend / SEC-004 Upstash アダプタは release 配線
 - 各 feature の未決論点: concept §8 論点-001〜005 resolved/partial、006〜009 accepted-as-requirement。release 待ち=特商法販売者情報(論点-003) + 論点-AUTH-004(連携解除時 Clerk 本体破棄)
 <!-- AUTO-GENERATED:END scenario-cursor -->
