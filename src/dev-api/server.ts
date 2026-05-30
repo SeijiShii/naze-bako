@@ -10,6 +10,10 @@ import { drizzle } from "drizzle-orm/pglite";
 import type { DB } from "@/db/client";
 import { schema, users } from "@/db/schema";
 import { routeApi } from "@/server/route-api";
+import {
+  handleHubServiceInfo,
+  SERVICE_INFO_PATH,
+} from "@/services/service-info/route";
 import type { AiProvider } from "@/services/ai/ai-provider";
 import type { PaymentProvider } from "@/services/billing/payment-provider";
 
@@ -98,6 +102,7 @@ export async function handleApi(
   path: string,
   body: unknown,
   query = "",
+  authHeader?: string,
 ): Promise<ApiResult | null> {
   // dev/E2E 専用: クリーンスレート（共有 pglite の run 間汚染を防ぐ）
   if (path === "/api/__reset" && method === "POST") {
@@ -105,6 +110,20 @@ export async function handleApi(
     return { status: 200, body: { ok: true } };
   }
   const db = await getDb();
+
+  // service-hub 連携（O48）: HUB 共通シークレット認証（ユーザー ctx 非依存）。本番と同じ共有関数。
+  // dev/E2E は .env.local の HUB_SERVICE_INFO_SECRET、未設定なら既知の dev 既定値で疎通可能にする。
+  if (path === SERVICE_INFO_PATH) {
+    const si = await handleHubServiceInfo({
+      method,
+      path,
+      authHeader,
+      db,
+      expectedSecret: process.env.HUB_SERVICE_INFO_SECRET ?? "dev-hub-secret",
+    });
+    if (si) return si;
+  }
+
   return routeApi(
     {
       db,

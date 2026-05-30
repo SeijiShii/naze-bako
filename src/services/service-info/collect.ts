@@ -1,18 +1,29 @@
 // service-info 集計（O48）: HUB が pull するアプリ層指標。PII 非含（集計値のみ、SEC-003）。
+// 契約: 現 O48（2026-05-28 [D20528-002]）= { schemaVersion, service, status, version?, metrics[], generatedAt }。
+// metrics[] にアプリ自己申告指標（MAU 含む）を key/value で並べる。HUB は MAU を service-info 申告値で採用。
 import { gte, sql } from 'drizzle-orm';
 import type { DB } from '@/db/client';
 import { investigations, questions, users } from '@/db/schema';
 
+/** 自己申告メトリクス（集計値のみ、PII 非含）。 */
+export interface Metric {
+  key: string;
+  value: number;
+  unit?: string;
+}
+
+/** service-hub 連携 service-info 契約（現契約）。 */
 export interface ServiceInfo {
+  schemaVersion: 1;
   service: 'nazebako';
   status: 'ok' | 'degraded';
-  uptimeSec: number;
-  users: { total: number; verified: number };
-  questions: { total: number };
-  investigations: { last24h: number };
-  errors: { last24h: number }; // 詳細エラーは Sentry(外部)。ここは件数のみ（MVP は 0 固定）
+  version?: string;
+  metrics: Metric[];
   generatedAt: string;
 }
+
+const MAU_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 type AnyDb = { select: (...a: unknown[]) => any }; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -24,24 +35,68 @@ async function count(db: DB, table: unknown, where?: unknown): Promise<number> {
   return rows[0]?.c ?? 0;
 }
 
+/** 指定テーブルで since 以降に行を持つ distinct userId を返す（アクティブ判定の素）。 */
+async function activeUserIds(
+  db: DB,
+  table: typeof questions | typeof investigations,
+  since: Date,
+): Promise<string[]> {
+  const d = db as unknown as AnyDb;
+  const rows = (await d
+    .select({ u: table.userId })
+    .from(table)
+    .where(gte(table.createdAt, since))
+    .groupBy(table.userId)) as { u: string }[];
+  return rows.map((r) => r.u);
+}
+
 export async function collectServiceInfo(
   db: DB,
-  opts: { uptimeSec: number; now?: Date; errorsLast24h?: number } = { uptimeSec: 0 },
+  opts: { uptimeSec?: number; now?: Date; errorsLast24h?: number; version?: string } = {},
 ): Promise<ServiceInfo> {
   const now = opts.now ?? new Date();
-  const since = new Date(now.getTime() - 24 * 60 * 60 * 1000);
-  const total = await count(db, users);
-  const verified = await count(db, users, sql`is_verified = true`);
-  const questionsTotal = await count(db, questions);
-  const inv24 = await count(db, investigations, gte(investigations.createdAt, since));
-  return {
-    service: 'nazebako',
-    status: 'ok',
-    uptimeSec: opts.uptimeSec,
-    users: { total, verified },
-    questions: { total: questionsTotal },
-    investigations: { last24h: inv24 },
-    errors: { last24h: opts.errorsLast24h ?? 0 },
-    generatedAt: now.toISOString(),
-  };
+  const generatedAt = now.toISOString();
+  try {
+    const since24h = new Date(now.getTime() - DAY_MS);
+    const since30d = new Date(now.getTime() - MAU_WINDOW_MS);
+
+    const usersTotal = await count(db, users);
+    const usersVerified = await count(db, users, sql`is_verified = true`);
+    const questionsTotal = await count(db, questions);
+    const investigations24h = await count(db, investigations, gte(investigations.createdAt, since24h));
+
+    // MAU = 直近30日に質問作成 or 調査実行した distinct userId（PII 非含、件数のみ）。
+    const qActive = await activeUserIds(db, questions, since30d);
+    const iActive = await activeUserIds(db, investigations, since30d);
+    const mau = new Set([...qActive, ...iActive]).size;
+
+    const metrics: Metric[] = [
+      { key: 'mau', value: mau }, // HUB が MAU として採用（[D20528-002]）
+      { key: 'users_total', value: usersTotal },
+      { key: 'users_verified', value: usersVerified },
+      { key: 'questions_total', value: questionsTotal },
+      { key: 'investigations_24h', value: investigations24h },
+      { key: 'errors_24h', value: opts.errorsLast24h ?? 0 }, // 詳細は Sentry。ここは件数のみ（MVP 0）
+      { key: 'uptime_sec', value: opts.uptimeSec ?? 0, unit: 'sec' },
+    ];
+
+    return {
+      schemaVersion: 1,
+      service: 'nazebako',
+      status: 'ok',
+      ...(opts.version ? { version: opts.version } : {}),
+      metrics,
+      generatedAt,
+    };
+  } catch {
+    // 集計失敗は degraded で返す（200、HUB が判定）。秘密/PII は一切含めない。
+    return {
+      schemaVersion: 1,
+      service: 'nazebako',
+      status: 'degraded',
+      ...(opts.version ? { version: opts.version } : {}),
+      metrics: [],
+      generatedAt,
+    };
+  }
 }

@@ -13,6 +13,10 @@ import type { AiProvider } from "@/services/ai/ai-provider";
 import { StripeProvider } from "@/services/billing/stripe-provider";
 import type { PaymentProvider } from "@/services/billing/payment-provider";
 import { routeApi } from "@/server/route-api";
+import {
+  handleHubServiceInfo,
+  SERVICE_INFO_PATH,
+} from "@/services/service-info/route";
 
 function selectAi(): AiProvider {
   // 第一候補 OpenAI、無ければ Claude（_shared/ai 設計）。
@@ -70,6 +74,22 @@ export default async function handler(
     }
 
     const db = await createNeonDb();
+
+    // service-hub 連携（O48）: HUB 共通シークレット認証でユーザー ctx を要さない。Clerk 認証の前に処理。
+    // dev-api と同じ handleHubServiceInfo を共有（配線 drift 防止）。
+    if (path === SERVICE_INFO_PATH) {
+      const si = await handleHubServiceInfo({
+        method,
+        path,
+        authHeader: req.headers.authorization,
+        db,
+        expectedSecret: process.env.HUB_SERVICE_INFO_SECRET,
+      });
+      if (si) {
+        res.status(si.status).json(si.body);
+        return;
+      }
+    }
 
     // 認証解決（Bearer JWT → subject → users 行）。guest JWT(自前署名) と Clerk JWT を
     // issuer で振り分け（resolve-session）。匿名含め有効セッション必須。

@@ -24,6 +24,7 @@ function devApiPlugin(): Plugin {
               fullPath,
               body,
               query,
+              req.headers.authorization, // service-info の HUB シークレット認証用
             );
             res.setHeader("content-type", "application/json");
             if (!result) {
