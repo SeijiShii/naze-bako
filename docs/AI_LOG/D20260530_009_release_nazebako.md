@@ -130,3 +130,10 @@
   chosen: DNS は正常（5件 verify済）。原因は .vercel.app アクセス（本番キーは givers.work 固定）。canonical ドメインで実機確認するよう案内 + .vercel.app リダイレクト推奨
   chosen_type: auto-recommended
   context: Clerk 400 "Production Keys are only allowed for domain naze-bako.givers.work"。Frontend API clerk.naze-bako.givers.work=200
+
+## 2026-05-31 追補2: Clerk 本番 Google 連携が client_id 空で失敗（CF-20260531-002）
+- 症状: `https://naze-bako.givers.work` で Google 連携 → `accounts.google.com/.../error` で `invalid_request / Missing required parameter: client_id`（URL に `&client_id&` = 空）。
+- 真因: **Clerk production instance に Google のカスタム OAuth 認証情報が未設定**。dev instance は Clerk 共有 OAuth で代行されるが production は不可（自前の Google OAuth client が必要）。アカウント固有でなく全アカウント失敗。
+- 是正（人間 browser）: Google Cloud Console で OAuth consent screen を External+本番公開 → OAuth client ID 作成（redirect URI = `https://clerk.naze-bako.givers.work/v1/oauth_callback`）→ Clerk 本番 Social Connections の Google で Use custom credentials に Client ID/Secret 設定。
+- flow 反映: release.md §3.1 に CF-20260531-002 として追加（flow-suite commit 89d8bba）。
+- 代替: OAuth を避け Clerk の Email コード（パスワードレス）を有効化すれば、どの Gmail でもメール認証で連携可（Google Cloud Console 不要）。
