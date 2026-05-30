@@ -439,7 +439,7 @@ service-hub → /api/service-info を pull(アプリ層指標)
 - **推奨**: 案 A。理由: 収益モデルの核(AI 買い切り)が役務販売のため特商法は必須。有料機能公開前に §9.4 を確定。住所はバーチャルオフィス or 請求時開示で対応
 - **判断期限**: 有料機能(AI 買い切り/PDF)公開前
 - **担当**: seiji
-- **status**: partial / release 待ち（2026-05-27 audit reconcile）— 該当範囲確定 + 特商法ページ雛形・価格/返金原則不可・公開ゲート(特商法未整備で有料機能を出さない)を `_shared/legal` に実装済。**販売者情報の実値(氏名/住所/連絡先)は本人入力=Class C → /flow:release で確定**。それまで `LEGAL_TOKUSHOHO_READY` 未設定で有料機能は非公開
+- **status**: **resolved（2026-05-30、commit 079b837）** — 該当範囲確定 + 特商法ページ・価格/返金原則不可・公開ゲートを `_shared/legal` に実装済。**販売者情報の実値を確定**: 販売事業者=四伊清司 / 連絡先=quadii.shii@gmail.com を表示、所在地・電話は「請求があれば遅滞なく開示」方式（個人事業者・特商法上許容）。`content.ts` の `needsOperatorInfo` false 化、legal 10 + full unit 170 green。有料機能の公開可否は別途 `LEGAL_TOKUSHOHO_READY` + Stripe 本番設定に依存（Stripe は今回パス）
 
 ### [論点-004] feedback-hub が未構築
 - **影響範囲**: feedback
