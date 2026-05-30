@@ -7,6 +7,7 @@ import type { PaymentProvider } from "@/services/billing/payment-provider";
 import { createCheckout } from "@/services/billing/checkout";
 import { getQuota } from "@/services/billing/quota";
 import { deleteAllUserData } from "@/services/auth/delete-account";
+import { linkAnonymousToAccount } from "@/services/auth/link-account";
 import {
   createQuestion,
   deleteQuestion,
@@ -35,6 +36,12 @@ export interface RouteDeps {
   ai: AiProvider;
   payment: PaymentProvider;
   baseUrl: string; // checkout の success/cancel URL 基点
+  // POST /api/auth/link 用: 連携先アカウントのセッショントークンを検証し Clerk subject を返す（O35 注入）。
+  // 実 Clerk 検証は release で配線。SEC-001: anon userId は ctx.userId のみ、accountClerkId は検証済セッション由来で、
+  // ボディの user_id 等は信頼しない（spec-review R6）。未設定/無効なら link は 401。
+  linkVerify?: (
+    accountToken: string | undefined,
+  ) => Promise<{ clerkUserId: string } | null>;
 }
 
 type PurchaseKind = "ai_credit" | "pdf";
@@ -99,6 +106,28 @@ export async function routeApi(
     if (path === "/api/me" && method === "DELETE") {
       await deleteAllUserData(db, ctx.userId);
       return { status: 204, body: null };
+    }
+    // POST /api/auth/link（アカウント連携＝匿名 users 行を昇格、O22）。
+    // SEC-001: 匿名 userId は ctx.userId のみ（ボディ user_id は不信頼）。連携先 Clerk subject は
+    // 検証済セッション(linkVerify)由来。linkVerify 未設定/無効セッションは 401（spec-review R6, L4）。
+    // R5: 既存アカウント衝突は linkAnonymousToAccount 内で案A no-op に解決（unique 違反回避, L6）。
+    if (path === "/api/auth/link" && method === "POST") {
+      const accountToken = (body as { account_token?: string } | null)
+        ?.account_token;
+      const verified = deps.linkVerify
+        ? await deps.linkVerify(accountToken)
+        : null;
+      if (!verified)
+        return {
+          status: 401,
+          body: { error: "もう一度サインインが必要です。" },
+        };
+      const result = await linkAnonymousToAccount(
+        db,
+        ctx.userId,
+        verified.clerkUserId,
+      );
+      return { status: 200, body: result };
     }
     // GET /api/quota（残り調査回数の表示用。SEC-001: ctx.userId のみ）
     if (path === "/api/quota" && method === "GET") {

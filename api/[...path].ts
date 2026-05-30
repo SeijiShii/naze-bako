@@ -91,6 +91,15 @@ export default async function handler(
         payment: lazyPayment(),
         baseUrl:
           process.env.APP_BASE_URL ?? `https://${req.headers.host ?? ""}`,
+        // POST /api/auth/link: 連携先アカウントの Clerk セッショントークンを検証し subject を返す。
+        // anon userId は ctx.userId（guest token 由来）、accountClerkId は検証済 Clerk セッション由来で
+        // ボディ user_id は信頼しない（SEC-001 / spec-review R6）。guest token は連携先になれない（isVerified 必須）。
+        linkVerify: async (accountToken) => {
+          const s = await resolveSession(accountToken, {
+            guestSecret: process.env.GUEST_TOKEN_SECRET,
+          });
+          return s && s.isVerified ? { clerkUserId: s.clerkUserId } : null;
+        },
       },
       method,
       path,
