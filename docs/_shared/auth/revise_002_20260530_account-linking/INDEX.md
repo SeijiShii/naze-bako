@@ -2,7 +2,7 @@
 
 **issue / slug**: 002 / account-linking
 **実施日**: 2026-05-30
-**状態**: 実装完了（unit, 2026-05-30）— Phase 1-3 完了 / Phase 4 実 Clerk 配線は /flow:release
+**状態**: unit + E2E green（2026-05-30）— Phase 1-3 完了 / Phase 4 実 Clerk 配線 + 実 Clerk 依存 E2E は /flow:release
 
 <!-- auto-generated-start -->
 
@@ -16,6 +16,7 @@
 | 905 | 905__shared_auth_SPEC_REVIEW.md | 設計レビュー | 2026-05-30 |
 | 101 | 101_REVISE_IMPL_REPORT.md | 実装レポート | 2026-05-30 |
 | 102 | 102_REVISE_UNIT_TEST_REPORT.md | 単体テストレポート | 2026-05-30 |
+| 103 | 103_REVISE_E2E_REPORT.md | E2E テストレポート | 2026-05-30 |
 
 ## 関連
 - 親機能 INDEX: `../INDEX.md`
