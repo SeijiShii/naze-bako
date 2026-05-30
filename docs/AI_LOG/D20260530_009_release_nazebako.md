@@ -118,3 +118,15 @@
   chosen: agent 実行で sync-env + deploy-prod.sh（masked、CF-018）。~40 commits 反映、スモーク全 green
   chosen_type: explicit-choice
   context: ユーザー承認「できるところまで進む」
+
+## 2026-05-31 追補: Clerk 本番ドメイン DNS 完了 + canonical 制約の判明
+- Clerk production instance の DNS 5 CNAME（accounts/clerk/clk._domainkey/clk2._domainkey/clkmail → *.clerk.services）を ConoHa に追加（ユーザー実施）。権威 NS で 5 件正値確認（末尾ドット OK）。
+- `clerk.naze-bako.givers.work`（Frontend API）= HTTP 200・SSL Valid → Clerk verify 完了。
+- **制約（重要）**: 本番 Clerk キーは `naze-bako.givers.work` に固定。`naze-bako.vercel.app` では Origin 不一致で 400（`Production Keys are only allowed for domain naze-bako.givers.work`）。サインイン/連携の実機確認は **canonical ドメイン `https://naze-bako.givers.work`** で行う。ゲスト（自前トークン）は全ドメインで動作。
+- 推奨: Vercel Settings→Domains で givers.work を Primary 化 + `.vercel.app`→givers.work リダイレクト（壊れた入口を塞ぐ）。
+
+- id: D20260530-035
+  question: Clerk 本番 401/400（naze-bako.vercel.app でサインイン不能）
+  chosen: DNS は正常（5件 verify済）。原因は .vercel.app アクセス（本番キーは givers.work 固定）。canonical ドメインで実機確認するよう案内 + .vercel.app リダイレクト推奨
+  chosen_type: auto-recommended
+  context: Clerk 400 "Production Keys are only allowed for domain naze-bako.givers.work"。Frontend API clerk.naze-bako.givers.work=200
