@@ -1,6 +1,6 @@
 # D20260530_009 — /flow:release（P4.7 Release gate）
 
-**状態**: 進行中（Phase 1 live判定完了 + account-linking keyed 配線 + 特商法販売者情報確定済、残=Clerk dashboard email クレーム + 再デプロイ + 実機目視 = Class C/B）
+**状態**: デプロイ完了（ドメイン naze-bako.givers.work + Stripe live 配置 + 2回目本番デプロイ + スモーク全 green。残=実機目視 + Stripe活性化 + promote = Class C・外部）
 **コマンド**: /flow:release（/flow:auto P4.7 Release gate から dispatch）
 **実行日**: 2026-05-30
 **decision 範囲**: D20260530-026〜
@@ -78,3 +78,43 @@
 - ② 再デプロイ（21 commits 未デプロイ、Class B 明示確認）
 - ③ 実機マルチデバイス引き継ぎ/連携解除目視
 - Stripe 本番設定=今回パス
+
+## 2026-05-31 続行（ドメイン + Stripe live + 2回目デプロイ）
+
+**状態更新**: 進行中 → デプロイ完了（残=実機目視 + Stripe活性化 + promote）
+
+### 依存順序の是正（CF-20260531-001）
+- ユーザー [flow]「ドメイン設定も終わっていない / 依存関係が整理されていない」を受け、Stripe webhook FILL 着手を中断。release.md §1.2 に「webhook-bound secret は §3.2 canonical ドメイン依存」callout + 依存グラフを追加（flow-suite commit eb52b6a）。canonical 順=ドメイン→URL-bound設定→デプロイ→promote で再整理。
+
+### ① ドメイン設定（§3.2、完了）
+- ドメイン: `naze-bako.givers.work`（apex givers.work=ConoHa NS）。`vercel domains add` 成功。
+- DNS: ConoHa に CNAME `naze-bako` → `cname.vercel-dns.com.`（A でなく CNAME = CF-20260528-028）。権威NS反映 + 公開リゾルバ解決 + Vercel SSL 発行 → `https://naze-bako.givers.work` HTTP 200。
+
+### ② Stripe live FILL（Class C、完了・活性化待ち）
+- `.env.production.local` に `STRIPE_SECRET_KEY=sk_live_*`（len107）+ `STRIPE_WEBHOOK_SECRET=whsec_*`（len38）配置（webhook=canonical URL、event=checkout.session.completed）。junk placeholder 除去済。
+- ⚠️ Stripe 本番アカウント未活性（数日中見込み）= 課金パス本番 500。活性化で点灯・再デプロイ不要（live キー同一）。
+
+### ④ prod env 同期 + デプロイ（Class B、完了）
+- `bash scripts/sync-env.sh .env.production.local production` → 11 keys 同期（Stripe×2 + HUB_SERVICE_INFO_SECRET 追加）。
+- `ENV_FILE=.env.production.local bash scripts/deploy-prod.sh` → `--prebuilt --prod`、readyState READY、dpl_6qjJj29yu7cjFQn9o42zihNVSynU、aliased naze-bako.vercel.app + naze-bako.givers.work。
+
+### ⑤ スモーク（全 green）
+- frontend（givers.work + vercel）200 / 認証ゲート 401 / **O22 ゲスト→authed /api/questions 200** / O48 service-info（no-auth 401・HUB secret 200+metrics JSON）/ billing /api/checkout 500（Stripe未活性=想定内）。
+
+- id: D20260530-031
+  question: 依存順序（ドメイン未確定で Stripe webhook 着手）
+  chosen: 中断し §3.2 ドメイン確定を先行。flow-suite release.md に依存グラフ callout 追加（CF-20260531-001、commit eb52b6a）
+  chosen_type: self-learning
+  context: seiji [flow]「ドメイン設定も終わっていない / 依存関係が整理されていない」
+
+- id: D20260530-032
+  question: Stripe 本番アカウント未活性のままデプロイするか
+  chosen: live キー配置 + 同期 + デプロイ（できるところまで進む）。活性化で課金点灯・再デプロイ不要
+  chosen_type: explicit-choice
+  context: seiji「本番アカウントまだ有効でないが数日中に有効化見込み、その前提で進む」
+
+- id: D20260530-033
+  question: 2回目本番デプロイ（Class B）
+  chosen: agent 実行で sync-env + deploy-prod.sh（masked、CF-018）。~40 commits 反映、スモーク全 green
+  chosen_type: explicit-choice
+  context: ユーザー承認「できるところまで進む」
