@@ -16,6 +16,7 @@ import {
   signOutOnly,
   unlinkAndDeleteAll,
 } from "./components/auth/account-actions";
+import { useClerkAccount } from "./components/auth/clerk-account";
 import type { AccountProps } from "./App";
 import { FONT_HREF } from "./styles/fonts";
 import "./index.css";
@@ -27,7 +28,8 @@ link.href = FONT_HREF;
 document.head.appendChild(link);
 
 // 軽量ルーティング: /legal/* は法務ページ、それ以外は本体（SPA fallback で全パス index.html）。
-function Root() {
+// account は keyed=実 Clerk（KeyedRoot）/ keyless=dev mock（KeylessRoot）から注入される。
+function Root({ account }: { account?: AccountProps }) {
   const doc = LEGAL_DOCS.find((d) => d.path === window.location.pathname);
   if (doc) {
     return (
@@ -36,15 +38,26 @@ function Root() {
       </AppShell>
     );
   }
-  return <App account={devMockAccount()} />;
+  return <App account={account} />;
+}
+
+// keyed 本番: 実 Clerk から AccountProps を構築して注入（連携/サインアウト/連携解除の実配線）。
+function KeyedRoot() {
+  const account = useClerkAccount();
+  return <Root account={account} />;
+}
+
+// keyless dev/E2E: stub auth + mock account シーム。
+function KeylessRoot() {
+  return <Root account={devMockAccount()} />;
 }
 
 // dev/E2E 専用: keyless 時に `?e2e_account=signed|guest` でアカウント連携シーム(O22)を注入し、
-// AccountMenu/AccountLink を headless E2E で検証可能にする。本番は keyed(Clerk)経路でこの分岐に来ないため無効。
+// AccountMenu/AccountLink を headless E2E で検証可能にする。本番は KeyedRoot が useClerkAccount で
+// 実 Clerk から注入するためこの mock には来ない。account-actions の実 orchestration は両者で共有。
 // パラメータ未指定なら undefined を返し従来どおりゲストのみ表示（既存 E2E/視覚レビューに非干渉）。
-// 実ハンドラ(実 Clerk signOut / SignIn)は /flow:release が差し替える。account-actions の実 orchestration は共有。
 function devMockAccount(): AccountProps | undefined {
-  if (CLERK_KEY) return undefined; // keyed 本番は Clerk から注入（release）
+  if (CLERK_KEY) return undefined; // keyed 本番は useClerkAccount（KeyedRoot）から注入
   const v = new URLSearchParams(window.location.search).get("e2e_account");
   if (v !== "signed" && v !== "guest") return undefined;
   const deps = {
@@ -91,11 +104,11 @@ if (root) {
       {CLERK_KEY ? (
         <ClerkProvider publishableKey={CLERK_KEY}>
           <ClerkBridge>
-            <Root />
+            <KeyedRoot />
           </ClerkBridge>
         </ClerkProvider>
       ) : (
-        <Root />
+        <KeylessRoot />
       )}
     </StrictMode>,
   );
