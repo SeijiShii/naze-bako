@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260530_008_secure_product-wide.md](./D20260530_008_secure_product-wide.md) | 2026-05-30 | /flow:secure | release-pre(deps 本番0/dev18 accepted・新 endpoint L1 準拠) | D20260530-023〜025 | 完了 |
 | [D20260530_007_audit_full.md](./D20260530_007_audit_full.md) | 2026-05-30 | /flow:audit | full(release-pre 必須監査、全 clean C/H/M/L 0) | D20260530-020〜022 | 完了 |
 | [D20260530_006_scenario_update.md](./D20260530_006_scenario_update.md) | 2026-05-30 | /flow:scenario | §5→Phase 5 公開後運用(鮮度 drift reconcile) | D20260530-019 | 完了 |
 | [D20260530_005_audit_standard.md](./D20260530_005_audit_standard.md) | 2026-05-30 | /flow:audit | standard(C/H 0・M1 SCENARIO 鮮度) | — | 完了 |
