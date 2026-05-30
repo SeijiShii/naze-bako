@@ -1,6 +1,6 @@
 # D20260530_009 — /flow:release（P4.7 Release gate）
 
-**状態**: 進行中（Phase 1 live判定完了 + account-linking Phase 4 keyed 配線実装済、残=Clerk dashboard + 再デプロイ + 実機目視 = Class C/B）
+**状態**: 進行中（Phase 1 live判定完了 + account-linking keyed 配線 + 特商法販売者情報確定済、残=Clerk dashboard email クレーム + 再デプロイ + 実機目視 = Class C/B）
 **コマンド**: /flow:release（/flow:auto P4.7 Release gate から dispatch）
 **実行日**: 2026-05-30
 **decision 範囲**: D20260530-026〜
@@ -59,3 +59,22 @@
 
 ## 学習・改善
 - live判定は SoT② 実 read が text fallback を上書き（SCENARIO「dev instance」は stale で実 env は live）。CF-20260528-011 の有効性を再確認
+
+## 特商法 販売者情報の確定（Class C FILL、2026-05-30 追補）
+- 開示レベル: ユーザー選択=「氏名+メール表示、所在地・電話は請求時開示」（個人事業者、特商法上許容）
+- 実値: 販売事業者=四伊清司 / 連絡先=quadii.shii@gmail.com（本人提供 = Class C）
+- `src/features/legal/content.ts` TOKUSHOHO body 実値化 + `needsOperatorInfo` true→false。test を実値検証へ追従
+- 検証: typecheck 0 / legal 10 green / full unit 170 green。commit 079b837
+- 論点-003 resolved。SCENARIO §5 残作業 3 を closed、未デプロイ 20→21 commits に更新
+
+- id: D20260530-030
+  question: 特商法 販売者情報の開示レベルと実値
+  chosen: 氏名(四伊清司)+連絡先メール表示、所在地・電話は「請求時開示」方式。content.ts 実値化 + needsOperatorInfo false
+  chosen_type: explicit-choice
+  context: auto-pick-policy §1.5.5 Class C 本人入力。個人事業者の特商法許容方式で自宅住所非公開
+
+## 残（Class C/B、人間必須・変更なし）
+- ① Clerk dashboard で session token に email クレーム付与（linkVerify が isVerified=true 要求、Class C browser）
+- ② 再デプロイ（21 commits 未デプロイ、Class B 明示確認）
+- ③ 実機マルチデバイス引き継ぎ/連携解除目視
+- Stripe 本番設定=今回パス

@@ -87,11 +87,11 @@
 - **残作業（リリース工程・Class C/B、人間必須）**:
   1. **account-linking Phase 4（実 Clerk 配線）= コード実装済（333a843、2026-05-30）**: `src/components/auth/clerk-account.tsx`（useClerkAccount）+ main.tsx KeyedRoot/KeylessRoot 分離で実 Clerk から AccountProps 構築（onLink=ゲストトークンで ctx=匿名固定 → Clerk サインイン → link API でデータ昇格、onSignOut/onUnlink=共有 orchestration に Clerk signOut 注入）。typecheck/build/unit 170 green。**残: ① Clerk dashboard で session token に email クレーム付与（linkVerify が isVerified=true を要求、Class C browser）② 再デプロイ ③ 実機マルチデバイス引き継ぎ/連携解除目視（004 §4 E2E-LINK-2）**
   2. **Stripe 本番設定（課金有効化）**: ユーザー判断で**今回パス**（2026-05-30）。有効化時は Stripe live キー(`sk_live_`/`whsec_`)を `.env.production.local` に FILL → sync → 再デプロイ（実課金 B-4）
-  3. **特商法 販売者情報の実値**（氏名/住所/連絡先、論点-003、Class C）→ `/flow:release` で確定（LEGAL_TOKUSHOHO_READY）
-  4. **再デプロイ**: 本番 1782efc 以降 **20 commits 未デプロイ**（post-launch 改修波 + account-linking + keyed 配線）。`ENV_FILE=.env.production.local bash scripts/deploy-prod.sh`（Build Output API + esbuild + `--prebuilt`、Class B 明示確認）
+  3. ~~**特商法 販売者情報の実値**（論点-003、Class C）~~ → **確定済（2026-05-30、commit 079b837）**: 販売事業者=四伊清司 / 連絡先=quadii.shii@gmail.com を表示。所在地・電話は「請求があれば遅滞なく開示」方式（個人事業者・特商法上許容）。`content.ts` の `needsOperatorInfo` false 化、legal 10 + full unit 170 green。残=再デプロイで反映
+  4. **再デプロイ**: 本番 1782efc 以降 **21 commits 未デプロイ**（post-launch 改修波 + account-linking + keyed 配線 + 特商法確定）。`ENV_FILE=.env.production.local bash scripts/deploy-prod.sh`（Build Output API + esbuild + `--prebuilt`、Class B 明示確認）
 - **鮮度（release-pre 必須監査 2026-05-30 通過、CF-20260528-009）**: AUDIT_20260530_1209（full、C/H/M/L 0、現 HEAD）+ SECURITY_DEPS_20260530（本番出荷物 CVE 0、新 endpoint /api/auth/link SEC-001 準拠）。両者 fresh
 - セキュリティ: SEC-001〜004 実装済(unit)。SEC-003 Sentry beforeSend / SEC-004 Upstash アダプタは release 配線
-- 各 feature の未決論点: concept §8 論点-001〜005 resolved/partial、006〜009 accepted-as-requirement。release 待ち=特商法販売者情報(論点-003) + 論点-AUTH-004(連携解除時 Clerk 本体破棄)
+- 各 feature の未決論点: concept §8 論点-001〜005 resolved/partial、006〜009 accepted-as-requirement。論点-003(特商法販売者情報)=**確定済(2026-05-30)**。release 待ち=論点-AUTH-004(連携解除時 Clerk 本体破棄)
 <!-- AUTO-GENERATED:END scenario-cursor -->
 
 ## 6. 変更履歴
