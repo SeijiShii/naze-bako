@@ -137,3 +137,15 @@
 - 是正（人間 browser）: Google Cloud Console で OAuth consent screen を External+本番公開 → OAuth client ID 作成（redirect URI = `https://clerk.naze-bako.givers.work/v1/oauth_callback`）→ Clerk 本番 Social Connections の Google で Use custom credentials に Client ID/Secret 設定。
 - flow 反映: release.md §3.1 に CF-20260531-002 として追加（flow-suite commit 89d8bba）。
 - 代替: OAuth を避け Clerk の Email コード（パスワードレス）を有効化すれば、どの Gmail でもメール認証で連携可（Google Cloud Console 不要）。
+
+## 2026-05-31 追補3: 本番 hotfix — resolveUser 並行 lazy-create race (500)
+- 症状: Google サインイン直後、`/api/quota`・`/api/questions` が同時 500（ゲストは 200）。500 ボディ = `Failed query: insert into users ... clerk_user_id=guest_... is_verified=false`。
+- 真因: `resolveUser` が SELECT→INSERT の素朴な get-or-create。SPA がロード時に複数 API を**並列**で投げ、未作成 subject を同時 INSERT → `users.clerk_user_id` unique 違反で 500。スモークが逐次だったため未検出。account-linking でゲスト行が Clerk id へ改名された後、残存ゲストトークンで再発。**課金は無関係**（/api/quota は残枠の読み取りのみ、Stripe 不在）。
+- 修正: `resolveUser` を race-safe 化（`onConflictDoNothing({target: users.clerkUserId})` + 0 行時に再 SELECT で同一行へ収束）。回帰テスト U-RACE（並行5件→同一行）追加。commit 7776fe5、full 178 green。
+- デプロイ: 7776fe5 を本番へ（dpl_AwPzuph4bLTCDYSck3hzfYi2PQSS、READY）。本番スモークで再現シナリオ（新規ゲスト+並列5）が全 200 を確認。
+
+- id: D20260530-036
+  question: 本番 verified ユーザー 500 の真因と修正
+  chosen: resolveUser の並行 lazy-create race（unique 違反）と特定 → onConflictDoNothing + 再SELECT で冪等化、U-RACE テスト追加、本番デプロイ + 再現スモークで検証
+  chosen_type: explicit-choice
+  context: 500 レスポンスボディの実エラーで特定（推測せず）。Class A バグ修正 + Class B デプロイ（ユーザー承認）
