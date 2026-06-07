@@ -21,7 +21,8 @@ Stripe 単発(AI買い切り/PDF/投げ銭)・クレジット残管理。P2・�
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
 |---|---|---|---|---|---|
-| (なし。`/flow:revise` / `/flow:fix` / `/flow:claim` で生成) |
+| [revise_001_20260529_payment-ux](./revise_001_20260529_payment-ux/) | 改修 | payment-ux | — | 決済 UX 改修 | — |
+| [fix_001_20260607_webhook-rawbody-shouldaddhelpers](./fix_001_20260607_webhook-rawbody-shouldaddhelpers/) | バグ修正 | webhook-rawbody | 実装完了 | Stripe webhook 生 body 喪失（shouldAddHelpers:true 一律）で署名検証必ず失敗→課金 DB 未記録。RAW_BODY_ROUTES で per-route false 化 (CF-20260607-001) | [INDEX](./fix_001_20260607_webhook-rawbody-shouldaddhelpers/INDEX.md) |
 
 ## 関連
 - 親 concept: `../concept.md` §1.3.2 _shared/billing 行

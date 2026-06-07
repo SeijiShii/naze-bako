@@ -10,6 +10,7 @@ import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { rm, mkdir, cp, writeFile } from 'node:fs/promises';
+import { vcConfigObject } from './vercel-fn-config.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = resolve(root, '.vercel/output');
@@ -20,8 +21,9 @@ const banner = {
   js: "import{createRequire as __cr}from'module';import{fileURLToPath as __f}from'url';import{dirname as __d}from'path';const require=__cr(import.meta.url);const __filename=__f(import.meta.url);const __dirname=__d(__filename);",
 };
 
-const vcConfig = (extra = {}) =>
-  JSON.stringify({ runtime: 'nodejs22.x', handler: 'index.mjs', launcherType: 'Nodejs', shouldAddHelpers: true, ...extra }, null, 2);
+// .vc-config.json は per-route で生成する (生 body 必須ルートは shouldAddHelpers:false、
+// CF-20260607-001)。設定ロジックは vercel-fn-config.mjs に切り出してテスト可能化。
+const vcConfig = (name) => JSON.stringify(vcConfigObject(name), null, 2);
 
 // 関数定義: entry(TS) → func ディレクトリ名 (.vercel/output/functions/<name>.func)
 const fns = [
@@ -43,7 +45,7 @@ async function buildFn({ entry, name }) {
     banner,
     logLevel: 'info',
   });
-  await writeFile(resolve(dir, '.vc-config.json'), vcConfig());
+  await writeFile(resolve(dir, '.vc-config.json'), vcConfig(name));
   console.log(`  ✓ function: ${name}.func`);
 }
 
