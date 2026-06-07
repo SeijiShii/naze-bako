@@ -10,8 +10,9 @@
 ## ドキュメント
 - 001_REVISE_SPEC.md / 002_REVISE_PLAN.md / 003_REVISE_UNIT_TEST.md / 004_REVISE_E2E_TEST.md / 005_REVISE_MIGRATION.md
 
-## 追加メトリクス
-- `revenue_total_yen`（jpy、実額 sum）/ `credit_purchases_total`（count）/ `pdf_purchases_total`（count）
+## 追加メトリクス（flow 契約 canonical = service-hub `KnownMetricKey`）
+- `revenue_total_yen`（jpy、実額 sum）/ `revenue_count`（count、全有料購入件数）
+- 課金パス: AI 追加回数買い切り（ai_credit）+ PDF 書き出し（pdf）の合算
 
 ## ⚠ 必須 follow-up（③ CF-20260607-002）
 新 metric キーは **service-hub 側の型拡張 + ダッシュボード表示実装が別途必要**。本 revise は producer 側のみ。service-hub repo で consumer 追従を tracked item として起票すること（さもないと「出しているのに HUB に映らない」）。

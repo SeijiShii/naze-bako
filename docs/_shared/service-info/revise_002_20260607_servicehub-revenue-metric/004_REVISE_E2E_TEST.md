@@ -8,7 +8,7 @@
 ## 1. 変更 UC シナリオ
 | シナリオ ID | 前提 | 操作 | 期待結果 |
 |---|---|---|---|
-| E-1 | 本番デプロイ済 + HUB 共通シークレット | `GET /api/hub/service-info`（正シークレット） | 200 + metrics[] に revenue_total_yen / credit_purchases_total / pdf_purchases_total を含む |
+| E-1 | 本番デプロイ済 + HUB 共通シークレット | `GET /api/hub/service-info`（正シークレット） | 200 + metrics[] に revenue_total_yen / revenue_count を含む |
 
 ## 2. リグレッションシナリオ
 | UC | シナリオ ID | 確認観点 |

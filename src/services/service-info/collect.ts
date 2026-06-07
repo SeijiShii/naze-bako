@@ -97,9 +97,11 @@ export async function collectServiceInfo(
     const iActive = await activeUserIds(db, investigations, since30d);
     const mau = new Set([...qActive, ...iActive]).size;
 
-    // 課金/収益（revise 001: ServiceHUB に収益を反映）。実額(amount_yen)を sum + 購入件数。
-    const creditPurchases = await count(db, credits);
-    const pdfPurchasesTotal = await count(db, pdfPurchases);
+    // 課金/収益（revise 002）。flow 契約 SoT = service-hub KnownMetricKey の canonical 収益キーに揃える:
+    //   revenue_total_yen（累計収益・jpy、実額 sum）/ revenue_count（収益件数 = 全有料購入件数）。
+    //   bousai の旧 tip_* は HUB adapter で本キーへ alias 正規化される（CF-20260607-002 / C20260607-001）。
+    const revenueCount =
+      (await count(db, credits)) + (await count(db, pdfPurchases));
     const revenueYen =
       (await sumAmountYen(db, credits)) +
       (await sumAmountYen(db, pdfPurchases));
@@ -110,9 +112,8 @@ export async function collectServiceInfo(
       { key: "users_verified", value: usersVerified },
       { key: "questions_total", value: questionsTotal },
       { key: "investigations_24h", value: investigations24h },
-      { key: "revenue_total_yen", value: revenueYen, unit: "jpy" }, // 収益累計（実額 sum、revise 001）
-      { key: "credit_purchases_total", value: creditPurchases, unit: "count" },
-      { key: "pdf_purchases_total", value: pdfPurchasesTotal, unit: "count" },
+      { key: "revenue_total_yen", value: revenueYen, unit: "jpy" }, // 収益累計（実額 sum、契約 canonical）
+      { key: "revenue_count", value: revenueCount, unit: "count" }, // 収益件数（credit+pdf、契約 canonical）
       { key: "errors_24h", value: opts.errorsLast24h ?? 0 }, // 詳細は Sentry。ここは件数のみ（MVP 0）
       { key: "uptime_sec", value: opts.uptimeSec ?? 0, unit: "sec" },
     ];

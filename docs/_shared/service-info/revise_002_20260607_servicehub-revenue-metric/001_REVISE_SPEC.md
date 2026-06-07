@@ -16,7 +16,7 @@ service-info の `metrics[]` に**課金/収益指標**を追加し、ServiceHUB
 ### 2.1 入出力変更（service-info `metrics[]`）
 | 対象 | 変更前 | 変更後 | 互換性 |
 |---|---|---|---|
-| metrics[] | mau / users_total / users_verified / questions_total / investigations_24h / errors_24h / uptime_sec | 左記 + **revenue_total_yen(jpy)** / **credit_purchases_total(count)** / **pdf_purchases_total(count)** | 後方互換（キー追加のみ。既存キー不変） |
+| metrics[] | mau / users_total / users_verified / questions_total / investigations_24h / errors_24h / uptime_sec | 左記 + **revenue_total_yen(jpy)** / **revenue_count(count)**（flow 契約 canonical = service-hub `KnownMetricKey`） | 後方互換（キー追加のみ。既存キー不変） |
 
 ### 2.2 データモデル変更
 | エンティティ | 変更内容 | マイグレーション要否 |
@@ -47,8 +47,9 @@ service-info の `metrics[]` に**課金/収益指標**を追加し、ServiceHUB
 ## 7. 詳細仕様（新仕様）
 ### 7.1 metrics 定義
 - `revenue_total_yen`: `sum(credits.amount_yen) + sum(pdf_purchases.amount_yen)`、unit `jpy`。
-- `credit_purchases_total`: `count(credits)`、unit `count`。
-- `pdf_purchases_total`: `count(pdf_purchases)`、unit `count`。
+- `revenue_count`: `count(credits) + count(pdf_purchases)`（全有料購入件数）、unit `count`。
+- **キー名は flow 契約 SoT（service-hub `KnownMetricKey`）の canonical に準拠**: `revenue_total_yen` / `revenue_count`（bousai の旧 `tip_*` は HUB adapter で本キーへ alias 正規化）。naze-bako 独自の granular キー（credit/pdf 別件数）は HUB 非描画のため出さない。
+- 課金パス: ① AI 追加回数買い切り（`ai_credit` / `credits`、10 回 ¥100、主要）+ ② PDF 書き出し（`pdf` / `pdf_purchases`、¥100）。revenue は両方を合算。
 - PII 非含（集計値のみ、SEC-003 / O48 準拠）。
 ### 7.2 実額の供給元
 webhook（`handleWebhook`）が `WebhookEvent.amount`（= Stripe `session.amount_total`）を `amount_yen` に保存。冪等（`stripe_payment_id` UNIQUE / `onConflictDoNothing`）なので二重 webhook でも収益は二重計上されない。

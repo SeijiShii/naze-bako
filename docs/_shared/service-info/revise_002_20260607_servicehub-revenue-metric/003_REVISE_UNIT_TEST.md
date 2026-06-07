@@ -9,14 +9,14 @@
 ### 1.1 正常系
 | ID | 対象 | 入力 | 期待 |
 |---|---|---|---|
-| RV-1 | 購入ゼロ | （なし） | revenue_total_yen=0 / credit_purchases_total=0 / pdf_purchases_total=0 |
-| RV-2 | credit+pdf 購入 | handleWebhook(ai_credit ¥100) + (pdf ¥100) | revenue_total_yen=200 / 各件数=1 |
+| RV-1 | 購入ゼロ | （なし） | revenue_total_yen=0 / revenue_count=0 |
+| RV-2 | credit+pdf 購入 | handleWebhook(ai_credit ¥100) + (pdf ¥100) | revenue_total_yen=200 / revenue_count=2 |
 | RV-4 | 単位 | — | revenue_total_yen.unit='jpy' |
 
 ### 1.2 冪等（異常系相当）
 | ID | 対象 | 失敗条件 | 期待 |
 |---|---|---|---|
-| RV-3 | 二重 webhook | 同一 stripe_payment_id を 2 回 | revenue_total_yen=100 / credit_purchases_total=1（二重計上なし） |
+| RV-3 | 二重 webhook | 同一 stripe_payment_id を 2 回 | revenue_total_yen=100 / revenue_count=1（二重計上なし） |
 
 ## 2. 修正テストケース
 なし（既存 billing.test の grant 呼び出しは引数追加が後方互換＝既定 0 のため不変で通る）。
