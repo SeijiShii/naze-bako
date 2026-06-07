@@ -126,6 +126,7 @@ export const credits = pgTable(
     total: integer("total").notNull().default(10),
     remaining: integer("remaining").notNull(),
     stripePaymentId: text("stripe_payment_id").notNull(),
+    amountYen: integer("amount_yen").notNull().default(0), // 実課金額(円)。ServiceHUB 収益集計の素 (revise 001)
     createdAt: createdAt(),
   },
   (t) => [
@@ -146,6 +147,7 @@ export const pdfPurchases = pgTable(
     stripePaymentId: text("stripe_payment_id").notNull(),
     status: pdfStatus("status").notNull().default("paid"),
     exportUrl: text("export_url"),
+    amountYen: integer("amount_yen").notNull().default(0), // 実課金額(円)。ServiceHUB 収益集計の素 (revise 001)
     createdAt: createdAt(),
   },
   (t) => [

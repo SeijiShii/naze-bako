@@ -1,9 +1,15 @@
 // service-info 集計（O48）: HUB が pull するアプリ層指標。PII 非含（集計値のみ、SEC-003）。
 // 契約: 現 O48（2026-05-28 [D20528-002]）= { schemaVersion, service, status, version?, metrics[], generatedAt }。
 // metrics[] にアプリ自己申告指標（MAU 含む）を key/value で並べる。HUB は MAU を service-info 申告値で採用。
-import { gte, sql } from 'drizzle-orm';
-import type { DB } from '@/db/client';
-import { investigations, questions, users } from '@/db/schema';
+import { gte, sql } from "drizzle-orm";
+import type { DB } from "@/db/client";
+import {
+  credits,
+  investigations,
+  pdfPurchases,
+  questions,
+  users,
+} from "@/db/schema";
 
 /** 自己申告メトリクス（集計値のみ、PII 非含）。 */
 export interface Metric {
@@ -15,8 +21,8 @@ export interface Metric {
 /** service-hub 連携 service-info 契約（現契約）。 */
 export interface ServiceInfo {
   schemaVersion: 1;
-  service: 'nazebako';
-  status: 'ok' | 'degraded';
+  service: "nazebako";
+  status: "ok" | "degraded";
   version?: string;
   metrics: Metric[];
   generatedAt: string;
@@ -33,6 +39,18 @@ async function count(db: DB, table: unknown, where?: unknown): Promise<number> {
   if (where) q = q.where(where);
   const rows = (await q) as { c: number }[];
   return rows[0]?.c ?? 0;
+}
+
+/** テーブルの amount_yen 合計（収益集計、PII 非含・集計値のみ）。 */
+async function sumAmountYen(
+  db: DB,
+  table: typeof credits | typeof pdfPurchases,
+): Promise<number> {
+  const d = db as unknown as AnyDb;
+  const rows = (await d
+    .select({ s: sql<number>`coalesce(sum(${table.amountYen}), 0)::int` })
+    .from(table)) as { s: number }[];
+  return rows[0]?.s ?? 0;
 }
 
 /** 指定テーブルで since 以降に行を持つ distinct userId を返す（アクティブ判定の素）。 */
@@ -52,7 +70,12 @@ async function activeUserIds(
 
 export async function collectServiceInfo(
   db: DB,
-  opts: { uptimeSec?: number; now?: Date; errorsLast24h?: number; version?: string } = {},
+  opts: {
+    uptimeSec?: number;
+    now?: Date;
+    errorsLast24h?: number;
+    version?: string;
+  } = {},
 ): Promise<ServiceInfo> {
   const now = opts.now ?? new Date();
   const generatedAt = now.toISOString();
@@ -63,27 +86,41 @@ export async function collectServiceInfo(
     const usersTotal = await count(db, users);
     const usersVerified = await count(db, users, sql`is_verified = true`);
     const questionsTotal = await count(db, questions);
-    const investigations24h = await count(db, investigations, gte(investigations.createdAt, since24h));
+    const investigations24h = await count(
+      db,
+      investigations,
+      gte(investigations.createdAt, since24h),
+    );
 
     // MAU = 直近30日に質問作成 or 調査実行した distinct userId（PII 非含、件数のみ）。
     const qActive = await activeUserIds(db, questions, since30d);
     const iActive = await activeUserIds(db, investigations, since30d);
     const mau = new Set([...qActive, ...iActive]).size;
 
+    // 課金/収益（revise 001: ServiceHUB に収益を反映）。実額(amount_yen)を sum + 購入件数。
+    const creditPurchases = await count(db, credits);
+    const pdfPurchasesTotal = await count(db, pdfPurchases);
+    const revenueYen =
+      (await sumAmountYen(db, credits)) +
+      (await sumAmountYen(db, pdfPurchases));
+
     const metrics: Metric[] = [
-      { key: 'mau', value: mau }, // HUB が MAU として採用（[D20528-002]）
-      { key: 'users_total', value: usersTotal },
-      { key: 'users_verified', value: usersVerified },
-      { key: 'questions_total', value: questionsTotal },
-      { key: 'investigations_24h', value: investigations24h },
-      { key: 'errors_24h', value: opts.errorsLast24h ?? 0 }, // 詳細は Sentry。ここは件数のみ（MVP 0）
-      { key: 'uptime_sec', value: opts.uptimeSec ?? 0, unit: 'sec' },
+      { key: "mau", value: mau }, // HUB が MAU として採用（[D20528-002]）
+      { key: "users_total", value: usersTotal },
+      { key: "users_verified", value: usersVerified },
+      { key: "questions_total", value: questionsTotal },
+      { key: "investigations_24h", value: investigations24h },
+      { key: "revenue_total_yen", value: revenueYen, unit: "jpy" }, // 収益累計（実額 sum、revise 001）
+      { key: "credit_purchases_total", value: creditPurchases, unit: "count" },
+      { key: "pdf_purchases_total", value: pdfPurchasesTotal, unit: "count" },
+      { key: "errors_24h", value: opts.errorsLast24h ?? 0 }, // 詳細は Sentry。ここは件数のみ（MVP 0）
+      { key: "uptime_sec", value: opts.uptimeSec ?? 0, unit: "sec" },
     ];
 
     return {
       schemaVersion: 1,
-      service: 'nazebako',
-      status: 'ok',
+      service: "nazebako",
+      status: "ok",
       ...(opts.version ? { version: opts.version } : {}),
       metrics,
       generatedAt,
@@ -92,8 +129,8 @@ export async function collectServiceInfo(
     // 集計失敗は degraded で返す（200、HUB が判定）。秘密/PII は一切含めない。
     return {
       schemaVersion: 1,
-      service: 'nazebako',
-      status: 'degraded',
+      service: "nazebako",
+      status: "degraded",
       ...(opts.version ? { version: opts.version } : {}),
       metrics: [],
       generatedAt,

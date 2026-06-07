@@ -21,7 +21,8 @@ service-info エンドポイント(HUB pull)。P2。
 ## サブフォルダ（改修・バグ修正・クレーム判定履歴）
 | パス | 種別 | issue/slug | 状態 | 概要 | INDEX |
 |---|---|---|---|---|---|
-| (なし。`/flow:revise` / `/flow:fix` / `/flow:claim` で生成) |
+| [revise_001_20260530_o48-hub-contract](./revise_001_20260530_o48-hub-contract/) | 改修 | o48-hub-contract | — | O48 HUB 契約 retrofit | — |
+| [revise_002_20260607_servicehub-revenue-metric](./revise_002_20260607_servicehub-revenue-metric/) | 改修 | servicehub-revenue-metric | 実装完了 | 収益メトリクス追加(revenue_total_yen/credit/pdf 件数)。amount_yen 列 sum、bousai 同方式。consumer 追従は③(CF-20260607-002) | [INDEX](./revise_002_20260607_servicehub-revenue-metric/INDEX.md) |
 
 ## 関連
 - 親 concept: `../concept.md` §1.3.2 _shared/service-info 行

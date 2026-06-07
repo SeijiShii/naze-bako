@@ -1,7 +1,7 @@
 // credits リポジトリ — 買い切り(無期限)の冪等付与 + 原子的消費(超過売りなし)。
-import { and, eq, gt, sql } from 'drizzle-orm';
-import type { DB } from '../client';
-import { credits } from '../schema';
+import { and, eq, gt, sql } from "drizzle-orm";
+import type { DB } from "../client";
+import { credits } from "../schema";
 
 export function creditsRepo(db: DB) {
   const d = db as unknown as {
@@ -15,16 +15,18 @@ export function creditsRepo(db: DB) {
       userId: string,
       stripePaymentId: string,
       total = 10,
+      amountYen = 0,
     ): Promise<{ id: string; remaining: number } | null> {
       const rows = (await d
         .insert(credits)
         .values({
           id: crypto.randomUUID(),
           userId,
-          kind: 'ai_investigation',
+          kind: "ai_investigation",
           total,
           remaining: total,
           stripePaymentId,
+          amountYen,
         })
         .onConflictDoNothing({ target: credits.stripePaymentId })
         .returning({ id: credits.id, remaining: credits.remaining })) as {
@@ -46,14 +48,18 @@ export function creditsRepo(db: DB) {
         .update(credits)
         .set({ remaining: sql`${credits.remaining} - 1` })
         .where(and(eq(credits.id, target), gt(credits.remaining, 0)))
-        .returning({ remaining: credits.remaining })) as { remaining: number }[];
+        .returning({ remaining: credits.remaining })) as {
+        remaining: number;
+      }[];
       return rows[0] ?? null;
     },
 
     /** ユーザーの残クレジット合計。 */
     async remainingTotal(userId: string): Promise<number> {
       const rows = (await d
-        .select({ total: sql<number>`coalesce(sum(${credits.remaining}), 0)::int` })
+        .select({
+          total: sql<number>`coalesce(sum(${credits.remaining}), 0)::int`,
+        })
         .from(credits)
         .where(eq(credits.userId, userId))) as { total: number }[];
       return rows[0]?.total ?? 0;

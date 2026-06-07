@@ -31,6 +31,7 @@ export async function handleWebhook(
       event.userId,
       event.stripePaymentId,
       PRICES.AI_CREDIT_COUNT,
+      event.amount, // 実課金額(円)を保存 → ServiceHUB 収益集計 (revise 001)
     );
     return { handled: true, kind: "ai_credit" };
   }
@@ -44,6 +45,7 @@ export async function handleWebhook(
         userId: event.userId,
         stripePaymentId: event.stripePaymentId,
         status: "paid",
+        amountYen: event.amount, // 実課金額(円)を保存 → ServiceHUB 収益集計 (revise 001)
       })
       .onConflictDoNothing({ target: pdfPurchases.stripePaymentId }); // 冪等
     return { handled: true, kind: "pdf" };
