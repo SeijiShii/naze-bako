@@ -84,6 +84,8 @@ export default async function handler(
         authHeader: req.headers.authorization,
         db,
         expectedSecret: process.env.HUB_SERVICE_INFO_SECRET,
+        baseUrl:
+          process.env.APP_BASE_URL ?? `https://${req.headers.host ?? ""}`,
       });
       if (si) {
         res.status(si.status).json(si.body);

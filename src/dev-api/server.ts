@@ -120,6 +120,7 @@ export async function handleApi(
       authHeader,
       db,
       expectedSecret: process.env.HUB_SERVICE_INFO_SECRET ?? "dev-hub-secret",
+      baseUrl: process.env.APP_BASE_URL ?? "http://localhost",
     });
     if (si) return si;
   }

@@ -26,6 +26,8 @@ export interface ServiceInfo {
   version?: string;
   metrics: Metric[];
   generatedAt: string;
+  /** O48 v2 favicon-projection: HUB が一覧表示に使う絶対 URL（公開静的アセット、PII 非含）。 */
+  iconUrl?: string;
 }
 
 const MAU_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
@@ -75,10 +77,16 @@ export async function collectServiceInfo(
     now?: Date;
     errorsLast24h?: number;
     version?: string;
+    /** 絶対 URL 算出の基点（例 https://naze-bako.givers.work）。未指定なら iconUrl 非露出。 */
+    baseUrl?: string;
   } = {},
 ): Promise<ServiceInfo> {
   const now = opts.now ?? new Date();
   const generatedAt = now.toISOString();
+  // O48 v2: favicon の公開絶対 URL（baseUrl 指定時のみ）。静的アセットなので集計成否に依存しない。
+  const iconUrl = opts.baseUrl
+    ? `${opts.baseUrl.replace(/\/$/, "")}/favicon.svg`
+    : undefined;
   try {
     const since24h = new Date(now.getTime() - DAY_MS);
     const since30d = new Date(now.getTime() - MAU_WINDOW_MS);
@@ -125,6 +133,7 @@ export async function collectServiceInfo(
       ...(opts.version ? { version: opts.version } : {}),
       metrics,
       generatedAt,
+      ...(iconUrl ? { iconUrl } : {}),
     };
   } catch {
     // 集計失敗は degraded で返す（200、HUB が判定）。秘密/PII は一切含めない。
@@ -135,6 +144,7 @@ export async function collectServiceInfo(
       ...(opts.version ? { version: opts.version } : {}),
       metrics: [],
       generatedAt,
+      ...(iconUrl ? { iconUrl } : {}),
     };
   }
 }
