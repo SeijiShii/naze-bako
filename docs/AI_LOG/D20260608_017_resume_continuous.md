@@ -24,3 +24,9 @@
   chosen: /flow:revise _shared/service-info (O48 v2 iconUrl retrofit)
   chosen_type: auto-recommended
   context: 優先度=§3.0c drift(High), 結果=revise_003 設計完了, 完了状態=完了
+
+- id: D20260608-017-3
+  question: 反復3 auto-pick (P4.2 Fix/Revise-impl gate)
+  chosen: /flow:tdd _shared/service-info 003
+  chosen_type: auto-recommended
+  context: 優先度=P4.2, 結果=iconUrl 実装 GREEN(194 tests), 完了状態=完了
