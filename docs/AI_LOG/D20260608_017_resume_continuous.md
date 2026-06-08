@@ -18,3 +18,9 @@
   chosen: /flow:audit --scope=full
   chosen_type: auto-recommended
   context: 優先度=§3.0c, 結果=High1(O48 iconUrl drift)+Medium1(env-coverage), 完了状態=完了
+
+- id: D20260608-017-2
+  question: 反復2 auto-pick (§3.0c drift シューティング High)
+  chosen: /flow:revise _shared/service-info (O48 v2 iconUrl retrofit)
+  chosen_type: auto-recommended
+  context: 優先度=§3.0c drift(High), 結果=revise_003 設計完了, 完了状態=完了
