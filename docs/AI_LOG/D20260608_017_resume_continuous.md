@@ -1,0 +1,20 @@
+# AI_LOG — /flow:auto continuous
+
+**実行日時**: 2026-06-08 (JST)
+**コマンド**: /flow:auto (continuous loop)
+**状態**: 進行中
+
+## 照合結果サマリ
+- Phase: 5 (公開後運用)。本番 live = naze-bako.givers.work
+- P1 SEC: open Critical/High なし (SEC-001〜004 = accepted-as-requirement)
+- P2 中断: なし (直近 session 全て 完了)
+- 未デプロイ: 10 commits (a70ccb6..HEAD)。billing webhook fix + service-info revenue metric
+- AUDIT 鮮度: 最新 AUDIT_20260530_1917 ≠ HEAD a301bec → §3.0c release-pre 必須監査 fires
+
+## 反復ログ
+
+- id: D20260608-017-1
+  question: 反復1 auto-pick (§3.0c release-pre 必須監査)
+  chosen: /flow:audit --scope=full
+  chosen_type: auto-recommended
+  context: 優先度=§3.0c, 結果=High1(O48 iconUrl drift)+Medium1(env-coverage), 完了状態=完了
