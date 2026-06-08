@@ -70,10 +70,10 @@
 ## 5. 現在地カーソル
 
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
-- 現在フェーズ: **Phase 5 (公開後運用)** — **2 回目本番デプロイ完了(2026-05-31、最新 HEAD a70ccb6、~40 commits 反映)**。**カスタムドメイン `https://naze-bako.givers.work` 稼働(CNAME→cname.vercel-dns.com + SSL Valid)**。スモーク全 green(frontend 200 / 認証ゲート 401 / O22 ゲスト→authed 200 / O48 service-info 401・200 / billing 500=Stripe 未活性)。以降は claim/fix/revise の改修循環フェーズ
-- 進行中ターゲット: なし（release 工程ほぼ完了、残=実機目視 + Stripe 活性化 + promote 告知）
-- 最終更新セッション: D20260530_009_release_nazebako（ドメイン設定 + Stripe live FILL + HUB secret + 2回目デプロイ + スモーク）
-- 最終更新時刻: 2026-05-31
+- 現在フェーズ: **Phase 5 (公開後運用)** — **3 回目本番デプロイ完了(2026-06-08、dpl_5gJX8、billing webhook fix + ServiceHUB 収益メトリクス + O48 v2 iconUrl 反映)**。**カスタムドメイン `https://naze-bako.givers.work` 稼働**。スモーク全 green(frontend 200 / favicon 200 svg / 認証ゲート 401 / O22 ゲスト→authed 200(JWT) / O48 service-info 401→200 **+ iconUrl=https://naze-bako.givers.work/favicon.svg** + revenue_total_yen/revenue_count / stripe webhook 400 fail-safe=raw-body fix)。以降は claim/fix/revise の改修循環フェーズ
+- 進行中ターゲット: なし（release 工程完了、残=実機目視 + Stripe 活性化 + dev-only deps 任意アップグレード）
+- 最終更新セッション: D20260608_022_release_nazebako（/flow:auto 連続: audit→revise(iconUrl)→tdd→secure→release 3回目デプロイ）
+- 最終更新時刻: 2026-06-08
 - 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインシステム, Phase 2 機能設計, Phase 3 実装(unit+E2E+視覚), **Phase 4 公開準備(audit/secure/法務/本番配線)**, **Phase 4 初回本番デプロイ**]
   - 初期構築: 全 12 対象 unit(122 tests)+ E2E gate(8 本 33 チェック)+ 視覚レビュー green + 本番配線(route-api 共有/実アダプタ/api ハンドラ/vercel.json)+ O37 CI/dependabot。初回 prod デプロイ + O22 ゲスト認証 + neon-http tx degrade で本番ハッピーパス通過
   - **Phase 5 post-launch 改修波 (2026-05-29〜30、すべて landed)**:
@@ -89,9 +89,10 @@
   2. **Stripe 本番アカウント活性化（外部・数日中、人間）**: 活性化すれば課金が点灯（再デプロイ不要）。活性化後に実 ¥100 疎通 1 回確認（B-4）推奨
   3. ~~特商法~~ → **確定済（079b837、デプロイ反映済）**
   4. ~~O48 service-info / HUB_SERVICE_INFO_SECRET~~ → **完了（retrofit 09eadc1 + 本番 env 設定 + 検証 200）**
-  5. ~~再デプロイ~~ → **完了（2026-05-31、最新 HEAD、スモーク全 green）**
-  6. **promote 告知文生成（Class A、告知 URL=`https://naze-bako.givers.work`）** → 生成して docs/marketing/ 保存、投稿は人間（Stripe 活性化後が望ましい）
-- **鮮度（release-pre 必須監査 2026-05-30 通過、CF-20260528-009）**: **AUDIT_20260530_1917（full、C/H/M/L 0、現 HEAD、O48 シューティング後 clean）** + service-info 901 SECURITY_REVIEW（C/H 0）+ SECURITY_DEPS_20260530（本番出荷物 CVE 0、deps 不変）。audit+secure 両者 fresh → P4.7 Release gate 進行可
+  5. ~~再デプロイ~~ → **完了（2026-06-08、3 回目、billing fix+revenue+iconUrl、スモーク全 green）**
+  6. **promote 告知文生成** → 済（D20260531_010_promote、告知 URL=`https://naze-bako.givers.work`、docs/marketing/）。URL 不変のため再生成不要
+  7. **dev-only deps CVE（vitest 4.x major / @vercel toolchain）** → 任意 tracked follow-up（本番出荷物に CVE 0、SECURITY_DEPS_20260608。--force は破壊的でテスト/ビルド毀損リスク、リリース外で意図アップグレード）
+- **鮮度（release-pre 必須監査 2026-06-08 通過、CF-20260528-009）**: **AUDIT_20260608_1412（full）→ drift シュート（O48 v2 iconUrl 実装 d82123f + env-coverage 39c19f0）→ SECURITY_DEPS_20260608（本番 dep CVE 0、dev-only は非ブロッカー）**。audit+secure 両者 fresh + drift シュート済 + デプロイ反映済 → P5 達成
 - セキュリティ: SEC-001〜004 実装済(unit)。SEC-003 Sentry beforeSend / SEC-004 Upstash アダプタは release 配線
 - 各 feature の未決論点: concept §8 論点-001〜005 resolved/partial、006〜009 accepted-as-requirement。論点-003(特商法販売者情報)=**確定済(2026-05-30)**。release 待ち=論点-AUTH-004(連携解除時 Clerk 本体破棄)
 <!-- AUTO-GENERATED:END scenario-cursor -->
