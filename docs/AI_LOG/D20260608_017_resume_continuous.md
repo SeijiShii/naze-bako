@@ -42,3 +42,9 @@
   chosen: /flow:release (未デプロイ commit の本番再デプロイ)
   chosen_type: auto-recommended
   context: audit/secure fresh + drift shot, 194 tests green。残=Class B 再デプロイ(billing fix+revenue+iconUrl)。deploy-prod.sh は working-tree デプロイ(branch非依存)。Class B 境界で 1-decision pause
+
+- id: D20260608-017-5b
+  question: 反復5 結果 (P4.7 Release gate)
+  chosen: 本番デプロイ完了 + smoke green
+  chosen_type: explicit-choice
+  context: 3 回目本番デプロイ dpl_5gJX8... READY。billing fix+revenue+iconUrl live 反映。O48 v2 iconUrl 本番疎通確認。9 commits 解消
