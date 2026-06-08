@@ -30,3 +30,9 @@
   chosen: /flow:tdd _shared/service-info 003
   chosen_type: auto-recommended
   context: 優先度=P4.2, 結果=iconUrl 実装 GREEN(194 tests), 完了状態=完了
+
+- id: D20260608-017-4
+  question: 反復4 auto-pick (§3.0c release-pre 必須監査 secure)
+  chosen: /flow:secure (--phase=all)
+  chosen_type: auto-recommended
+  context: 本番 dep critical/high=0(クリーン), dev-only CVE は非ブロッカー, L1 新規 finding なし。release-pre 監査 fresh 達成
