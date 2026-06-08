@@ -36,3 +36,9 @@
   chosen: /flow:secure (--phase=all)
   chosen_type: auto-recommended
   context: 本番 dep critical/high=0(クリーン), dev-only CVE は非ブロッカー, L1 新規 finding なし。release-pre 監査 fresh 達成
+
+- id: D20260608-017-5
+  question: 反復5 auto-pick (P4.7 Release gate — no-key/Class-A 枯渇)
+  chosen: /flow:release (未デプロイ commit の本番再デプロイ)
+  chosen_type: auto-recommended
+  context: audit/secure fresh + drift shot, 194 tests green。残=Class B 再デプロイ(billing fix+revenue+iconUrl)。deploy-prod.sh は working-tree デプロイ(branch非依存)。Class B 境界で 1-decision pause
