@@ -48,3 +48,15 @@
   chosen: 本番デプロイ完了 + smoke green
   chosen_type: explicit-choice
   context: 3 回目本番デプロイ dpl_5gJX8... READY。billing fix+revenue+iconUrl live 反映。O48 v2 iconUrl 本番疎通確認。9 commits 解消
+
+- id: D20260608-017-6
+  question: 反復6 P5 完了判定 (§4.5.1#0 no-key/Class-A 枯渇 + stop 条件1)
+  chosen: 完了（停止）
+  chosen_type: auto-recommended
+  context: |
+    audit fresh(drift シュート済)+secure fresh+デプロイ反映+smoke green。
+    P4.2 で 6 subfolder flagged だが全て false positive（実装+デプロイ済、101 report のみ subfolder 未生成=既存 bookkeeping gap）。
+    残=Class C/人間(実機マルチデバイス目視 / Stripe 活性化) + dev-only deps の破壊的 major アップグレード(tracked follow-up)。
+    no-key/Class-A 枯渇 + P4.7 通過(live keys) + P4.8 済(URL 不変) + 鮮度 fresh → stop 条件1 (シナリオ完了)
+
+## 状態: 完了
