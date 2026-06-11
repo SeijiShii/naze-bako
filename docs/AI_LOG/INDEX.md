@@ -1,8 +1,8 @@
 # AI_LOG インデックス — naze-bako (なんで?の貯金箱)
 
-**最終更新**: 2026-05-27
-**総セッション数**: 44（完了 42 + D20260527_003 /flow:auto ルーター + D20260527_043 本 /flow:auto 進行中。最新完了 D044 audit。下表は完了分・decision_id 索引 backfill は次回 standard 監査時）
-**総 decision 数**: 187
+**最終更新**: 2026-06-12
+**総セッション数**: 44+（D20260530_010〜D20260612_023 の下表 backfill は次回 standard 監査時。最新セッション = D20260612_023 claim _shared/billing）
+**総 decision 数**: 187+（D20260612-001〜007 を含む後続分は backfill 待ち）
 
 > このフォルダは AI 主導の自走 / 後追いトレースを目的とする詳細ログ。
 > セッションごとに 1 ファイル、append-only、過去ファイルは削除・編集禁止。
@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260612_023_claim__shared_billing_C20260612-001.md](./D20260612_023_claim__shared_billing_C20260612-001.md) | 2026-06-12 | /flow:claim | _shared/billing C20260612-001 (webhook 400 = 無関係イベント畳み込みバグ判定 → fix 分岐) | D20260612-001〜007 | 完了 |
 | [D20260530_009_release_nazebako.md](./D20260530_009_release_nazebako.md) | 2026-05-30 | /flow:release | live判定(Clerk live/Stripe未設定) + account-linking Phase4 keyed配線 | D20260530-026〜029 | 進行中 |
 | [D20260530_008_secure_product-wide.md](./D20260530_008_secure_product-wide.md) | 2026-05-30 | /flow:secure | release-pre(deps 本番0/dev18 accepted・新 endpoint L1 準拠) | D20260530-023〜025 | 完了 |
 | [D20260530_007_audit_full.md](./D20260530_007_audit_full.md) | 2026-05-30 | /flow:audit | full(release-pre 必須監査、全 clean C/H/M/L 0) | D20260530-020〜022 | 完了 |
