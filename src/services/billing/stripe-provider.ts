@@ -4,7 +4,7 @@ import Stripe from "stripe";
 import type {
   CheckoutRequest,
   PaymentProvider,
-  WebhookEvent,
+  WebhookVerifyResult,
 } from "./payment-provider";
 import type { PurchaseKind } from "./prices";
 
@@ -50,8 +50,9 @@ export class StripeProvider implements PaymentProvider {
   verifyWebhook(
     rawBody: string,
     signature: string | undefined,
-  ): WebhookEvent | null {
-    if (!signature || !this.webhookSecret) return null;
+  ): WebhookVerifyResult {
+    if (!signature || !this.webhookSecret)
+      return { status: "invalid_signature" };
     let event: Stripe.Event;
     try {
       event = this.client.webhooks.constructEvent(
@@ -60,23 +61,29 @@ export class StripeProvider implements PaymentProvider {
         this.webhookSecret,
       );
     } catch {
-      return null; // 署名不正
+      return { status: "invalid_signature" }; // 署名不正のみ 400
     }
-    if (event.type !== "checkout.session.completed") return null;
+    // 以降は署名 valid。自サービス対象外は irrelevant (200 ack) として弾く。
+    // 同一 Stripe アカウントの他サービスのイベントもここに届くため、署名不正と混同しない。
+    if (event.type !== "checkout.session.completed")
+      return { status: "irrelevant" };
     const session = event.data.object as Stripe.Checkout.Session;
     const kind = session.metadata?.kind as PurchaseKind | undefined;
-    if (kind !== "ai_credit" && kind !== "pdf") return null;
+    if (kind !== "ai_credit" && kind !== "pdf") return { status: "irrelevant" }; // 他サービスの Checkout / 廃止済 kind
     const userId = session.metadata?.userId ? session.metadata.userId : null;
     const stripePaymentId =
       typeof session.payment_intent === "string"
         ? session.payment_intent
         : session.id;
     return {
-      type: "checkout.completed",
-      kind,
-      stripePaymentId,
-      userId,
-      amount: session.amount_total ?? 0,
+      status: "ok",
+      event: {
+        type: "checkout.completed",
+        kind,
+        stripePaymentId,
+        userId,
+        amount: session.amount_total ?? 0,
+      },
     };
   }
 }

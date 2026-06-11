@@ -20,8 +20,11 @@ export async function handleWebhook(
   rawBody: string,
   signature: string | undefined,
 ): Promise<{ handled: boolean; kind?: string }> {
-  const event = provider.verifyWebhook(rawBody, signature);
-  if (!event) throw new WebhookSignatureError();
+  const result = provider.verifyWebhook(rawBody, signature);
+  if (result.status === "invalid_signature") throw new WebhookSignatureError();
+  // 署名 valid だが自サービス無関係（他 event type / 他サービスの Checkout）は 200 ack。
+  if (result.status === "irrelevant") return { handled: false };
+  const event = result.event;
 
   const d = db as unknown as { insert: (t: unknown) => any }; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -51,6 +54,6 @@ export async function handleWebhook(
     return { handled: true, kind: "pdf" };
   }
 
-  // 未知 kind は無視（donation 廃止後）。
+  // 防御的フォールバック。未知 kind は provider が irrelevant で弾くため通常到達しない。
   return { handled: false, kind: event.kind };
 }

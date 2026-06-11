@@ -38,7 +38,7 @@ const stubPayment: PaymentProvider = {
     };
   },
   verifyWebhook() {
-    return null;
+    return { status: "irrelevant" as const }; // dev では webhook 未使用（署名不正ではなく無関係扱い）
   },
 };
 

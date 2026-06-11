@@ -20,7 +20,7 @@ const payment: PaymentProvider = {
     checkoutUrl: "https://stripe.test/cs_1",
     sessionId: "cs_1",
   })),
-  verifyWebhook: () => null,
+  verifyWebhook: () => ({ status: "invalid_signature" as const }),
 };
 
 async function deps(isVerified: boolean): Promise<{ d: RouteDeps; db: DB }> {

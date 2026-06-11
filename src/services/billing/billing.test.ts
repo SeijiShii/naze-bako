@@ -6,7 +6,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { DB } from "@/db/client";
 import { pdfPurchases, users } from "@/db/schema";
 import { createCheckout } from "./checkout";
-import type { PaymentProvider, WebhookEvent } from "./payment-provider";
+import type {
+  PaymentProvider,
+  WebhookEvent,
+  WebhookVerifyResult,
+} from "./payment-provider";
 import {
   consumeForInvestigation,
   getQuota,
@@ -28,14 +32,16 @@ beforeEach(async () => {
     .values({ id: U, clerkUserId: "c_u", isVerified: true });
 });
 
-const provider = (event: WebhookEvent | null): PaymentProvider => ({
+// verifyWebhook の結果を固定で返す mock。checkout テストでは verifyWebhook 未使用。
+const mkProvider = (result: WebhookVerifyResult): PaymentProvider => ({
   createCheckout: vi.fn(async () => ({
     checkoutUrl: "https://stripe.test/cs_1",
     sessionId: "cs_1",
   })),
-  verifyWebhook: (_raw, sig) =>
-    sig === "bad" || sig === undefined ? null : event,
+  verifyWebhook: () => result,
 });
+const okProvider = (event: WebhookEvent): PaymentProvider =>
+  mkProvider({ status: "ok", event });
 
 describe("quota: 消費順 無料枠→クレジット (R3, 超過売りなし)", () => {
   it("検証済は月20の無料枠を消費", async () => {
@@ -71,7 +77,12 @@ describe("quota: 消費順 無料枠→クレジット (R3, 超過売りなし)"
 describe("webhook: 署名検証 + 冪等", () => {
   it("署名不正は 400", async () => {
     await expect(
-      handleWebhook(db, provider(null), "{}", "bad"),
+      handleWebhook(
+        db,
+        mkProvider({ status: "invalid_signature" }),
+        "{}",
+        "bad",
+      ),
     ).rejects.toBeInstanceOf(WebhookSignatureError);
   });
 
@@ -83,8 +94,8 @@ describe("webhook: 署名検証 + 冪等", () => {
       userId: U,
       amount: 100,
     };
-    await handleWebhook(db, provider(ev), "{}", "ok");
-    await handleWebhook(db, provider(ev), "{}", "ok"); // 二重
+    await handleWebhook(db, okProvider(ev), "{}", "ok");
+    await handleWebhook(db, okProvider(ev), "{}", "ok"); // 二重
     const { creditsRepo } = await import("@/db/repositories/credits");
     expect(await creditsRepo(db).remainingTotal(U)).toBe(10); // 二重付与されない
   });
@@ -97,8 +108,8 @@ describe("webhook: 署名検証 + 冪等", () => {
       userId: U,
       amount: 100,
     };
-    await handleWebhook(db, provider(ev), "{}", "ok");
-    await handleWebhook(db, provider(ev), "{}", "ok");
+    await handleWebhook(db, okProvider(ev), "{}", "ok");
+    await handleWebhook(db, okProvider(ev), "{}", "ok");
     const d = db as unknown as { select: (...a: unknown[]) => any }; // eslint-disable-line @typescript-eslint/no-explicit-any
     const rows = await d
       .select()
@@ -107,29 +118,29 @@ describe("webhook: 署名検証 + 冪等", () => {
     expect(rows).toHaveLength(1);
   });
 
-  it("未知 kind は無視（donation 廃止後）", async () => {
-    const ev = {
-      type: "checkout.completed",
-      kind: "donation",
-      stripePaymentId: "pi_d",
-      userId: null,
-      amount: 100,
-    } as unknown as WebhookEvent;
-    const res = await handleWebhook(db, provider(ev), "{}", "ok");
+  it("無関係イベント(署名 valid・対象外)は 200 ack = handled:false", async () => {
+    // 対象外 event type / 他サービスの Checkout / 廃止済 kind は provider が irrelevant を返す
+    const res = await handleWebhook(
+      db,
+      mkProvider({ status: "irrelevant" }),
+      "{}",
+      "ok",
+    );
     expect(res.handled).toBe(false);
   });
 });
 
 describe("checkout", () => {
   it("ai_credit/pdf は userId 必須、付与で成功", async () => {
+    const p = mkProvider({ status: "invalid_signature" }); // verifyWebhook 未使用
     await expect(
-      createCheckout(provider(null), {
+      createCheckout(p, {
         kind: "ai_credit",
         successUrl: "s",
         cancelUrl: "c",
       }),
     ).rejects.toThrow();
-    const r = await createCheckout(provider(null), {
+    const r = await createCheckout(p, {
       kind: "pdf",
       userId: "u1",
       successUrl: "s",

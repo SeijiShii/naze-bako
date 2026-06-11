@@ -21,7 +21,7 @@ const metric = (metrics: Metric[], key: string): number | undefined =>
 
 const provider = (event: WebhookEvent): PaymentProvider => ({
   createCheckout: vi.fn(),
-  verifyWebhook: () => event,
+  verifyWebhook: () => ({ status: "ok", event }),
 });
 
 let db: DB;
