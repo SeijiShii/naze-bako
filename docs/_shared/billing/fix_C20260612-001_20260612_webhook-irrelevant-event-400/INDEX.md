@@ -3,7 +3,7 @@
 **issue / slug**: C20260612-001 (webhook-irrelevant-event-400)
 **重大度**: high
 **実施日**: 2026-06-12
-**状態**: 修正計画済 (実装は /flow:tdd)
+**状態**: 実装完了 (2026-06-12, 205/205 green) → /flow:secure 推奨
 
 <!-- auto-generated-start -->
 
@@ -15,6 +15,8 @@
 | 002 | [002_FIX_PLAN.md](./002_FIX_PLAN.md) | 修正計画 (discriminated union 3 状態化) | 2026-06-12 |
 | 003 | [003_REGRESSION_TEST.md](./003_REGRESSION_TEST.md) | リグレッションテスト計画 (RT-01〜14) | 2026-06-12 |
 | 004 | [004_POSTMORTEM.md](./004_POSTMORTEM.md) | Postmortem (severity=high 必須) | 2026-06-12 |
+| 101 | [101_FIX_IMPL_REPORT.md](./101_FIX_IMPL_REPORT.md) | 実装レポート | 2026-06-12 |
+| 102 | [102_FIX_UNIT_TEST_REPORT.md](./102_FIX_UNIT_TEST_REPORT.md) | 単体テストレポート (205/205, 100%) | 2026-06-12 |
 
 ## 関連
 - 親 INDEX: `../INDEX.md`
