@@ -24,7 +24,7 @@ Stripe 単発(AI買い切り/PDF/投げ銭)・クレジット残管理。P2・�
 | [revise_001_20260529_payment-ux](./revise_001_20260529_payment-ux/) | 改修 | payment-ux | — | 決済 UX 改修 | — |
 | [fix_001_20260607_webhook-rawbody-shouldaddhelpers](./fix_001_20260607_webhook-rawbody-shouldaddhelpers/) | バグ修正 | webhook-rawbody | 実装完了 | Stripe webhook 生 body 喪失（shouldAddHelpers:true 一律）で署名検証必ず失敗→課金 DB 未記録。RAW_BODY_ROUTES で per-route false 化 (CF-20260607-001) | [INDEX](./fix_001_20260607_webhook-rawbody-shouldaddhelpers/INDEX.md) |
 | [claim_C20260612-001_20260612_webhook-400-foreign-event](./claim_C20260612-001_20260612_webhook-400-foreign-event/) | クレーム判定 | C20260612-001 | 判定完了 → fix 分岐 | webhook 400 invalid signature (秘密鍵正)。判定=バグ: verifyWebhook が署名不正と無関係イベント (他サービス Checkout) を同一 null に畳み込み 400。severity=high (エンドポイント自動無効化リスク) | [INDEX](./claim_C20260612-001_20260612_webhook-400-foreign-event/INDEX.md) |
-| [fix_C20260612-001_20260612_webhook-irrelevant-event-400](./fix_C20260612-001_20260612_webhook-irrelevant-event-400/) | バグ修正 | C20260612-001 | 着手 (claim から分岐) | 署名 valid な無関係イベントを 200 ack に分離 (署名不正のみ 400) | — |
+| [fix_C20260612-001_20260612_webhook-irrelevant-event-400](./fix_C20260612-001_20260612_webhook-irrelevant-event-400/) | バグ修正 | C20260612-001 | 修正計画済 (high, Postmortem 有) → tdd | 署名 valid な無関係イベント (同一アカウント他サービスの Checkout) を 400 にしていた。verifyWebhook を discriminated union 3 状態に分離 → 署名不正のみ 400 / 無関係は 200 ack | [INDEX](./fix_C20260612-001_20260612_webhook-irrelevant-event-400/INDEX.md) |
 
 ## 関連
 - 親 concept: `../concept.md` §1.3.2 _shared/billing 行
