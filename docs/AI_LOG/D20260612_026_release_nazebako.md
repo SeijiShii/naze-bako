@@ -44,3 +44,18 @@ metrics:
 
 ## Decisions
 （上記サマリ参照。実キー値は不記録、prefix 判定のみ。デプロイ=Class B はユーザーの prod-direct 選択で承認済み）
+
+- id: D20260612-025
+  timestamp: 2026-06-12T00:00:00+09:00
+  command: /flow:release (command-feedback)
+  phase: command-feedback-loop §0.5 / §2.5
+  question: webhook 署名 valid 無関係イベント 4xx バグの flow スイート水平展開
+  chosen: perspectives O64 新設 + release §3.4 #3.6 ④ 追加 + inbox CF-20260612-001 applied
+  chosen_type: command-feedback
+  context: |
+    seiji [flow]「同じ問題が bousai-bag でも起きている。他のサービスでも起きるだろう。水平展開して」。
+    triage=(c): naze-bako は fix C20260612-001 で対応済 (a)、flow ギャップ (b/c) = この webhook 契約
+    バグを検出/予防する観点が無かった。§2.5 cross-service 要件として perspectives O64 (require=有償 +
+    detect/required_signals OR-set) を新設 → audit #4 が全 PJ の未配線を検出。release smoke にも反映。
+    flow-suite commits: 221b187 / 8459fbf (O64) / 5f753ce (release #3.6) / 0b8469f (inbox)。
+    follow-up: bousai-bag-checker は実バグが残存 → 別 repo で /flow:fix (a ルート)。
