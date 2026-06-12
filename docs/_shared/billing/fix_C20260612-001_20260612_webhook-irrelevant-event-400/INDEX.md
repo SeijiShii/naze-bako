@@ -3,7 +3,7 @@
 **issue / slug**: C20260612-001 (webhook-irrelevant-event-400)
 **重大度**: high
 **実施日**: 2026-06-12
-**状態**: 実装完了 (2026-06-12, 205/205 green) → /flow:secure 推奨
+**状態**: 本番反映済 (2026-06-12, dpl_22oNgUr5zRkBCFaffJV4WHoNEZfu, smoke green)。Stripe dashboard test resend→200 確認のみ user 手番に残
 
 <!-- auto-generated-start -->
 
