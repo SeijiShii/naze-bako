@@ -14,6 +14,8 @@
 - [`./SPEC_REVIEW_20260527.md`](./SPEC_REVIEW_20260527.md) — 設計レビュー（全体・統合整合、`/flow:spec-review`。R1-R4 反映済）
 - [`./SECURITY_DEPS_20260527.md`](./SECURITY_DEPS_20260527.md) — 依存脆弱性スキャン（`/flow:secure --phase=deps`。High×1 修正済 / Moderate×9 dev-only）
 - [`./design/design-system.md`](./design/design-system.md) — デザインシステム SoT（藍×蜂蜜×生成り、`/flow:design`）
+- [`./AUDIT_20260617_1528.md`](./AUDIT_20260617_1528.md) — 整合性監査（full、webhook fix live 後の鮮度再監査。Critical 0 / High 2+O56・O48 summary v3 + O62 backlink drift / Medium 3。O22 churn・O64 は PASS）
+- [`./AUDIT_20260608_1412.md`](./AUDIT_20260608_1412.md) — 整合性監査（full、release-pre。O48 iconUrl v2 drift High 1 → revise_003 解消）
 - [`./AUDIT_20260527_1551.md`](./AUDIT_20260527_1551.md) — 整合性監査（full、本番配線 landed 後の鮮度再監査。Critical/High/Medium 0、Low 1 reconcile 済）
 - [`./AUDIT_20260527_1446.md`](./AUDIT_20260527_1446.md) — 整合性監査（full、Release gate 直前。Critical/High 0）
 
