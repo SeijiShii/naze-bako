@@ -14,6 +14,7 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260618_031_secure_deps.md](./D20260618_031_secure_deps.md) | 2026-06-18 | /flow:secure | deps release-pre (本番出荷物 CVE 0 / dev-only 21 非ブロッカー、lockfile 2026-05-27 以降不変) | D20260618-031-01〜04 | 完了 |
 | [D20260618_030_audit_full.md](./D20260618_030_audit_full.md) | 2026-06-18 | /flow:audit | full release-pre 必須監査 (HEAD=31370ee、C0/H1=O56 PWA concept判断のみ・code-actionable 0、HT-006/007 解消確認、env-coverage reconciled) | D20260618-030-01〜06 | 完了 |
 | [D20260618_029_resume_continuous.md](./D20260618_029_resume_continuous.md) | 2026-06-18 | /flow:auto | unscoped continuous (release gate 駆動: audit→secure→release) | — | 進行中 |
 | [D20260618_028_resume_continuous.md](./D20260618_028_resume_continuous.md) | 2026-06-18 | /flow:auto | hub A1 scoped (HT-006 O48 v3 summary + HT-007 O62 back-link 実装、207 green、commit 322e6b5) | — | 完了 |
