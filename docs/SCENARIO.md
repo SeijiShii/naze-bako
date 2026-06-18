@@ -72,8 +72,8 @@
 <!-- AUTO-GENERATED:BEGIN scenario-cursor -->
 - 現在フェーズ: **Phase 5 (公開後運用)** — **5 回目本番デプロイ完了(2026-06-18、dpl_28MfZmH5y3、O48 service-info v3 summary + O62 showcase back-link 反映)**。**カスタムドメイン `https://naze-bako.givers.work` 稼働**。スモーク全 green(frontend 200 / O48 service-info 401 gate / O22 ゲスト authed 200 / 配信 bundle に givers.work+「ほかのアプリ」back-link = O62 live)。以降は claim/fix/revise の改修循環フェーズ
   - 履歴: 3回目(2026-06-08, dpl_5gJX8, billing webhook fix + 収益メトリクス + O48 v2 iconUrl) → 4回目(2026-06-12, 6a46757, webhook fix C20260612-001 3状態化) → **5回目(2026-06-18, dpl_28MfZmH5y3, O48 v3 summary + O62 back-link)**
-- 進行中ターゲット: なし（release 工程完了、残=Stripe 活性化 + O56 PWA 方針(concept判断) + dev-only deps 任意アップグレード）
-- 最終更新セッション: D20260618_032_release_nazebako（/flow:auto 連続: audit(full)→secure(deps)→release 5回目デプロイ）
+- 進行中ターゲット: なし（release 工程完了 + **Stripe 本番アカウント活性化済み = billing live・課金パス本番稼働**。残=O56 PWA 方針(concept判断) + dev-only deps 任意アップグレードのみ）
+- 最終更新セッション: D20260618_034_scenario_update（/flow:auto 連続: Stripe 活性化済みを受けた §5 reconcile）
 - 最終更新時刻: 2026-06-18
 - 完了フェーズ: [Phase 1 概念設計, Phase 1.5 デザインシステム, Phase 2 機能設計, Phase 3 実装(unit+E2E+視覚), **Phase 4 公開準備(audit/secure/法務/本番配線)**, **Phase 4 初回本番デプロイ**]
   - 初期構築: 全 12 対象 unit(122 tests)+ E2E gate(8 本 33 チェック)+ 視覚レビュー green + 本番配線(route-api 共有/実アダプタ/api ハンドラ/vercel.json)+ O37 CI/dependabot。初回 prod デプロイ + O22 ゲスト認証 + neon-http tx degrade で本番ハッピーパス通過
@@ -84,10 +84,10 @@
     - _shared/auth self-service-delete: セルフサービス全データ削除(消去権) + プラポリ是正（revise_001）
     - **_shared/auth account-linking（revise_002、本波の最新）**: 連携解除＝全削除 service / link R5 unique衝突ガード / POST /api/auth/link(SEC-001) / 連携・サインアウト・連携解除 UI + App 配線シーム。**unit(新規18, 全170 green)+ E2E(8/8, keyless mock account)** 完了
   - 鮮度: AUDIT_20260530_0940（standard）= Critical/High 0、検出は本 §5 の鮮度ドリフト 1 のみ（本更新で解消）。require 観点 O22/O48/O56/legal/SEC 実装済
-- **live 化判定（2026-05-31 /flow:release、CF-20260528-011）**: 本番 prod env 11 keys 同期済 — **Clerk live**（`sk_live_*`/`pk_live_*`）+ **Stripe live キー配置・同期済**（`STRIPE_SECRET_KEY=sk_live_*` len107 / `STRIPE_WEBHOOK_SECRET=whsec_*` len38、webhook=`https://naze-bako.givers.work/api/webhooks/stripe`）+ **`HUB_SERVICE_INFO_SECRET`（旧 SERVICE_INFO_TOKEN 値流用、本番検証 200）** + DATABASE_URL/OPENAI/GUEST_TOKEN_SECRET。**⚠️ Stripe 本番アカウントは未活性（数日中に活性化見込み）= 課金パスのみ本番 500。活性化で課金点灯・再デプロイ不要**（live キーは活性化後も同一）。
+- **live 化判定（2026-05-31 /flow:release、CF-20260528-011）**: 本番 prod env 11 keys 同期済 — **Clerk live**（`sk_live_*`/`pk_live_*`）+ **Stripe live キー配置・同期済**（`STRIPE_SECRET_KEY=sk_live_*` len107 / `STRIPE_WEBHOOK_SECRET=whsec_*` len38、webhook=`https://naze-bako.givers.work/api/webhooks/stripe`）+ **`HUB_SERVICE_INFO_SECRET`（旧 SERVICE_INFO_TOKEN 値流用、本番検証 200）** + DATABASE_URL/OPENAI/GUEST_TOKEN_SECRET。**✅ Stripe 本番アカウント活性化済み（2026-06-18 確認、導通済み）= 課金パス本番稼働・billing live**（live キーは活性化前後で同一、再デプロイ不要だった）。これにより CF-20260608-005 の最後の P5 ブロッカー（billing dormant）解消 = billing live を含めた完全 P5 達成。
 - **残作業**:
   1. ~~account-linking Phase 4 実 Clerk 配線~~ → **完了（コード 333a843 + verified クレーム 40e183b + 本番デプロイ反映済）**。残: **③ 実機マルチデバイス引き継ぎ/連携解除目視（004 §4 E2E-LINK-2、人間）**
-  2. **Stripe 本番アカウント活性化（外部・数日中、人間）**: 活性化すれば課金が点灯（再デプロイ不要）。活性化後に実 ¥100 疎通 1 回確認（B-4）推奨
+  2. ~~Stripe 本番アカウント活性化~~ → **完了（2026-06-18、導通済み = billing live、課金パス本番稼働、再デプロイ不要だった）**。任意: 実 ¥100 疎通 1 回確認（B-4、未実施なら推奨）
   3. ~~特商法~~ → **確定済（079b837、デプロイ反映済）**
   4. ~~O48 service-info / HUB_SERVICE_INFO_SECRET~~ → **完了（retrofit 09eadc1 + 本番 env 設定 + 検証 200）**
   5. ~~再デプロイ~~ → **完了（2026-06-08、3 回目、billing fix+revenue+iconUrl、スモーク全 green）**
@@ -106,3 +106,4 @@
 - 2026-05-27: /flow:feature 連続設計モードで全 12 対象(横断7+機能5)の設計 4 文書を生成 → Phase 2 完了、カーソルを Phase 3 へ前進
 - 2026-05-27: /flow:tdd 連続実装で全 12 対象 unit 完了(122 tests)+ secure deps(drizzle High 修正)+ audit light(drift reconcile)→ §5 を Phase 3 unit 完了へ更新
 - 2026-05-30: /flow:scenario --update で §5 を **Phase 5 公開後運用** へ reconcile（AUDIT_20260530_0940 検出の鮮度ドリフトをシュート）。初回本番デプロイ済 + post-launch 改修波(payment-ux/investigate×4/feedback/self-service-delete/account-linking)を反映。account-linking は unit+E2E green、Phase4 実 Clerk 配線 + 特商法販売者情報 + live キー確認が release 残作業（decision_id=D20260530-019）
+- 2026-06-18: /flow:scenario --update で §5 を reconcile（/flow:auto から dispatch）。**Stripe 本番アカウント活性化済み = billing live・課金パス本番稼働**を反映（ユーザー報告「STRIPE導通済み」）。これにより CF-20260608-005 最後の P5 ブロッカー（billing dormant）解消 = billing live を含めた完全 P5 達成。残=O56 PWA 方針(Class C) + dev-only deps 任意アップグレードのみ（decision_id=D20260618-034）
