@@ -34,13 +34,24 @@ beforeEach(async () => {
 });
 
 describe("collectServiceInfo (現契約 schema + 集計)", () => {
-  it("schemaVersion/service/metrics[] 形式を返す", async () => {
+  it("schemaVersion(v3)/service/metrics[] 形式を返す", async () => {
     const info = await collectServiceInfo(db, { uptimeSec: 10 });
-    expect(info.schemaVersion).toBe(1);
+    expect(info.schemaVersion).toBe(3); // O48 v3 (summary、2026-06-10 改訂)
     expect(info.service).toBe("nazebako");
     expect(info.status).toBe("ok");
     expect(Array.isArray(info.metrics)).toBe(true);
     expect(info.generatedAt).toMatch(/\dT\d/); // ISO8601
+  });
+
+  it("O48 v3: summary(短文サマリ) を露出する（showcase 一覧表示用）", async () => {
+    const info = await collectServiceInfo(db, { uptimeSec: 10 });
+    expect(typeof info.summary).toBe("string");
+    expect((info.summary ?? "").length).toBeGreaterThan(0);
+    expect((info.summary ?? "").length).toBeLessThanOrEqual(120); // ~120 文字目安
+    // degraded 経路でも summary は静的なので維持される
+    expect(info.summary).toBe(
+      "ふと浮かんだ「なんで?」を1タップで貯めて、落ち着いたら自分やAIと一緒に調べ、「分かったこと」を一言で残す好奇心ノートです。",
+    );
   });
 
   it("既存集計を metrics[] に詰める", async () => {
@@ -61,25 +72,21 @@ describe("collectServiceInfo (現契約 schema + 集計)", () => {
     await io
       .insert(users)
       .values({ id: u, clerkUserId: "x", isVerified: false });
-    await io
-      .insert(questions)
-      .values({
-        id: randomUUID(),
-        userId: u,
-        title: "old",
-        createdAt: new Date("2026-04-01T00:00:00Z"),
-      });
+    await io.insert(questions).values({
+      id: randomUUID(),
+      userId: u,
+      title: "old",
+      createdAt: new Date("2026-04-01T00:00:00Z"),
+    });
     const infoOld = await collectServiceInfo(single, { now });
     expect(metric(infoOld.metrics, "mau")).toBe(0); // 59日前のみ → 非active
 
-    await io
-      .insert(questions)
-      .values({
-        id: randomUUID(),
-        userId: u,
-        title: "recent",
-        createdAt: new Date("2026-05-25T00:00:00Z"),
-      });
+    await io.insert(questions).values({
+      id: randomUUID(),
+      userId: u,
+      title: "recent",
+      createdAt: new Date("2026-05-25T00:00:00Z"),
+    });
     const infoNew = await collectServiceInfo(single, { now });
     expect(metric(infoNew.metrics, "mau")).toBe(1); // 5日前 active → 1
   });
@@ -92,14 +99,12 @@ describe("collectServiceInfo (現契約 schema + 集計)", () => {
     await io
       .insert(users)
       .values({ id: u, clerkUserId: "one", isVerified: true });
-    await io
-      .insert(questions)
-      .values({
-        id: randomUUID(),
-        userId: u,
-        title: "a",
-        createdAt: new Date("2026-05-25T00:00:00Z"),
-      });
+    await io.insert(questions).values({
+      id: randomUUID(),
+      userId: u,
+      title: "a",
+      createdAt: new Date("2026-05-25T00:00:00Z"),
+    });
     const info = await collectServiceInfo(single, { now });
     expect(metric(info.metrics, "mau")).toBe(1);
   });
@@ -158,8 +163,13 @@ describe("handleHubServiceInfo (HUB 共通シークレット認証ルート)", (
       expectedSecret: "s3cret",
     });
     expect(r?.status).toBe(200);
-    const body = r?.body as { schemaVersion: number; metrics: Metric[] };
-    expect(body.schemaVersion).toBe(1);
+    const body = r?.body as {
+      schemaVersion: number;
+      summary?: string;
+      metrics: Metric[];
+    };
+    expect(body.schemaVersion).toBe(3); // O48 v3
+    expect(typeof body.summary).toBe("string"); // v3 summary が handler 経由で流れる
     expect(body.metrics.some((m) => m.key === "mau")).toBe(true);
   });
 

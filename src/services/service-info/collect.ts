@@ -1,6 +1,7 @@
 // service-info 集計（O48）: HUB が pull するアプリ層指標。PII 非含（集計値のみ、SEC-003）。
-// 契約: 現 O48（2026-05-28 [D20528-002]）= { schemaVersion, service, status, version?, metrics[], generatedAt }。
+// 契約: O48 v3（2026-06-10 改訂）= { schemaVersion:3, service, status, summary?, version?, metrics[], generatedAt }。
 // metrics[] にアプリ自己申告指標（MAU 含む）を key/value で並べる。HUB は MAU を service-info 申告値で採用。
+// v3 で summary（showcase 一覧用の短文サマリ）を追加。HUB/showcase は v1/v2（summary 無し）も完全許容。
 import { gte, sql } from "drizzle-orm";
 import type { DB } from "@/db/client";
 import {
@@ -18,17 +19,24 @@ export interface Metric {
   unit?: string;
 }
 
-/** service-hub 連携 service-info 契約（現契約）。 */
+/** service-hub 連携 service-info 契約（O48 v3）。 */
 export interface ServiceInfo {
-  schemaVersion: 1;
+  schemaVersion: 3;
   service: "nazebako";
   status: "ok" | "degraded";
+  /** O48 v3 (2026-06-10, CF-20260610-004): サービスの短文サマリ（1-2 文・~120 字・O38 一般向け）。
+   * showcase (givers.work) のサービス一覧が「名称だけでなく何のサービスか」を表示するため producer が自己申告。 */
+  summary?: string;
   version?: string;
   metrics: Metric[];
   generatedAt: string;
   /** O48 v2 favicon-projection: HUB が一覧表示に使う絶対 URL（公開静的アセット、PII 非含）。 */
   iconUrl?: string;
 }
+
+/** O48 v3 summary: concept §1 主要ユースケースから導出した一般向け短文（技術用語なし、~120 字）。 */
+const SERVICE_SUMMARY =
+  "ふと浮かんだ「なんで?」を1タップで貯めて、落ち着いたら自分やAIと一緒に調べ、「分かったこと」を一言で残す好奇心ノートです。";
 
 const MAU_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -127,9 +135,10 @@ export async function collectServiceInfo(
     ];
 
     return {
-      schemaVersion: 1,
+      schemaVersion: 3,
       service: "nazebako",
       status: "ok",
+      summary: SERVICE_SUMMARY,
       ...(opts.version ? { version: opts.version } : {}),
       metrics,
       generatedAt,
@@ -138,9 +147,10 @@ export async function collectServiceInfo(
   } catch {
     // 集計失敗は degraded で返す（200、HUB が判定）。秘密/PII は一切含めない。
     return {
-      schemaVersion: 1,
+      schemaVersion: 3,
       service: "nazebako",
       status: "degraded",
+      summary: SERVICE_SUMMARY,
       ...(opts.version ? { version: opts.version } : {}),
       metrics: [],
       generatedAt,

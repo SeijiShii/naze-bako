@@ -98,4 +98,12 @@ describe("LegalFooter", () => {
       screen.getByRole("link", { name: "特定商取引法に基づく表記" }),
     ).toBeInTheDocument();
   });
+
+  it("O62: showcase(givers.work) への back-link を出す", () => {
+    render(<LegalFooter />);
+    const link = screen.getByRole("link", { name: "ほかのアプリ" });
+    expect(link).toHaveAttribute("href", "https://givers.work");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+  });
 });
