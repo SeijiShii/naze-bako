@@ -14,6 +14,9 @@
 
 | ファイル | 実行日 | コマンド | 対象 | decision 範囲 | 状態 |
 |---|---|---|---|---|---|
+| [D20260618_030_audit_full.md](./D20260618_030_audit_full.md) | 2026-06-18 | /flow:audit | full release-pre 必須監査 (HEAD=31370ee、C0/H1=O56 PWA concept判断のみ・code-actionable 0、HT-006/007 解消確認、env-coverage reconciled) | D20260618-030-01〜06 | 完了 |
+| [D20260618_029_resume_continuous.md](./D20260618_029_resume_continuous.md) | 2026-06-18 | /flow:auto | unscoped continuous (release gate 駆動: audit→secure→release) | — | 進行中 |
+| [D20260618_028_resume_continuous.md](./D20260618_028_resume_continuous.md) | 2026-06-18 | /flow:auto | hub A1 scoped (HT-006 O48 v3 summary + HT-007 O62 back-link 実装、207 green、commit 322e6b5) | — | 完了 |
 | [D20260617_027_audit_full.md](./D20260617_027_audit_full.md) | 2026-06-17 | /flow:audit | full 鮮度再監査 (C0/H2+O56/M3/L1。O48 summary v3 + O62 backlink drift、O22 churn・O64 は PASS) | D20260617-027-01〜09 | 完了 |
 | [D20260612_026_release_nazebako.md](./D20260612_026_release_nazebako.md) | 2026-06-12 | /flow:release | naze-bako 4回目本番デプロイ (webhook fix C20260612-001, dpl_22oNgUr5z, smoke green) | D20260612-019〜024 | 完了 |
 | [D20260612_025_tdd__shared_billing_fix_C20260612-001.md](./D20260612_025_tdd__shared_billing_fix_C20260612-001.md) | 2026-06-12 | /flow:tdd | _shared/billing fix C20260612-001 実装 (verifyWebhook 3 状態化, 205/205 green) | D20260612-015〜018 | 完了 |
