@@ -1,7 +1,7 @@
 # revise_audit007_20260618_showcase-backlink
 
-**状態**: implemented (O62 back-link done / O56 PWA manifest = concept 判断待ち)
-<!-- ticket-status: implemented | updated: 20260618 | ht_id: HT-20260617-007 | ref: src/components/legal/legal-footer.tsx -->
+**状態**: shipped (O62 back-link 本番反映、5回目デプロイ dpl_28MfZmH5y3、2026-06-18) / O56 PWA manifest = concept 判断待ち (別 inbox 項目)
+<!-- ticket-status: shipped | updated: 20260618 | ht_id: HT-20260617-007 | ref: dpl_28MfZmH5y3pcuHr2JKMtkR34PVoo | note: O62 shipped; O56 PWA manifest は concept §4.7 判断待ち Class C として inbox 残置 -->
 
 AUDIT_20260617_1528.md (HT-20260617-007, High) の 2 点:
 1. **O62 showcase back-link 未実装** → ✅ 解消。`LegalFooter` に givers.work への「ほかのアプリ」リンク (target=_blank rel=noopener) を追加。全画面フッタ (AppShell footer) に常設。
